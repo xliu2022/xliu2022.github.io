@@ -1,0 +1,7 @@
+Exhaustive labelled enumeration: 286410 structures, 804 isomorphism classes.
+Verified 8 rational positive semidefinite blocks; ranks [10, 9, 25, 33, 31, 28, 35, 32].
+Maximum host coefficient above 3/25: 0. Tight hosts: 19; Fano support: 19.
+Fano shadow density 21/25, edge density 3/25. Verified exact upper and lower bounds 3/25.
+Minimum positive host slack: 18158974429490133932363027201/82100310014157187500000000000000 > 1/5000.
+Maximum B coefficient: 1119822145780601/5000000000000 <= 224.
+Maximum absolute A coefficient: 4692517015908889/12500000000000.

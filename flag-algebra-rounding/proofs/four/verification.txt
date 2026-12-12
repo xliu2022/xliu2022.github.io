@@ -1,0 +1,13 @@
+Verified the construction in the cubic field.
+Independent recount: 6431 graphs, 40320 labellings per graph, 0 mismatches.
+Enumerated all allowed hosts and their flag products.
+Expanded the Gram factors and correction directions over Q(cuberoot(2)).
+hosts 6431, equality rows 835, correction directions 824, relations 11
+inverse residual norm <= 5.22675922222e-11; absolute correction <= 1.53970471615e-13
+fraction of Gram margin used <= 3.22899482487e-7
+remaining host slack >= 4.01104130256e-5
+Verified the asymptotic lower bound (14*cuberoot(2)-11)/192.
+Twin replacements: 835 -> 503 -> 397; nine-row minor = 825352678 modulo 1000000007.
+Rooted reconstruction: eight embeddings of the two-edge matching and eight distinct profiles.
+Vertex test: 113 hitting sets, exactly eight optimal closed neighbourhoods, four mobile pairs.
+Integer sizes: both sets of eight Sylvester minors are positive in the real cubic field.

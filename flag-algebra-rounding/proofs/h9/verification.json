@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-12",
+  "problem": "HT-BT-H9",
+  "edges": "123 124 134 125 135 245 236 346 356 456",
+  "theorem": "pi(H9) = 5/9; every H9-free near-extremal sequence is at edit distance o(n^3) from the balanced Turan construction",
+  "exact_gap": "0",
+  "main_certificate_sha256": "18b419740e72ed469002ba16511f6e833b6e6ed456297cb1fd58e7efd9e1085e",
+  "second_certificate_sha256": "bf3e5be7aef0f87b16192ca2924267f87079e61dac69b9e1737677570f353945",
+  "pure_six_vertex_Toolbox_run": {
+    "hosts": 1930,
+    "objective": 0.5556134759626574
+  },
+  "rational_six_bound": {
+    "six_hosts": 1527,
+    "upper": "50000161096949/90000000000000",
+    "gap": "17899661/10000000000000"
+  },
+  "primary_seven_check": {
+    "hosts": 2851342,
+    "tight": 25,
+    "with_K4": 1630215,
+    "tight_with_K4": 0,
+    "negative": 0,
+    "minimum_positive": 30752777107482395108152301291520,
+    "minimum_with_K4": 147581812047532304040687765216000,
+    "problem": "HT-BT-H9",
+    "lower": "5/9",
+    "upper": "5/9",
+    "slack_denominator": 24290584718209132551161068800000000,
+    "absolute_accumulator_bound": 1000834846081497051785342084613231360,
+    "six_hosts": 1527,
+    "psd_blocks": 44
+  },
+  "primary_with_all_anchors": {
+    "hosts": 28253104,
+    "tight": 197,
+    "with_K4": 15903089,
+    "tight_with_K4": 0,
+    "negative": 0,
+    "minimum_positive": 30752777107482395108152301291520,
+    "minimum_with_K4": 147581812047532304040687765216000,
+    "problem": "HT-BT-H9",
+    "lower": "5/9",
+    "upper": "5/9",
+    "slack_denominator": 24290584718209132551161068800000000,
+    "absolute_accumulator_bound": 1000834846081497051785342084613231360,
+    "six_hosts": 1527,
+    "psd_blocks": 44
+  },
+  "second_seven_check": {
+    "hosts": 2851342,
+    "tight": 25,
+    "with_K4": 1630215,
+    "tight_with_K4": 0,
+    "negative": 0,
+    "minimum_positive": 1642565978396065920772073473920,
+    "minimum_with_K4": 2935525123655250499102631811840,
+    "problem": "HT-BT-H9",
+    "lower": "5/9",
+    "upper": "5/9",
+    "slack_denominator": 145743508309254795306966412800000,
+    "absolute_accumulator_bound": 6020258246227457697395117817060480,
+    "six_hosts": 1527,
+    "psd_blocks": 44
+  },
+  "independent_search_enumeration": {
+    "exact_nonnegative_slacks_for_all_classes": true,
+    "matched_quantities": [
+      "host count",
+      "tight count",
+      "tetrahedron count",
+      "minimum positive slack",
+      "minimum tetrahedron slack",
+      "common denominator"
+    ]
+  },
+  "stability_baseline": [
+    "EI-05-05",
+    "HT-BT-H10"
+  ],
+  "external_review": "pending"
+}

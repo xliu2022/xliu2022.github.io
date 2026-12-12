@@ -1,0 +1,39 @@
+{
+  "EI_05_05": {
+    "hosts": 12346,
+    "zero_slack": 465,
+    "cluster_only": 198,
+    "complement_only": 198,
+    "both": 69,
+    "neither": 11881,
+    "extensions_checked": 119040,
+    "exceptions": 0,
+    "regularity_blocks": 156,
+    "exact_degree_column_identities": 936,
+    "five_vertex_sign_counts": {
+      "00000": 0,
+      "00001": 0,
+      "00011": 0,
+      "00012": 18,
+      "00112": 0,
+      "00123": 18,
+      "01234": 0
+    }
+  },
+  "HT_BT_H10": {
+    "hosts": 1503,
+    "zero_slack": 17,
+    "with_tetrahedron": 557,
+    "tight_with_tetrahedron": 0,
+    "min_tetrahedron_numerator": 66450054130463808,
+    "denominator": 1728834286867200000
+  },
+  "independent_nine_vertex_enumeration": {
+    "eight_classes": 12346,
+    "eight_allowed": 465,
+    "nine_classes": 274668,
+    "nine_allowed": 940,
+    "nine_counterexamples": 0
+  },
+  "density_slack_tables_recomputed_and_matched": true
+}

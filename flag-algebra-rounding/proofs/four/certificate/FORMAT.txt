@@ -1,0 +1,98 @@
+Order-eight certificate for c_{4,4}
+==================================
+
+certificate.json.gz contains one gzip-compressed JSON object. Its six keys
+are graphs, blocks, sharp, relations, directions and inverse. All numerical
+entries are integers. Array indices and the labels in the code start at zero.
+The eight parts numbered 1 through 8 in the paper are 0 through 7 in code.
+
+Hosts and flags
+---------------
+graphs is the ordered list of 6431 eight-vertex K4-free hosts, one graph6
+string per isomorphism class. Graphs are in the complement convention of
+Sections 3–5 of the detailed four-clique proof. Bit j(j-1)/2+i indicates the edge i,j for i<j. A graph6
+character encodes six successive bits, most significant bit first, offset
+by 63. The first character 'G' gives the vertex count eight.
+
+Set t in {0,2,4,6} and q=(8-t)/2. A root type is encoded by the smallest
+internal edge mask under permutations of the t roots, with the first edge
+at the least significant bit. A type's tag is (t << 16) | root_mask.
+After identifying the roots with the chosen representative, delete their
+t(t-1)/2 low bits from the mask on t+q vertices. A flag code is the
+smallest remaining mask under permutations of the q extra vertices with
+all roots fixed. The bit order within the internal integer masks is
+independent of the packing of those bits into graph6 characters.
+
+For each host and t, flag_products.cpp records the two flag codes in
+nondecreasing order. The ordered pair of complementary q-subsets is still
+counted with its full multiplicity. Each root set, identifying labelling
+and ordered partition has weight t! (q!)^2 / (8! |Aut(type)|). The integer
+coefficients therefore sum to 40320 for each host at each t. recount.cpp
+checks these coefficients separately by enumerating vertex permutations.
+
+Gram data
+---------
+blocks lists the 126 nonzero Gram blocks. Each object has six fields.
+
+    tag               Type identifier as above.
+    codes             Sorted flag codes, giving the row order of E.
+    den               Positive common denominator for E.
+    E                 One sparse list per flag row. An item [j,z0,z1,z2]
+                      gives entry (z0+z1*r+z2*r^2)/den in column j,
+                      where r is the positive real cube root of 2.
+                      All unlisted entries are zero.
+    factor            Rows of the integer lower triangular matrix T.
+                      Row i stores columns 0 through i.
+    margin_exponent   The integer k specifying the margin 2^(-k).
+
+The baseline is X0=2^(-96) T T^T + 2^(-k) Id and Q0=E X0 E^T.
+The number of factor rows is the column count of E. Each omitted type
+has zero Gram matrix.
+
+Exact correction
+----------------
+sharp is the ordered list of 835 indices into graphs, equal to the set S
+of Section 4. The first 824 specify I and the last 11 specify J. Order
+inside this array is the row order for the correction equations.
+
+directions lists 824 triples [tag,a,b] with a<=b. Each triple specifies a
+coordinate of X, with a single entry for a=b and two symmetric entries
+for a<b. In the notation of Section 5, applying the flag functional to
+E D_j E^T gives column j of B. The column order is the directions order.
+
+relations has dimensions 835 by 11 by 3. Each triple [z0,z1,z2] encodes
+z0+z1*r+z2*r^2, with denominator one. The rows use sharp order and the
+columns use the order of Appendix A. These coefficients define N. The
+checker tests the left-null identities and a nonzero minor of N directly.
+
+inverse is an 824 by 824 dense integer array Z. The rational matrix
+Y=Z/2^40 approximates the inverse of B_I. Let u be the objective minus c
+and minus the baseline flag contribution, in host order. The final exact
+correction is the unique h satisfying B_I h=u_I. The stored data specify
+each final Gram matrix by Q=E (X0+sum_j h_j D_j) E^T.
+
+The checker performs field operations modulo r^3-2. For signs and norms it
+encloses r and r^2 on a grid of step 2^(-240), then encloses B_I and u on a
+grid of step 2^(-88). Integer products and rational bounds certify the
+existence and size of the exact correction, the positive Gram margins and
+the strict slack on the 5596 hosts outside S. Full formulas are in Appendix B.
+
+Structural checks using the same data
+-------------------------------------
+The default verifier calls structure.py on the supplied certificate after
+the exact density proof. This recomputes the first two distribution columns
+from all part multisets. For each sharp host it enumerates all ways to
+replace one vertex by a nonadjacent twin of another. The resulting rule
+reduces the candidate support from 835 to 503 to 397, where it stabilizes.
+The nine witness graphs are identified by graph6 strings in the code.
+Their submatrix on columns 2 through 10 of relations, counting from zero,
+has determinant 825352678 under r -> 673338835 modulo 1000000007.
+
+The same program enumerates the four-root embeddings, all subsets of the
+eight template parts meeting every independent triple, the mandatory-pair
+witnesses and all pairs without common neighbours. The sixteen leading
+principal minors used for the integer rounding bound are tested in the
+real embedding of the cubic field. Sections 6 through 8 prove how these
+finite checks imply reconstruction, the finite classification and the
+sharp edit-distance exponent. part_sizes.py implements the separate
+integer optimization in the original clique convention.

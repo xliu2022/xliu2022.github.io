@@ -1,0 +1,126 @@
+{
+  "lower": "5/9",
+  "upper": "5/9",
+  "labelled_graphs": 1048576,
+  "all_classes": 2136,
+  "H10_free_classes": 1861,
+  "checked_classes": 1503,
+  "containing_K4": 557,
+  "tight": 17,
+  "strict": 1486,
+  "minimum_positive": 66450054130463808,
+  "slack_denominator": 1728834286867200000,
+  "psd_blocks": 7,
+  "problem": "HT-BT-H10",
+  "date": "2026-12-12",
+  "forbidden_subgraph": "ordinary, not induced",
+  "certificate_sha256": "240d552ae3909d70279a0142b8ff8132ddf882c5a410a8223df2948ae96d90ad",
+  "slacks_text_sha256": "cfda85f3eaac0414aeda4675415b011fecd763a18214fe2e816db9384152d253",
+  "exact_gap": "0",
+  "lower_bound_colour_assignments_checked": 729,
+  "lower_bound_colour_assignments_containing_H10": 0,
+  "verifiers": [
+    "Python standard library, labelled masks up to all vertex permutations",
+    "Sage and FlagAlgebraToolbox, independent host generation and root/split counts"
+  ],
+  "independently_matched_integer_slacks": 1503,
+  "face_reduction": {
+    "Turan_hosts": [
+      0,
+      1043,
+      7294,
+      65520,
+      76983,
+      81150,
+      131056,
+      261091
+    ],
+    "additional_hosts": [
+      19,
+      3127,
+      11447,
+      12486,
+      32252,
+      77054,
+      96747,
+      119623,
+      120663
+    ],
+    "ranks_t_root_construction_extra": [
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        3,
+        1
+      ],
+      [
+        4,
+        0,
+        5,
+        3
+      ],
+      [
+        4,
+        1,
+        0,
+        3
+      ],
+      [
+        4,
+        3,
+        1,
+        4
+      ],
+      [
+        4,
+        7,
+        4,
+        3
+      ],
+      [
+        4,
+        15,
+        0,
+        0
+      ]
+    ],
+    "equality_rank": 15
+  },
+  "raw_floating_point_run": {
+    "order": 6,
+    "H10_only": 1861,
+    "solver_objective": 0.5555581863855674
+  },
+  "fresh_regeneration": {
+    "program": "regenerate.py",
+    "input_files": [
+      "regenerate.py",
+      "recover_face.py",
+      "verify.py"
+    ],
+    "certificate": "certificate-regenerated.json.gz",
+    "certificate_sha256": "52f1f9e224a9c01699fc5d0f72a297b0424c41af99cd76f6039147985f2901c0",
+    "independently_matched_integer_slacks": 1503,
+    "slacks_text_sha256": "43705c0ec759707f8de7773346ec77d3a6fac3fa704c4e6e52218bb0e444680e",
+    "exact_check": {
+      "lower": "5/9",
+      "upper": "5/9",
+      "labelled_graphs": 1048576,
+      "all_classes": 2136,
+      "H10_free_classes": 1861,
+      "checked_classes": 1503,
+      "containing_K4": 557,
+      "tight": 17,
+      "strict": 1486,
+      "minimum_positive": 49069081412447616,
+      "slack_denominator": 1275221274612480000,
+      "psd_blocks": 7
+    }
+  }
+}

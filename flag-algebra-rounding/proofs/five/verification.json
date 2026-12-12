@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-12",
+  "problem": "EI-05-05",
+  "lower": "45/128",
+  "upper": "45/128",
+  "gap": "0",
+  "order": 8,
+  "asymptotic": true,
+  "positive_semidefinite_blocks": 169,
+  "ordered_lower_bound_assignments": 1024,
+  "successful_assignments": 360,
+  "unlabelled_hosts": 12346,
+  "verified_labelled_orbit_total": 268435456,
+  "zero_slacks": 465,
+  "positive_slacks": 11881,
+  "minimum_positive_numerator": "30922657914585575538245993596010496",
+  "slack_denominator": "161638414422725134546431011852681918545920",
+  "slacks_uncompressed_sha256": "35c10d94fffa805cc3060408b82b1aea961b6f025dbbdb454e66cde0206b7e55",
+  "row_comparison": "Identical integer numerators on all hosts from ordered-root and root-subset enumerations."
+}

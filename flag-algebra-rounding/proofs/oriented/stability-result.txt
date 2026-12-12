@@ -1,0 +1,10 @@
+nonedge, root 0, out: E z = 144 f, max |z| = 1440
+nonedge, root 0, in: E z = 144 f, max |z| = 1440
+nonedge, root 1, out: E z = 144 f, max |z| = 1440
+nonedge, root 1, in: E z = 144 f, max |z| = 1440
+arc, root 0, out: E z = 1 f, max |z| = 10
+arc, root 0, in: E z = 1 f, max |z| = 10
+arc, root 1, out: E z = 1 f, max |z| = 10
+arc, root 1, in: E z = 1 f, max |z| = 10
+arc: all 84 bad flags have a unit column in E
+Verified all eight degree identities and the local transitivity test.

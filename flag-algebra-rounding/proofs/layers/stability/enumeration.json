@@ -1,0 +1,117 @@
+[
+  {
+    "n": 4,
+    "oriented_classes": 42,
+    "burnside_classes": 42,
+    "property_p": 34,
+    "neither_bad_triple": 12,
+    "transitive_quartets_checked_on_p": 1,
+    "quartets_with_nontrivial_middle_component": 0,
+    "max_induced_copies": 1,
+    "maximizing_classes": 1,
+    "maximizing_classes_with_bad_triple": 0,
+    "maximizing_classes_failing_p": 0,
+    "optimal_ordered_layer_sizes": [
+      [
+        1,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "n": 5,
+    "oriented_classes": 582,
+    "burnside_classes": 582,
+    "property_p": 207,
+    "neither_bad_triple": 37,
+    "transitive_quartets_checked_on_p": 39,
+    "quartets_with_nontrivial_middle_component": 4,
+    "max_induced_copies": 3,
+    "maximizing_classes": 1,
+    "maximizing_classes_with_bad_triple": 0,
+    "maximizing_classes_failing_p": 0,
+    "optimal_ordered_layer_sizes": [
+      [
+        1,
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "n": 6,
+    "oriented_classes": 21480,
+    "burnside_classes": 21480,
+    "property_p": 1648,
+    "neither_bad_triple": 152,
+    "transitive_quartets_checked_on_p": 792,
+    "quartets_with_nontrivial_middle_component": 150,
+    "max_induced_copies": 6,
+    "maximizing_classes": 6,
+    "maximizing_classes_with_bad_triple": 0,
+    "maximizing_classes_failing_p": 0,
+    "optimal_ordered_layer_sizes": [
+      [
+        1,
+        3,
+        2
+      ],
+      [
+        1,
+        4,
+        1
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        1,
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "n": 7,
+    "oriented_classes": 2142288,
+    "burnside_classes": 2142288,
+    "property_p": 19979,
+    "neither_bad_triple": 971,
+    "transitive_quartets_checked_on_p": 14193,
+    "quartets_with_nontrivial_middle_component": 3022,
+    "max_induced_copies": 13,
+    "maximizing_classes": 2,
+    "maximizing_classes_with_bad_triple": 0,
+    "maximizing_classes_failing_p": 0,
+    "optimal_ordered_layer_sizes": [
+      [
+        1,
+        2,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        2,
+        1
+      ]
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "problem": "EI-07-08",
+  "root_graph": "three-vertex path plus one isolated vertex",
+  "root_mask": 9,
+  "homomorphisms": 6,
+  "orbits_under_template_symmetry": 1,
+  "neighbour_masks_at_root_for_A_B_C_D": [
+    10,
+    1,
+    11,
+    4
+  ],
+  "distinct_neighbour_masks": 4,
+  "unrooted_matrix": {
+    "index": 169,
+    "dimension": 11,
+    "rank": 10
+  },
+  "rooted_matrix": {
+    "index": 4,
+    "dimension": 272,
+    "rank": 271
+  },
+  "tau_induced_probability_at_optimum": "72*a^3*(1-3*a)",
+  "tau_free_asymptotic_loss_strictly_greater_than": "2/1000000000",
+  "template_hosts_out_of_12346": 40,
+  "template_hosts_are_exactly_zero_rows": true,
+  "rooted_flag_marginals": [
+    "a",
+    "a",
+    "a",
+    "1-3*a"
+  ],
+  "density_slacks_sha256": "cc791359a2454d81a8e3c1009b28cc6a52e48e723a81f104882be2314a7b8809",
+  "positive_root_certificate": {
+    "types": [
+      2,
+      4,
+      6
+    ],
+    "semidefinite_blocks": 169,
+    "sum_abs_corrections_strictly_less_than": "973/1000",
+    "zero_rows": 40,
+    "positive_rows": 12306,
+    "positive_slack_strictly_greater_than": "261/1000000000",
+    "sign_enclosure_precision_bits": 160,
+    "all_field_coefficients_agree_by_ten_point_interpolation": true,
+    "slack_coefficients_sha256": "913173d8052b170bbf80aea36ffae35a4408c4ef8b392b2c9040ac11d2ee4893"
+  },
+  "criterion": "Bodnar-Pikhurko, Theorem 2.2, corank-one alternative",
+  "conclusion": "perfect stability toward blowups with variable integer part sizes; unique optimal limiting proportions"
+}

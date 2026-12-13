@@ -1,0 +1,34 @@
+{
+  "case": "EI-07-08",
+  "order": 8,
+  "root_sizes": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "semidefinite_blocks": 170,
+  "explicit_field_corrections": 38,
+  "alpha_decimal_floor_30_places": "0.176458265153189003570062665355",
+  "lambda_decimal_floor_30_places": "0.353847617433189053401245817745",
+  "counts_of_seven_color_assignments_by_tripartite_vertices": [
+    0,
+    0,
+    0,
+    630,
+    1260,
+    1260,
+    630,
+    0
+  ],
+  "unlabelled_hosts": 12346,
+  "total_relabellings": 497790720,
+  "distinct_labelled_graphs_covered": 268435456,
+  "independently_recounted_entries": 10306455,
+  "zero_rows": 40,
+  "positive_rows": 12306,
+  "positive_slack_lower_bound": "2474/10000000000",
+  "all_field_coefficients_agree_by_ten_point_interpolation": true,
+  "sign_enclosure_precision_bits": 160,
+  "slack_coefficients_sha256": "cc791359a2454d81a8e3c1009b28cc6a52e48e723a81f104882be2314a7b8809"
+}

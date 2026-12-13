@@ -1,22 +1,29 @@
 # Applications of flag algebras in extremal combinatorics
 
-This directory contains the certificates, verification programs, and supporting data for the paper by Xizhi Liu. Each row refers to a density certificate. The counts are up to isomorphism, after the reductions in the paper. A configuration is tight if its certificate inequality is an equality.
+This directory contains the certificates, verification programs and input data for Xizhi Liu's paper. The section numbers refer to the paper. For each density certificate, the last two columns count configurations up to isomorphism and record how many give equality. Counts within a row follow the order of the targets. A dash indicates that the checks use other inequalities or enumerations.
 
-| Section | Problem | Order | Configurations | Tight |
+| Section | Problem and files | Vertices | Configurations | Tight |
 | --- | --- | ---: | ---: | ---: |
-| 2 | [Five vertices spanning five edges](proofs/five) | 8 | 12,346 | 465 |
-| 3 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
-| 4 | [Four-cliques](proofs/four) | 8 | 6,431 | 835 |
-| 5 | [Triangle-degrees](proofs/triangles) | 8 | 12,346 | 682 |
-| 6 | [Baber–Talbot H₉](proofs/h9) | 7 | 2,851,342 | 25 |
-| 6 | [Baber–Talbot H₁₀](proofs/h10) | 6 | 1,503 | 17 |
-| 7 | [Cancellative triple systems](proofs/fano) | 6 | 804 | 19 |
+| 2.1 | [Five vertices spanning five edges](proofs/five) and [stability](proofs/stability) | 8 | 12,346 | 465 |
+| 2.2 | Seven vertices spanning [five or seven edges](proofs/edge75-77) or [eight edges](proofs/edge78) | 8 | 12,346 | 88, 69, 40 |
+| 3.1 | [A three-vertex path and two isolated vertices](proofs/p3isolates), [F₇₆](proofs/f76) | 8 | 12,346 | 37, 53 |
+| 3.1 | [F₉, F₄₁, F₄₂](proofs/six) and [F₁₉](proofs/f19-23-67) | 8 | 12,346 | 25, 138, 278, 41 |
+| 3.2 | [F₁₁, F₂₀, F₅₇](proofs/six) and [F₂₃, F₆₇](proofs/f19-23-67) | 8 | 12,346 | 557, 557, 557, 303, 999 |
+| 3.3 | Recursive constructions for [F₂₂](proofs/f22), [F₃₄, F₆₂](proofs/f34-62) and [F₄₇](proofs/f47) | 8 | 12,346 | — |
+| 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
+| 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
+| 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
+| 5 | [Four-cliques](proofs/four) | 8 | 6,431 | 835 |
+| 6 | [Triangle-degrees and tetrahedron coverings](proofs/triangles) | 8 | 12,346 | 682 |
+| 7 | [Baber–Talbot H₉](proofs/h9) | 7 | 2,851,342 | 25 |
+| 7 | [Baber–Talbot H₁₀](proofs/h10) and [stability](proofs/stability) | 6 | 1,503 | 17 |
+| 8 | [Cancellative triple systems](proofs/fano) | 6 | 804 | 19 |
 
-The [stability checks](proofs/stability) for Sections 2 and 6 use both the five-vertex and H₁₀ data. Keep the directory layout intact. The programs verify finite calculations. The arguments passing from these checks to the asymptotic statements are given in the paper and the accompanying proofs.
+The programs check the finite calculations. The paper and the accompanying proofs explain the asymptotic arguments. Some enumerations count several targets in one pass. The shared tables retain their original column order. The commands below verify the cases listed above.
 
 ## Getting the files
 
-To download only this part of the repository, use a sparse checkout.
+Use a sparse checkout to download just this directory. To reproduce the version cited in the paper, copy the full commit hash from the paper's GitHub link and run `git switch --detach HASH` after `cd flag-checks`, replacing `HASH` with that value.
 
 ```sh
 git clone --filter=blob:none --sparse https://github.com/xliu2022/xliu2022.github.io.git flag-checks
@@ -25,9 +32,9 @@ git sparse-checkout set flag-algebra-rounding
 cd flag-algebra-rounding
 ```
 
-For the version cited in the paper, check out the commit in the paper's link before running the checks. Run the following commands from the directory containing this README. Check the files with `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. Use Python 3.10 or later without optimization. The verification steps use the supplied exact data and require no SDP solver.
+Check the files before running the programs. Use `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Run the commands from the directory containing this README. Use Python 3.10 or later with assertions enabled. The verification steps use the supplied exact data and require no SDP solver. The programs for Sections 2.1 and 7 share a stability check, so keep the directory layout intact.
 
-## Section 2. Five vertices spanning five edges
+## Section 2.1. Five vertices spanning five edges
 
 Use NumPy, a C++17 compiler with OpenMP, and the Boost multiprecision headers. Set `CXX` to select the compiler. The check covers all 169 matrix blocks and the full eight-vertex graph catalogue. The separate implementation in `alternate/` uses SageMath.
 
@@ -36,7 +43,58 @@ python3 proofs/five/verify.py --workers 4 --slacks five-slacks.txt
 gzip -dc proofs/five/slacks.txt.gz | cmp - five-slacks.txt
 ```
 
-## Section 3. Inducibility of an oriented four-cycle with a chord
+## Section 2.2. Seven vertices
+
+Use Linux, SageMath with NumPy, SciPy and NetworkX, and g++ with OpenMP. The first command checks both versions of each of the two certificates, with and without the empty root. The next two cover the eight-edge case. Run each parenthesized command from the directory containing this README.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+(cd proofs/edge75-77 && sage -python verify.py --threads 4 --jobs 1)
+(cd proofs/edge78/density && sage -python verify.py --threads 4)
+(cd proofs/edge78 && sage -python verify.py --threads 4)
+```
+
+## Section 3. Inducibility of graphs
+
+The first two examples use Python 3 with NumPy, g++ with OpenMP and the Boost multiprecision headers. The structure checks read the stored slacks. The commands also compare the recomputed slacks with the copies in the repository.
+
+```sh
+for d in p3isolates f76
+do
+  python3 "proofs/$d/verify.py" --workers 4 --slacks "$d-slacks.txt"
+  gzip -dc "proofs/$d/slacks.txt.gz" | cmp - "$d-slacks.txt"
+  python3 "proofs/$d/structure.py"
+done
+```
+
+The other computations in Sections 3.1 and 3.2 also use SageMath with NumPy, SciPy, NetworkX and Arb. Run on Linux with Python assertions enabled. Use a single worker for the verification steps if memory is limited.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+(cd proofs/six && sage -python verify.py --threads 4 --jobs 1)
+(cd proofs/f19-23-67 && sage -python verify_exact.py --cases 19 67 23 --threads 4 --jobs 1)
+(cd proofs/f19-23-67 && sage -python stability.py)
+```
+
+### Section 3.3. Recursive constructions
+
+Theorem 3.4 uses eight-vertex inequalities to find a partition, then local inequalities to correct it. The three suites check the initial flag products, the comparisons for a fixed vertex, the cost of changing pairs, and the optimization of the proportions. Use Linux, g++ with OpenMP, SageMath with NumPy and SciPy, and a system Python environment with NumPy and SymPy. The Petersen calculation uses all 30,240 orders of the ten proportions up to symmetry. Allow 12 GB of memory and 9 GB of temporary storage for this check.
+
+```sh
+(cd proofs/f22 && python3 verify.py --sage "$(command -v sage)" --threads 4)
+(cd proofs/f34-62 && python3 verify.py --sage "$(command -v sage)" --threads 4)
+(cd proofs/f47 && python3 verify.py --sage "$(command -v sage)" --threads 4)
+```
+
+The following independent checks of the eight-vertex inequalities use Python 3, NumPy and g++ with OpenMP.
+
+```sh
+(cd proofs/f22 && python3 seed/verify_independent.py --threads 4)
+(cd proofs/f34-62 && python3 seed/verify_second.py --threads 4)
+(cd proofs/f47 && python3 seed/second.py --threads 4 certificates/seed47)
+```
+
+## Section 4.1. Inducibility of an oriented four-cycle with a chord
 
 Use NumPy and a C++17 compiler with OpenMP for the density check. Set `CXX` if necessary. The stability check uses the Python standard library. Both read the same four-block certificate.
 
@@ -47,7 +105,26 @@ python3 proofs/oriented/check_or27.py proofs/oriented/certificate.json.gz
 
 The second command checks eight degree identities and all 84 flags rooted at an arc that fail local transitivity. The [oriented graph directory](proofs/oriented) also contains an independent enumeration and the scripts for reconstructing the certificate.
 
-## Section 4. Four-cliques
+## Section 4.2. Ordered layers
+
+Use Bash and `sha256sum` for the two verification scripts. For the general stability checks, use Linux with a C++17 compiler and nauty's `geng` and `directg`. Set `NAUTY_BIN` to their directory if necessary. The layer optimization and geometric comparison use only the Python standard library. The uniqueness program checks the density enclosure of width 10⁻³².
+
+```sh
+OR22_WORKERS=4 bash proofs/layers/stability/verify.sh
+bash proofs/layers/uniqueness/verify.sh
+(cd proofs/layers/geometric && python3 layers.py lower22.json)
+```
+
+## Section 4.3. The directed path
+
+The path certificate uses SageMath, a C++17 compiler with OpenMP, and nauty. The script looks in the Sage installation for the nauty include directory and static library. Set `NAUTY_INCLUDE`, `NAUTY_LIB`, `CXX` and `SAGE_BIN` to override these paths. The first command includes the extension test. The second runs this test separately with Python 3.
+
+```sh
+OR14_THREADS=4 bash proofs/path7/verify.sh
+python3 proofs/path7/path_extensions.py
+```
+
+## Section 5. Four-cliques
 
 Use SageMath with NumPy, a C++17 compiler, and the nauty programs `geng` and `labelg`. The verifier works over the real cubic field generated by the cube root of 2. It includes the structural checks. The optional `--recount` step checks every labelling of each graph.
 
@@ -57,7 +134,7 @@ sage -python proofs/four/certificate/verify.py --recount
 
 The [format description](proofs/four/certificate/FORMAT.txt) explains the complement convention. For a positive integer n, `python3 proofs/four/part_sizes.py n` lists all minimizing vectors in the candidate range. The classification theorem applies to sufficiently large n and provides no explicit starting order.
 
-## Section 5. Triangle-degrees
+## Section 6. Triangle-degrees
 
 Use NumPy. Set `--jobs 1` on systems without fork. The certificate check includes the two ranks used for stability. The last two programs check the family of counterexamples and the integer bounds and examples at order 54.
 
@@ -67,7 +144,7 @@ python3 proofs/triangles/construction/verify.py
 python3 proofs/triangles/construction/verify_54.py
 ```
 
-## Section 6. Two forbidden triple systems
+## Section 7. Two forbidden triple systems
 
 The H₁₀ check uses the Python standard library. The H₉ check also needs a C++17 compiler with OpenMP and signed 128-bit integers. Set `CXX` if necessary.
 
@@ -86,7 +163,7 @@ python3 proofs/h9/verify.py --workers 4 --all-anchors
 python3 proofs/h10/verify.py --certificate proofs/h10/certificate-regenerated.json.gz
 ```
 
-### Stability in Sections 2 and 6
+### Stability in Sections 2.1 and 7
 
 Run the density checks above first. This NumPy program reads the same certificate data directly from `proofs/five` and `proofs/h10`. It checks the 936 degree identities, the 465 tight graphs and their 119,040 extensions, the five-vertex counts, and the strict slack for each of the 557 H₁₀ hosts containing a tetrahedron.
 
@@ -94,14 +171,14 @@ Run the density checks above first. This NumPy program reads the same certificat
 python3 proofs/stability/verify.py --workers 4
 ```
 
-An optional independent check of the nine-vertex assertion uses the `five-slacks.txt` produced in Section 2 and a graph6 stream from nauty. It should report 274,668 classes, 940 allowed classes, and zero counterexamples.
+An optional independent check of the nine-vertex assertion uses the `five-slacks.txt` produced in Section 2.1 and a graph6 stream from nauty. It should report 274,668 classes, 940 allowed classes, and zero counterexamples.
 
 ```sh
 c++ -std=c++17 -O3 proofs/stability/audit9.cpp -o audit9
 geng -q 9 | ./audit9 five-slacks.txt
 ```
 
-## Section 7. Cancellative triple systems
+## Section 8. Cancellative triple systems
 
 The following command needs only Python's standard library. It checks all 804 joint configurations of pairs and triples and identifies the 19 tight ones.
 

@@ -1,0 +1,21 @@
+{
+  "cost_ceiling": "1/10000",
+  "minimum_edge_density": "29/100",
+  "maximum_error_degree": "1/20",
+  "density_threshold": "61731/1000000",
+  "terms": 14,
+  "phantom_multiplicities": [
+    30,
+    30
+  ],
+  "nodes": 303217,
+  "max_depth": 45,
+  "closures": {
+    "density": 110869,
+    "mass": 15075,
+    "profile": 23088,
+    "replacement": 2577
+  },
+  "unresolved": 0,
+  "scale": 786432000000
+}

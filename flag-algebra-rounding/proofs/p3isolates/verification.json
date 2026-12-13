@@ -1,0 +1,84 @@
+{
+  "problem_id": "GI-05-P3I2",
+  "date": "2026-12-12",
+  "target_graph": "simple undirected P3 + 2 isolated vertices, induced",
+  "asymptotic_inducibility": {
+    "lower": "174/625",
+    "upper": "174/625",
+    "gap": "0",
+    "decimal": "0.2784",
+    "lower_construction": "disjoint complete bipartite components with paired side weights (1,1), (2,2), (2,2), divided by 10",
+    "favourable_weight_out_of_100000": 27840
+  },
+  "certificate": {
+    "order": 8,
+    "blocks": 169,
+    "blocks_by_root_order": {
+      "0": 1,
+      "2": 2,
+      "4": 11,
+      "6": 155
+    },
+    "host_isomorphism_types": 12346,
+    "labelled_graphs_covered": 268435456,
+    "all_permutations_per_host": 40320,
+    "permutations_in_second_check": 497790720,
+    "exactly_zero": 37,
+    "strictly_positive": 12309,
+    "negative": 0,
+    "slack_denominator": "666439612789528437816921614638519522361868288000000000",
+    "minimum_positive_numerator": "199984552504452706976356911600089175777513308160000",
+    "minimum_positive_approx": 0.000300079029917465,
+    "slack_table_uncompressed_sha256": "8372ce6fe5c1e7c6113e4d14b381f8a232a9edd5c56b683f4e4bb51535aeef82",
+    "gram_scale": "8! / (1024^2 * 2^76 * 240332871414988800000)"
+  },
+  "search": {
+    "hardware": "Dell, Xeon w9-3495X (56 physical cores)",
+    "floating_search": "warm start on triangle-free hosts, then add failing hosts and PSD directions and test globally",
+    "working_rows_final": 350,
+    "direction_count_final": 591,
+    "tight_row_system_exact_rank": 35,
+    "cholesky_factor_dyadic_bits": 38,
+    "nonzero_rational_corrections": 35
+  },
+  "checks": {
+    "verify.py": "integer ordered roots and disjoint tail subsets, strict diagonal dominance, orbit coverage, lower-bound recount and equality structure",
+    "alternate/check.py": "Sage integer Gram reconstruction and exact positive-definiteness, then all 8! vertex orderings of each host in C++",
+    "slack_tables_identical_byte_for_byte": true,
+    "structure.py": "all hosts tested against three forbidden induced graphs and exact kernel ranks, null vectors and degree identities"
+  },
+  "stability": {
+    "sense": "edit distance after vertex relabelling is o(n^2) iff induced F-density tends to 174/625",
+    "equality_host_class": "blowups of 3K2, including empty sides",
+    "forbidden_induced": [
+      "K3",
+      "P4",
+      "3K2 + K1"
+    ],
+    "unrooted_block_shape": [
+      11,
+      10
+    ],
+    "edge_root_block_shape": [
+      120,
+      118
+    ],
+    "unrooted_kernel_dimension": 1,
+    "edge_root_kernel_dimension": 2,
+    "edge_density_in_extremal_limit": "9/50",
+    "degree_on_active_parts": [
+      "1/10",
+      "1/5"
+    ],
+    "component_counts": [
+      1,
+      2
+    ]
+  },
+  "literature": {
+    "original_construction": "https://arxiv.org/pdf/1312.1205#page=11",
+    "problem_statement": "https://arxiv.org/html/2507.01596v4#S6",
+    "hereditary_removal_theorem": "https://arxiv.org/pdf/0801.2179#page=3"
+  },
+  "external_review": "pending"
+}

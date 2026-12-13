@@ -1,0 +1,96 @@
+{
+  "automorphism_count": 8,
+  "candidate_density_interval": [
+    "0.061731041963",
+    "0.061731041964"
+  ],
+  "assignments_by_defect_count": {
+    "0": 4,
+    "1": 8,
+    "2": 72,
+    "3": 188,
+    "4": 516,
+    "5": 578,
+    "6": 856,
+    "7": 744,
+    "8": 728,
+    "9": 292,
+    "10": 88,
+    "11": 12,
+    "12": 8,
+    "13": 2
+  },
+  "zero_defect_assignments": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      3,
+      0,
+      0,
+      3
+    ],
+    [
+      2,
+      1,
+      0,
+      3,
+      3,
+      0
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  ],
+  "one_defect_patterns": [
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "other_four_counts": [
+        0,
+        0,
+        4,
+        0
+      ],
+      "multiplicity": 4
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "other_four_counts": [
+        0,
+        4,
+        0,
+        0
+      ],
+      "multiplicity": 4
+    }
+  ],
+  "coefficient_lower_bounds": {
+    "AA/DD": "2592/3125",
+    "AB/CD": "27648/15625",
+    "AC/BD": "217431/156250",
+    "AD": "5184/3125",
+    "BC": "147456/78125"
+  },
+  "moment_repair_margin": "459/6250",
+  "uniform_repair_margin": "2559/6250",
+  "candidate_weighted_seed_cost_bound": "94665166917599/1500000000000000000",
+  "candidate_weighted_seed_cost_bound_decimal": 6.311011127839933e-05
+}

@@ -1,0 +1,94 @@
+{
+  "problem_id": "GI-06-76",
+  "verification_date": "2026-12-12",
+  "problem": "induced density of K_{1,2,2} plus an isolated vertex, in simple undirected graphs",
+  "edge_labels": [
+    "01",
+    "03",
+    "04",
+    "05",
+    "13",
+    "14",
+    "35",
+    "45"
+  ],
+  "asymptotic_inducibility": {
+    "lower": "(100*sqrt(10)-280)/243",
+    "upper": "(100*sqrt(10)-280)/243",
+    "gap": "0",
+    "approx": "0.14908545685941536296250763145379363527553"
+  },
+  "extremal_construction": {
+    "components": "two disjoint balanced complete tripartite graphs",
+    "component_masses": "alpha, 1-alpha with alpha < 1/2 and alpha*(1-alpha)=(4-sqrt(10))/6",
+    "smaller_mass_approx": "0.16776573020222127904065684578242451843320",
+    "density_polynomial": "(20/9)*(u-4*u^2+2*u^3), u=x*(1-x)",
+    "six_point_side_assignments_by_first_component_occupancy": [
+      0,
+      1620,
+      0,
+      0,
+      0,
+      1620,
+      0
+    ]
+  },
+  "certificate": {
+    "order": 8,
+    "field": "Q(sqrt(10)), positive square root",
+    "blocks": 169,
+    "blocks_by_root_order": {
+      "0": 1,
+      "2": 2,
+      "4": 11,
+      "6": 155
+    },
+    "host_isomorphism_types": 12346,
+    "labelled_graphs_covered": 268435456,
+    "direct_permutations_checked": 497790720,
+    "tight": 53,
+    "strictly_positive": 12293,
+    "negative": 0,
+    "slack_denominator": "52631399508440829860662334189779167380398713099553603584",
+    "minimum_positive_numerator_a_b": [
+      "11060517063390598984451838830825312077677710155645452288",
+      "-3494646755468934074555743993431213565160563893287780352"
+    ],
+    "minimum_positive_graph6": "GI]CKK",
+    "minimum_positive_approx": 0.00018000088311845658,
+    "slack_table_uncompressed_sha256": "d695d3c59cbea6901593506f690b849c1e6b0df53a3c558246bd200c7d685d7c",
+    "slack_per_line": "graph6 a b; slack = (a+b*sqrt(10))/slack_denominator",
+    "array_input_sha256": "d07b397d99578cd864cce612d846d29547cb03e9692f16ae98759d8fcf2103d8"
+  },
+  "search": {
+    "physical_cpu": "Intel Xeon w9-3495X, 56 physical cores",
+    "dyadic_factor_bits": 38,
+    "equality_system_rank_over_quadratic_field": 51,
+    "independent_check_of_rank": "restriction of scalars 106 x 3150 integer matrix has rational rank 102",
+    "nonzero_algebraic_corrections": 51,
+    "floating_search_working_equations_final": 298,
+    "floating_search_psd_directions_final": 542
+  },
+  "checks": {
+    "verify.py": "ordered roots and unordered tail subsets, exact diagonal dominance, target recognized by degree multiset, graph6 orbit coverage",
+    "alternate/check.py": "Sage Gram reconstruction, exact principal minors, all 8! label orders, target by direct permutations of its listed edges, interval sign tests for sqrt(10)",
+    "exact_slacks_identical": true,
+    "structure.py": "four induced forbidden graphs match every zero slack, enumerates 6^6 labelled side assignments and verifies exact attained value"
+  },
+  "stability": {
+    "edit_distance": "p(F,G_n) tends to the optimum iff G_n can be relabelled to differ from T_n on o(n^2) unordered pairs",
+    "equality_host_class": "blowups of two disjoint triangles allowing empty parts",
+    "minimal_patterns_used": [
+      "P4",
+      "paw",
+      "K4",
+      "2K2 + K1"
+    ],
+    "balanced_component_5point_bound": "30*a*b*c*(a*b+b*c+c*a) <= 10/27"
+  },
+  "literature": {
+    "conjecture": "https://arxiv.org/html/2606.00290v4#S4",
+    "induced_removal": "https://arxiv.org/pdf/0801.2179#page=3"
+  },
+  "external_review": "pending"
+}

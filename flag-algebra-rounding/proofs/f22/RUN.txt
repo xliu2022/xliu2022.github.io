@@ -1,0 +1,4 @@
+From this directory, run the following on Linux with SageMath, Python, NumPy, SymPy, g++ and OpenMP.
+
+    sha256sum -c SHA256SUMS
+    python3 verify.py --sage "$(command -v sage)" --threads 4

@@ -1,0 +1,139 @@
+{
+  "order": 8,
+  "hosts": 12346,
+  "labelled_graphs": 268435456,
+  "relabelled_hosts": 497790720,
+  "recounted_nonzero_products": 10306455,
+  "sharp": {
+    "75": {
+      "stability": {
+        "lambda_floor": "0.2965188292623867929332130",
+        "proportions_floor": [
+          "0.10198047853198",
+          "0.10198047853198",
+          "0.10198047853198",
+          "0.10198047853198",
+          "0.29603904293603",
+          "0.29603904293603"
+        ],
+        "root_mask": 9,
+        "root_type": "P3 + K1",
+        "template_colourings": 16,
+        "neighbourhood_masks": [
+          11,
+          10,
+          3,
+          9,
+          4,
+          0
+        ],
+        "empty_rank": 10,
+        "root_rank": 271,
+        "empty_dimension": 11,
+        "root_dimension": 272,
+        "root_density_floor": "0.0602839022217814",
+        "root_free_loss_floor": "0.00000000000000000000000083701805522146",
+        "all_zero_hosts_realizable": true,
+        "perfect_stability": true,
+        "part_size_estimate": {
+          "constrained_gradient_zero": true,
+          "negative_hessian_minus_identity_leading_minors_floor": [
+            "9.0220664763",
+            "20.5818750118",
+            "91.7307086938",
+            "193.6705812099",
+            "1015.4209469582"
+          ],
+          "near_optimal_part_ratio_error": "O(sqrt(p_n-p(G))+1/n)",
+          "exact_extremal_part_size_error_in_vertices": "O(1)"
+        }
+      },
+      "all_types": {
+        "blocks": 170,
+        "zero": 88,
+        "positive": 12258,
+        "coordinates": 86,
+        "correction_l1_strictly_below": "1/2",
+        "positive_margin_floor": "0.000014476408756",
+        "sign_precision": 160,
+        "interpolation_points": 10,
+        "arithmetic_checks_agree": true,
+        "coefficients_sha256": "7281f4b532240d148be5de0b03779fcb20075a1ddbfa0fde319fd0476f8b9c98"
+      },
+      "positive_types": {
+        "blocks": 169,
+        "zero": 88,
+        "positive": 12258,
+        "coordinates": 86,
+        "correction_l1_strictly_below": "1/2",
+        "positive_margin_floor": "0.000014476408756",
+        "sign_precision": 160,
+        "interpolation_points": 10,
+        "arithmetic_checks_agree": true,
+        "coefficients_sha256": "6a814ccc84996ad847e9cbfbff2d603747b0551ffb36e066443921016b5f2dee"
+      }
+    },
+    "77": {
+      "stability": {
+        "lambda_floor": "0.2925927027107986898081164",
+        "proportions_floor": [
+          "0.27172821890243",
+          "0.27172821890243",
+          "0.42052210892680",
+          "0.03602145326831"
+        ],
+        "root_mask": 11,
+        "root_type": "K1,3",
+        "template_colourings": 2,
+        "neighbourhood_masks": [
+          15,
+          14,
+          0,
+          1
+        ],
+        "empty_rank": 10,
+        "root_rank": 271,
+        "empty_dimension": 11,
+        "root_dimension": 272,
+        "root_density_floor": "0.0001016034417967",
+        "root_free_loss_floor": "0.00000000000000000000000000000218647926",
+        "all_zero_hosts_realizable": true,
+        "perfect_stability": true,
+        "part_size_estimate": {
+          "constrained_gradient_zero": true,
+          "negative_hessian_minus_identity_leading_minors_floor": [
+            "6.5310989244",
+            "12.3249809011",
+            "11.6268900689"
+          ],
+          "near_optimal_part_ratio_error": "O(sqrt(p_n-p(G))+1/n)",
+          "exact_extremal_part_size_error_in_vertices": "O(1)"
+        }
+      },
+      "all_types": {
+        "blocks": 170,
+        "zero": 69,
+        "positive": 12277,
+        "coordinates": 66,
+        "correction_l1_strictly_below": "1/2",
+        "positive_margin_floor": "0.000003408919951",
+        "sign_precision": 160,
+        "interpolation_points": 25,
+        "arithmetic_checks_agree": true,
+        "coefficients_sha256": "d3da3ef3249b61cf7d5bb308f74e86394e15b18e6fdd08cd46ac5428c39b192b"
+      },
+      "positive_types": {
+        "blocks": 169,
+        "zero": 69,
+        "positive": 12277,
+        "coordinates": 66,
+        "correction_l1_strictly_below": "1/2",
+        "positive_margin_floor": "0.000003408919951",
+        "sign_precision": 160,
+        "interpolation_points": 25,
+        "arithmetic_checks_agree": true,
+        "coefficients_sha256": "dd954ff86b169dd1c1d41cf384ff8def0d74dad421152a1bcf4c78c8f7270b96"
+      }
+    }
+  }
+}

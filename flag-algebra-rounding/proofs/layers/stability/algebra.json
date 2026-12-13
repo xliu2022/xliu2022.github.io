@@ -1,0 +1,18 @@
+{
+  "symbolic_transfer_checks": 1458,
+  "pivot_tournaments": 64,
+  "weighted_projections": {
+    "4": {
+      "p_graphs": 34,
+      "representative_choices": 35
+    },
+    "5": {
+      "p_graphs": 207,
+      "representative_choices": 227
+    },
+    "6": {
+      "p_graphs": 1648,
+      "representative_choices": 1889
+    }
+  }
+}

@@ -1,0 +1,259 @@
+[
+  {
+    "case": 9,
+    "density": {
+      "tight": 25,
+      "strict": 12321,
+      "correction_rank": 21,
+      "gap": "0"
+    },
+    "eight_point_rank": {
+      "support": 25,
+      "gram_coordinate_rank": 21,
+      "with_four_point_marginals": 25,
+      "prime": 65519,
+      "field_generator_mod_prime": 9701,
+      "empty_rank": 10
+    },
+    "deterministic": {
+      "parts_floor": [
+        "0.03545307035458",
+        "0.13231265984763",
+        "0.17587179505059",
+        "0.65636247474717"
+      ],
+      "density_floor": "0.16772113896684",
+      "root_mask": 33,
+      "root_vertices": 4,
+      "root_coloring": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "root_placements": 8,
+      "neighbourhood_masks": [
+        2,
+        1,
+        8,
+        4
+      ],
+      "labelled_root_probability_floor": "0.00433196739909",
+      "all_zero_eight_hosts": 25,
+      "checked_nine_extensions": 6400,
+      "admitted_nine_extensions": 348,
+      "constrained_gradient_zero": true,
+      "negative_hessian_principal_minors_floor": [
+        "7.386791493611652",
+        "1.707077474662896",
+        "9.550293940499783"
+      ]
+    }
+  },
+  {
+    "case": 11,
+    "density": {
+      "tight": 557,
+      "strict": 11789,
+      "correction_rank": 554,
+      "gap": "0"
+    },
+    "eight_point_rank": {
+      "support": 557,
+      "gram_coordinate_rank": 554,
+      "with_four_point_marginals": 557,
+      "prime": 65521,
+      "field_generator_mod_prime": 36895,
+      "empty_rank": 10
+    },
+    "split": {
+      "clique_fraction_floor": "0.49290076624039",
+      "cross_density_floor": "0.12115013822476",
+      "clique_degree_floor": "0.55433590850404",
+      "independent_degree_floor": "0.05971499596111",
+      "exact_selector_moment_zero": true,
+      "exact_centered_cross_cycle_zero": true
+    }
+  },
+  {
+    "case": 20,
+    "density": {
+      "tight": 557,
+      "strict": 11789,
+      "correction_rank": 554,
+      "gap": "0"
+    },
+    "eight_point_rank": {
+      "support": 557,
+      "gram_coordinate_rank": 554,
+      "with_four_point_marginals": 557,
+      "prime": 65521,
+      "field_generator_mod_prime": 29545,
+      "empty_rank": 10
+    },
+    "split": {
+      "clique_fraction_floor": "0.47320970564993",
+      "cross_density_floor": "0.26263329690919",
+      "clique_degree_floor": "0.61156237743485",
+      "independent_degree_floor": "0.12428062512427",
+      "exact_selector_moment_zero": true,
+      "exact_centered_cross_cycle_zero": true
+    }
+  },
+  {
+    "case": 41,
+    "density": {
+      "tight": 138,
+      "strict": 12208,
+      "sha256": "ded0249e719f5fe508d4c03a2847b7c9eb069016a7020290ab9d6fed44ad61d2"
+    },
+    "eight_point_rank": {
+      "support": 138,
+      "gram_coordinate_rank": 136,
+      "with_four_point_marginals": 138,
+      "prime": 65521,
+      "field_generator_mod_prime": 39753,
+      "empty_rank": 10
+    },
+    "deterministic": {
+      "parts_floor": [
+        "0.03355314604044",
+        "0.03355314604044",
+        "0.03355314604044",
+        "0.03355314604044",
+        "0.03355314604044",
+        "0.16644685395955",
+        "0.16644685395955",
+        "0.16644685395955",
+        "0.16644685395955",
+        "0.16644685395955"
+      ],
+      "density_floor": "0.07728590083592",
+      "root_mask": 16901,
+      "root_vertices": 6,
+      "root_coloring": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "root_placements": 200,
+      "neighbourhood_masks": [
+        3,
+        7,
+        6,
+        4,
+        1,
+        24,
+        56,
+        48,
+        32,
+        8
+      ],
+      "labelled_root_probability_floor": "0.00003483826431",
+      "all_zero_eight_hosts": 138,
+      "checked_nine_extensions": 35328,
+      "admitted_nine_extensions": 2629,
+      "constrained_gradient_zero": true,
+      "negative_hessian_principal_minors_floor": [
+        "4.376142297492237",
+        "0.589709204933834",
+        "0.044423706350405",
+        "0.002512498607091",
+        "0.000142100874662",
+        "0.000383289427111",
+        "0.000677630681777",
+        "0.000927824484343",
+        "0.001270026438727"
+      ]
+    }
+  },
+  {
+    "case": 42,
+    "density": {
+      "tight": 278,
+      "strict": 12068,
+      "correction_rank": 275,
+      "gap": "0"
+    },
+    "eight_point_rank": {
+      "support": 278,
+      "gram_coordinate_rank": 275,
+      "with_four_point_marginals": 278,
+      "prime": 65521,
+      "field_generator_mod_prime": 16881,
+      "empty_rank": 10
+    },
+    "deterministic": {
+      "parts_floor": [
+        "0.06351393163162",
+        "0.06351393163162",
+        "0.06351393163162",
+        "0.16268747862863",
+        "0.16268747862863",
+        "0.16268747862863",
+        "0.32139576921923"
+      ],
+      "density_floor": "0.06572675445516",
+      "root_mask": 784,
+      "root_vertices": 5,
+      "root_coloring": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "root_placements": 6,
+      "neighbourhood_masks": [
+        0,
+        8,
+        16,
+        26,
+        28,
+        25,
+        7
+      ],
+      "labelled_root_probability_floor": "0.00004068801461",
+      "all_zero_eight_hosts": 278,
+      "checked_nine_extensions": 71168,
+      "admitted_nine_extensions": 4818,
+      "constrained_gradient_zero": true,
+      "negative_hessian_principal_minors_floor": [
+        "2.876405639575975",
+        "3.016295008345160",
+        "2.540681069926992",
+        "5.525953456605703",
+        "8.712153594912856",
+        "12.109523243958275"
+      ]
+    }
+  },
+  {
+    "case": 57,
+    "density": {
+      "tight": 557,
+      "strict": 11789,
+      "correction_rank": 554,
+      "gap": "0"
+    },
+    "eight_point_rank": {
+      "support": 557,
+      "gram_coordinate_rank": 554,
+      "with_four_point_marginals": 557,
+      "prime": 65521,
+      "field_generator_mod_prime": 55051,
+      "empty_rank": 10
+    },
+    "split": {
+      "clique_fraction_floor": "0.66600535464008",
+      "cross_density_floor": "0.12642524715750",
+      "clique_degree_floor": "0.70823071022899",
+      "independent_degree_floor": "0.08419989156859",
+      "exact_selector_moment_zero": true,
+      "exact_centered_cross_cycle_zero": true
+    }
+  }
+]

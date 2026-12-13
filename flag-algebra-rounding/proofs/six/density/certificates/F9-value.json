@@ -1,0 +1,14 @@
+{
+  "case": 9,
+  "density_minimal_polynomial_low_to_high": [
+    -25,
+    140,
+    54
+  ],
+  "isolating_interval": [
+    "4193028474171/25000000000000",
+    "3354422779337/20000000000000"
+  ],
+  "approx": "0.1677211389668422833328210853855178397",
+  "exact_equality": true
+}

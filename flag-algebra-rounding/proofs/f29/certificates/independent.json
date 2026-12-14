@@ -1,0 +1,12 @@
+{
+  "hosts": 12346,
+  "permutations": 497790720,
+  "labelled_graphs": 268435456,
+  "flag_coordinates": 10306455,
+  "seed_tables": [
+    4,
+    5,
+    6
+  ],
+  "all_equal": true
+}

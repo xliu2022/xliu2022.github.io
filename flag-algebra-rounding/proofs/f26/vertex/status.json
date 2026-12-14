@@ -1,0 +1,93 @@
+{
+  "complete": true,
+  "units": "low, high, error, degree are in units of 1/1000000",
+  "full_domain": "nine mass bands, each with 10!/120 coordinate orders",
+  "bands": [
+    {
+      "low": 0,
+      "high": 50,
+      "error": 647,
+      "degree": 177000,
+      "first": 30240,
+      "direct": 30240,
+      "direct_nodes": 16250472
+    },
+    {
+      "low": 50,
+      "high": 75,
+      "error": 597,
+      "degree": 179000,
+      "first": 30240,
+      "direct": 30240,
+      "direct_nodes": 13608536
+    },
+    {
+      "low": 75,
+      "high": 100,
+      "error": 572,
+      "degree": 179000,
+      "first": 30240,
+      "direct": 30240,
+      "direct_nodes": 15974456
+    },
+    {
+      "low": 100,
+      "high": 150,
+      "error": 547,
+      "degree": 176000,
+      "first": 30240,
+      "direct": 30240,
+      "direct_nodes": 27352400
+    },
+    {
+      "low": 150,
+      "high": 200,
+      "error": 497,
+      "degree": 173000,
+      "first": 30240,
+      "direct": 30240,
+      "direct_nodes": 40580920
+    },
+    {
+      "low": 200,
+      "high": 250,
+      "error": 447,
+      "degree": 169000,
+      "first": 30240,
+      "direct": 30240,
+      "direct_nodes": 55834660
+    },
+    {
+      "low": 250,
+      "high": 300,
+      "error": 397,
+      "degree": 166500,
+      "first": 30240,
+      "direct": 30240,
+      "direct_nodes": 32605764
+    },
+    {
+      "low": 300,
+      "high": 350,
+      "error": 347,
+      "degree": 163500,
+      "first": 30240,
+      "direct": 30240,
+      "direct_nodes": 21647472
+    },
+    {
+      "low": 350,
+      "high": 385,
+      "error": 297,
+      "degree": 161500,
+      "first": 30240,
+      "direct": 30240,
+      "direct_nodes": 13686544
+    }
+  ],
+  "first_total": 272160,
+  "direct_total": 272160,
+  "target": "480/11111",
+  "missing_chambers": 0,
+  "missing_direct": 0
+}

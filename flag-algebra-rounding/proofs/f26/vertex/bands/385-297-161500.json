@@ -1,0 +1,1 @@
+{"mass":385,"error":297,"deviation":161500,"remaining":0,"passes":[{"mass_ppm":385,"error_ppm":297,"deviation_ppm":161500,"range":[0,30240],"stride":1,"budget":18000,"split":-4,"mass_box_ppm":[3600,12657],"nodes":13686544,"counts":[0,0,0,30240],"unresolved":[]}]}

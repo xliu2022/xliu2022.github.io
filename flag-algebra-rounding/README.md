@@ -9,7 +9,7 @@ This directory contains the certificates, verification programs and input data f
 | 3.1 | [A three-vertex path and two isolated vertices](proofs/p3isolates), [F₇₆](proofs/f76) | 8 | 12,346 | 37, 53 |
 | 3.1 | [F₉, F₄₁, F₄₂](proofs/six) and [F₁₉](proofs/f19-23-67) | 8 | 12,346 | 25, 138, 278, 41 |
 | 3.2 | [F₁₁, F₂₀, F₅₇](proofs/six) and [F₂₃, F₆₇](proofs/f19-23-67) | 8 | 12,346 | 557, 557, 557, 303, 999 |
-| 3.3 | Recursive constructions for [F₂₂](proofs/f22), [F₃₄, F₆₂](proofs/f34-62), [F₄₇](proofs/f47) and [F₇₄](proofs/f74) | 8 | 12,346 | — |
+| 3.3 | Recursive constructions for [F₂₂](proofs/f22), [F₂₆](proofs/f26), [F₂₉](proofs/f29), [F₃₄, F₆₂](proofs/f34-62), [F₄₇](proofs/f47) and [F₇₄](proofs/f74) | 8 | 12,346 | — |
 | 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
@@ -78,7 +78,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 
 ### Section 3.3. Recursive constructions
 
-Theorem 3.4 uses eight-vertex inequalities to find a partition, then local inequalities to correct it. The checks for F₂₂, F₃₄, F₆₂ and F₄₇ cover the initial flag products, the comparisons for a fixed vertex, the cost of changing pairs, and the optimization of the proportions. Use Linux, g++ with OpenMP, SageMath with NumPy and SciPy, and a system Python environment with NumPy and SymPy. The Petersen calculation uses all 30,240 orders of the ten proportions up to symmetry. Allow 12 GB of memory and 9 GB of temporary storage for this check.
+Theorems 3.4 and 3.5 use eight-vertex inequalities to find a partition and local inequalities to correct it. The checks for F₂₂, F₃₄, F₆₂ and F₄₇ cover the initial flag products, the comparisons for a fixed vertex, the cost of changing pairs, and the optimization of the proportions. Use Linux, g++ with OpenMP, SageMath with NumPy and SciPy, and a system Python environment with NumPy and SymPy. The F₄₇ calculation uses all 30,240 orders of the ten proportions up to symmetry. Allow 12 GB of memory and 9 GB of temporary storage for this check.
 
 ```sh
 (cd proofs/f22 && python3 verify.py --sage "$(command -v sage)" --threads 4)
@@ -101,6 +101,29 @@ python3 proofs/f74/verify.py --threads 4
 ```
 
 Use `--part seed` for the eight-vertex calculation. Two enumerations compare the flag products on all 12,346 graphs. The [170 integer Gram factors](proofs/f74/certificates/seed74/factors.npz) give an expected partition error below 1/20,000, including the squared deviations of the nine class proportions. Use `--part local` to rebuild the neighborhood and pair counts, check the [subdivision certificate](proofs/f74/certificates/root74-tree.txt) on all 9! coordinate orders, and verify the repair and proportion inequalities.
+
+For F₂₆ and F₂₉ use Python 3.10 or later with NumPy and assertions enabled, and a Linux C++17 compiler named `g++` with OpenMP, signed 128-bit integers and signed overflow checks. The verification programs work offline. They do not require SageMath or an SDP solver.
+
+For F₂₆, the [partition certificate](proofs/f26/source/previous/seed26) and [second certificate](proofs/f26/forbidden/structure) control the initial Petersen partition and a weighted sum of the densities of the path on six vertices, the bull and the house. The following checks include both flag enumerations, local counts, class sizes and the final inequalities. The last command also checks that the two sets of [coverage records](proofs/f26/vertex/status.json) account for the same 272,160 cases. It does not repeat the subdivisions.
+
+```sh
+(cd proofs/f26 && python3 verify.py --only previous --threads 4)
+(cd proofs/f26 && python3 forbidden/verify.py --threads 4)
+(cd proofs/f26 && python3 verify.py --only local --threads 4)
+(cd proofs/f26 && python3 vertex/verify.py --only finite)
+```
+
+To rerun the full F₂₆ proof, including the eight intervals used for the repair estimate and all 30,240 coordinate orders up to symmetry in each of the nine intervals used for the vertex estimates, run the following command. Allow at least 35 GB of temporary storage, about 13 GiB of memory per concurrent interval and substantial CPU time. Set `TMPDIR` to a larger volume if necessary. The option `--parallel 1` runs one interval at a time.
+
+```sh
+(cd proofs/f26 && python3 vertex/verify.py --prior --threads 4 --parallel 1)
+```
+
+For F₂₉ the [verifier](proofs/f29/verify_all.py) compares two enumerations of the eight-vertex inequalities on all 12,346 graphs. It checks the [partition bound](proofs/f29/certificates/plainseed) of 0.00049, the [local estimates](proofs/f29/certificates/local.json) up to 0.00055 in twelve intervals and the algebraic maximum for two disjoint iterated pentagon blowups. Allow 2 GB of temporary storage. The integer factors for the preliminary bound were obtained from the [six-vertex project](https://github.com/bodnalev/WarwickProjects/blob/29d205e2ea1e00da92fcf3184489d509ba0e93cd/levente/ind_6vtx/final/certs/inexact_29.pickle). Verification uses only the included integer factors.
+
+```sh
+python3 proofs/f29/verify_all.py --threads 4
+```
 
 ## Section 4.1. Inducibility of an oriented four-cycle with a chord
 

@@ -1,0 +1,1977 @@
+{
+  "pair_checks": {
+    "5parts_5vertices": {
+      "0,1": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,2": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,3": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,4": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,2": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,3": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,4": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "2,3": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "2,4": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "3,4": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      }
+    },
+    "5parts_6vertices": {
+      "0,1": {
+        "correct_distinct": 0,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,2": {
+        "correct_distinct": 0,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,3": {
+        "correct_distinct": 0,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,4": {
+        "correct_distinct": 0,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,2": {
+        "correct_distinct": 0,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,3": {
+        "correct_distinct": 0,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,4": {
+        "correct_distinct": 0,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "2,3": {
+        "correct_distinct": 0,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "2,4": {
+        "correct_distinct": 0,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "3,4": {
+        "correct_distinct": 0,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      }
+    },
+    "6parts_5vertices": {
+      "0,1": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,2": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,3": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,4": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,5": {
+        "correct_distinct": 0,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,2": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,3": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,4": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,5": {
+        "correct_distinct": 0,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "2,3": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "2,4": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "2,5": {
+        "correct_distinct": 0,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "3,4": {
+        "correct_distinct": 6,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "3,5": {
+        "correct_distinct": 0,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "4,5": {
+        "correct_distinct": 0,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      }
+    },
+    "6parts_6vertices": {
+      "0,1": {
+        "correct_distinct": 24,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,2": {
+        "correct_distinct": 24,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,3": {
+        "correct_distinct": 24,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,4": {
+        "correct_distinct": 24,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "0,5": {
+        "correct_distinct": 24,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,2": {
+        "correct_distinct": 24,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,3": {
+        "correct_distinct": 24,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,4": {
+        "correct_distinct": 24,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "1,5": {
+        "correct_distinct": 24,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "2,3": {
+        "correct_distinct": 24,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "2,4": {
+        "correct_distinct": 24,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "2,5": {
+        "correct_distinct": 24,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "3,4": {
+        "correct_distinct": 24,
+        "correct_repeated": 0,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "3,5": {
+        "correct_distinct": 24,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      },
+      "4,5": {
+        "correct_distinct": 24,
+        "correct_repeated": 24,
+        "wrong_distinct": 0,
+        "wrong_repeated": 0
+      }
+    }
+  },
+  "root_boolean_checks": {
+    "5parts_5vertices": [
+      {
+        "distance": 0,
+        "distinct_completions": 1,
+        "profiles": 10
+      },
+      {
+        "distance": 1,
+        "distinct_completions": 0,
+        "profiles": 20
+      },
+      {
+        "distance": 2,
+        "distinct_completions": 0,
+        "profiles": 2
+      }
+    ],
+    "5parts_6vertices": [
+      {
+        "distance": 0,
+        "distinct_completions": 0,
+        "profiles": 10
+      },
+      {
+        "distance": 1,
+        "distinct_completions": 0,
+        "profiles": 20
+      },
+      {
+        "distance": 2,
+        "distinct_completions": 0,
+        "profiles": 1
+      },
+      {
+        "distance": 2,
+        "distinct_completions": 1,
+        "profiles": 1
+      }
+    ],
+    "6parts_5vertices": [
+      {
+        "distance": 0,
+        "distinct_completions": 0,
+        "profiles": 2
+      },
+      {
+        "distance": 0,
+        "distinct_completions": 1,
+        "profiles": 10
+      },
+      {
+        "distance": 1,
+        "distinct_completions": 0,
+        "profiles": 25
+      },
+      {
+        "distance": 1,
+        "distinct_completions": 1,
+        "profiles": 10
+      },
+      {
+        "distance": 2,
+        "distinct_completions": 0,
+        "profiles": 16
+      },
+      {
+        "distance": 3,
+        "distinct_completions": 0,
+        "profiles": 1
+      }
+    ],
+    "6parts_6vertices": [
+      {
+        "distance": 0,
+        "distinct_completions": 1,
+        "profiles": 12
+      },
+      {
+        "distance": 1,
+        "distinct_completions": 0,
+        "profiles": 35
+      },
+      {
+        "distance": 2,
+        "distinct_completions": 0,
+        "profiles": 16
+      },
+      {
+        "distance": 3,
+        "distinct_completions": 0,
+        "profiles": 1
+      }
+    ]
+  },
+  "root_upper_polynomials": {
+    "5parts_5vertices": {
+      "terms": [
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "nonneighbor_exponents": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 24,
+          "distinct_coefficient": 24
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "coefficient": 24,
+          "distinct_coefficient": 24
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "nonneighbor_exponents": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "coefficient": 24,
+          "distinct_coefficient": 24
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "coefficient": 24,
+          "distinct_coefficient": 24
+        },
+        {
+          "neighbor_exponents": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "coefficient": 24,
+          "distinct_coefficient": 24
+        },
+        {
+          "neighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        }
+      ]
+    },
+    "5parts_6vertices": {
+      "terms": [
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "coefficient": 120,
+          "distinct_coefficient": 120
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "nonneighbor_exponents": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "nonneighbor_exponents": [
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            1
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        }
+      ]
+    },
+    "6parts_5vertices": {
+      "terms": [
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "nonneighbor_exponents": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 24,
+          "distinct_coefficient": 24
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "coefficient": 24,
+          "distinct_coefficient": 24
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": 24,
+          "distinct_coefficient": 24
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 24,
+          "distinct_coefficient": 24
+        },
+        {
+          "neighbor_exponents": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "coefficient": 24,
+          "distinct_coefficient": 24
+        },
+        {
+          "neighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        }
+      ]
+    },
+    "6parts_6vertices": {
+      "terms": [
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": 120,
+          "distinct_coefficient": 120
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 12,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "nonneighbor_exponents": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "nonneighbor_exponents": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            1
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            1
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            1,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "nonneighbor_exponents": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "coefficient": 120,
+          "distinct_coefficient": 120
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            1,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "coefficient": 120,
+          "distinct_coefficient": 120
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "coefficient": 120,
+          "distinct_coefficient": 120
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": 120,
+          "distinct_coefficient": 120
+        },
+        {
+          "neighbor_exponents": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "coefficient": 120,
+          "distinct_coefficient": 120
+        },
+        {
+          "neighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            2,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        },
+        {
+          "neighbor_exponents": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonneighbor_exponents": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": 60,
+          "distinct_coefficient": 0
+        }
+      ]
+    }
+  },
+  "hessian_checks": {
+    "outer": {
+      "negative_product_bound": "1539/6400",
+      "positive_remainder_bound": "246017817/12691250000",
+      "margin": "44893299303/203060000000",
+      "margin_decimal": 0.22108391265143307
+    },
+    "inner": {
+      "negative_product_bound": "498636/75625",
+      "positive_remainder_bound": "1433487/9230000",
+      "margin": "7190404521/1116830000",
+      "margin_decimal": 6.438226517016914
+    }
+  }
+}

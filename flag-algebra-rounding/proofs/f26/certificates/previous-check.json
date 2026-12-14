@@ -1,0 +1,14 @@
+{
+  "seed26": {
+    "row_sha256": "cec7b0ddd035d4e1add7b0a6fbda8f38a495aab14b750704dfe84944cbbb2d59",
+    "verified_rows": 12346
+  },
+  "density26": {
+    "row_sha256": "0fb2677ae11b15da354505a10ee0d820c361bd02f06903e748fdcf6719cc7c1b",
+    "verified_rows": 12346
+  },
+  "seed47": {
+    "row_sha256": "ac2c14674a176bf12bf9f6aeba6db4551b53dc069973f09a6903581f459e324a",
+    "verified_rows": 12346
+  }
+}

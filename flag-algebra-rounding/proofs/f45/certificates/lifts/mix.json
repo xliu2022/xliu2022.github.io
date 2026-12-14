@@ -1,0 +1,22 @@
+[
+  {
+    "weights": {
+      "hinge100": 914980540,
+      "two25": 22777460,
+      "withSevenSmall": 62212001
+    },
+    "den": 1000000000,
+    "eta": 86613583,
+    "family": "all"
+  },
+  {
+    "weights": {
+      "hinge100": 864440735,
+      "two14": 78004584,
+      "withSevenSmall": 57524681
+    },
+    "den": 1000000000,
+    "eta": 101083645,
+    "family": "pair"
+  }
+]

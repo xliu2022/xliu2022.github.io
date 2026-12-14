@@ -1,0 +1,9 @@
+{
+  "commit": "5d395ba17181f5e01f7d9d8782b0b5704065f68e",
+  "url": "https://github.com/lluiseriksson/schlafli-f45-exact-inducibility",
+  "sha256": {
+    "scripts/verify_D_full_orbits_exact.c": "8450eac204b487efcdd85f74fb108baef10ca6923bf52508c0953391ee152a69",
+    "certs/D_full_WE6_exact_cert.json": "1cf9e55a055d8fe125651dbf600ccb218ecd694846c7e810b9e42c78ed0dd2f3",
+    "LICENSE": "8d3e798f4830466f0423a0da6de27a3dc984ced874a609149e379e1d4dd69ca0"
+  }
+}

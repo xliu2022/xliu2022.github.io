@@ -1,0 +1,134 @@
+{
+  "anchors": [
+    3,
+    7,
+    8,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    21,
+    22,
+    23,
+    25,
+    26
+  ],
+  "ambiguous_pairs": [
+    [
+      0,
+      24
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      6,
+      17
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      19,
+      20
+    ]
+  ],
+  "wagner_landmark_subsets": [
+    [
+      3,
+      8,
+      12,
+      13,
+      14,
+      23,
+      25,
+      26
+    ],
+    [
+      3,
+      10,
+      12,
+      14,
+      15,
+      21,
+      22,
+      23
+    ],
+    [
+      3,
+      10,
+      12,
+      14,
+      15,
+      23,
+      25,
+      26
+    ],
+    [
+      8,
+      10,
+      13,
+      15,
+      21,
+      22,
+      25,
+      26
+    ],
+    [
+      8,
+      10,
+      14,
+      15,
+      21,
+      22,
+      23,
+      26
+    ]
+  ],
+  "prefix_counts": [
+    2,
+    4,
+    8,
+    16,
+    30,
+    43,
+    73,
+    87,
+    145,
+    71,
+    51,
+    43,
+    42,
+    43,
+    44
+  ],
+  "one_vertex_signatures": 44,
+  "noncanonical": 32724,
+  "pair_rules": 405,
+  "min_four_vertex_witnesses": 4,
+  "max_four_vertex_witnesses": 109,
+  "uniform_code_min_mismatches": [
+    1,
+    5
+  ],
+  "zero_mismatch_coarse_classes_per_color": 1,
+  "clean_mixed_invalid_codes": 628,
+  "min_clean_mixed_five_witnesses": 10,
+  "coarse_cost_upper": "7/50000",
+  "min_single_mass": "1/40",
+  "max_coarse_mass": "87/1000",
+  "seed_probability_lower": "97/125",
+  "incidence_error_upper": "7/485",
+  "external_mass_upper": "7/485",
+  "mass_of_each_canonical_cell_upper": "9839/97000",
+  "candidate_inducibility": "345600/7174453"
+}

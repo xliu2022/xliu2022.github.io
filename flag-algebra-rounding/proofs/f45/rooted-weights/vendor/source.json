@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/lluiseriksson/schlafli-f45-exact-inducibility",
+  "commit": "5d395ba17181f5e01f7d9d8782b0b5704065f68e",
+  "sha256": {
+    "LICENSE": "8d3e798f4830466f0423a0da6de27a3dc984ced874a609149e379e1d4dd69ca0",
+    "certs/D_full_WE6_exact_cert.json": "1cf9e55a055d8fe125651dbf600ccb218ecd694846c7e810b9e42c78ed0dd2f3",
+    "certs/L2_concavity_exact_cert.json": "29d89e8a8aa7fa1287b0cf739cda45365a2bdb73efa9adc2b5a5185c3217f82a",
+    "certs/L3_int64.bin": "e1c026bac9e2d1538fc99ddb5527590580af383e0cf3dabaac6f06cb3d28d309",
+    "certs/L4_int64.bin": "9d636abb90c22421f7c2943f0d1c5081605a8710aa4f4ae540b52b9ebfe9a7b4",
+    "certs/L5_int64.bin": "427c8f3844f652b29e181467c92fd98ffa076fc83cb00fabd04ccc8f452e2371",
+    "scripts/verify_D_full_orbits_exact.c": "8450eac204b487efcdd85f74fb108baef10ca6923bf52508c0953391ee152a69",
+    "scripts/verify_L2_gershgorin_exact.c": "b774e05c4454adfa4f6da1c5e65019546b53f27e2da989315e31ddf997182515"
+  }
+}

@@ -10,6 +10,7 @@ This directory contains the certificates, verification programs and input data f
 | 3.1 | [F₉, F₄₁, F₄₂](proofs/six) and [F₁₉](proofs/f19-23-67) | 8 | 12,346 | 25, 138, 278, 41 |
 | 3.2 | [F₁₁, F₂₀, F₅₇](proofs/six) and [F₂₃, F₆₇](proofs/f19-23-67) | 8 | 12,346 | 557, 557, 557, 303, 999 |
 | 3.3 | Recursive constructions for [F₂₂](proofs/f22), [F₂₆](proofs/f26), [F₂₉](proofs/f29), [F₃₄, F₆₂](proofs/f34-62), [F₄₇](proofs/f47) and [F₇₄](proofs/f74) | 8 | 12,346 | — |
+| 3.3 | [F₄₅ and the complement of the Schläfli graph](proofs/f45) | 8, 9, 10 | 12,346, 274,668, 12,005,168 | — |
 | 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
@@ -124,6 +125,12 @@ For F₂₉ the [verifier](proofs/f29/verify_all.py) compares two enumerations o
 ```sh
 python3 proofs/f29/verify_all.py --threads 4
 ```
+
+For Theorem 3.6 on [F₄₅](proofs/f45), use Python 3.10 or later with NumPy and SciPy, nauty's geng on PATH, and C11 and C++17 compilers with OpenMP. The [verification guide](proofs/f45/README.md) lists the dependencies and the four stages. The ten-vertex calculation covers all 12,005,168 graphs up to isomorphism. The other checks recover the 27 classes and their proportions. The two vendor directories include [Lluis Eriksson's certificates](https://github.com/lluiseriksson/schlafli-f45-exact-inducibility/tree/5d395ba17181f5e01f7d9d8782b0b5704065f68e) with their MIT license.
+
+~~~sh
+python3 proofs/f45/verify.py --threads 4
+~~~
 
 ## Section 4.1. Inducibility of an oriented four-cycle with a chord
 

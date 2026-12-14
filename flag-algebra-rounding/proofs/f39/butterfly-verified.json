@@ -1,0 +1,17 @@
+{
+  "public_bound": "5/32",
+  "joint_coefficient_proved": "1/6",
+  "negative_classes_orders_7_to_13": [
+    5,
+    3,
+    4,
+    2,
+    1,
+    1,
+    0
+  ],
+  "seven_hosts": 1044,
+  "eight_hosts": 12346,
+  "coefficient_at_order_eight": "452411637108212170720271919063999432868372491869/11311797121678464622136454456870141297573328453632",
+  "minimizing_host": 3388
+}

@@ -7,6 +7,9 @@ This directory contains the certificates, verification programs and input data f
 | 2.1 | [Five vertices spanning five edges](proofs/five) and [stability](proofs/stability) | 8 | 12,346 | 465 |
 | 2.2 | Seven vertices spanning [five or seven edges](proofs/edge75-77) or [eight edges](proofs/edge78) | 8 | 12,346 | 88, 69, 40 |
 | 3.1 | [A three-vertex path and two isolated vertices](proofs/p3isolates), [F₇₆](proofs/f76) | 8 | 12,346 | 37, 53 |
+| 3.1 | [Triangle with two leaves H and F₁₈](proofs/f18) | 8 | 12,346 | 83, 236 |
+| 3.1 | [F₃₉ and the butterfly](proofs/f39) | 7, 8 | 1,044, 12,346 | — |
+| 3.1 | [F₅₂ and the degree gap](proofs/f52) | — | — | — |
 | 3.1 | [F₉, F₄₁, F₄₂](proofs/six) and [F₁₉](proofs/f19-23-67) | 8 | 12,346 | 25, 138, 278, 41 |
 | 3.2 | [F₁₁, F₂₀, F₅₇](proofs/six) and [F₂₃, F₆₇](proofs/f19-23-67) | 8 | 12,346 | 557, 557, 557, 303, 999 |
 | 3.3 | Recursive constructions for [F₂₂](proofs/f22), [F₂₆](proofs/f26), [F₂₉](proofs/f29), [F₃₄, F₆₂](proofs/f34-62), [F₄₇](proofs/f47) and [F₇₄](proofs/f74) | 8 | 12,346 | — |
@@ -68,7 +71,15 @@ do
 done
 ```
 
-The other computations in Sections 3.1 and 3.2 also use SageMath with NumPy, SciPy, NetworkX and Arb. Run on Linux with Python assertions enabled. Use a single worker for the verification steps if memory is limited.
+For Theorem 3.2, run the following three commands with Bash, Python 3.10 or later, NumPy and g++ with C++17 and OpenMP. Install the GMP development headers for the second check of [H and F₁₈](proofs/f18). For [F₃₉](proofs/f39), the two eight-vertex inequalities choose a four-cycle and the seven-vertex certificate controls the remaining component. The [F₅₂ computations](proofs/f52) check the degree and weight arguments. Each directory contains a guide to the inputs and expected output.
+
+~~~sh
+bash proofs/f18/replay.sh 4
+bash proofs/f39/replay.sh 4
+bash proofs/f52/replay.sh 4
+~~~
+
+The remaining computations in Sections 3.1 and 3.2 use SageMath with NumPy, SciPy, NetworkX and Arb. Run on Linux with Python assertions enabled. Use a single worker for the verification steps if memory is limited.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
@@ -79,7 +90,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 
 ### Section 3.3. Recursive constructions
 
-Theorems 3.4 and 3.5 use eight-vertex inequalities to find a partition and local inequalities to correct it. The checks for F₂₂, F₃₄, F₆₂ and F₄₇ cover the initial flag products, the comparisons for a fixed vertex, the cost of changing pairs, and the optimization of the proportions. Use Linux, g++ with OpenMP, SageMath with NumPy and SciPy, and a system Python environment with NumPy and SymPy. The F₄₇ calculation uses all 30,240 orders of the ten proportions up to symmetry. Allow 12 GB of memory and 9 GB of temporary storage for this check.
+Theorems 3.5 and 3.6 use eight-vertex inequalities to find a partition and local inequalities to correct it. The checks for F₂₂, F₃₄, F₆₂ and F₄₇ cover the initial flag products, the comparisons for a fixed vertex, the cost of changing pairs, and the optimization of the proportions. Use Linux, g++ with OpenMP, SageMath with NumPy and SciPy, and a system Python environment with NumPy and SymPy. The F₄₇ calculation uses all 30,240 orders of the ten proportions up to symmetry. Allow 12 GB of memory and 9 GB of temporary storage for this check.
 
 ```sh
 (cd proofs/f22 && python3 verify.py --sage "$(command -v sage)" --threads 4)
@@ -126,7 +137,7 @@ For F₂₉ the [verifier](proofs/f29/verify_all.py) compares two enumerations o
 python3 proofs/f29/verify_all.py --threads 4
 ```
 
-For Theorem 3.6 on [F₄₅](proofs/f45), use Python 3.10 or later with NumPy and SciPy, nauty's geng on PATH, and C11 and C++17 compilers with OpenMP. The [verification guide](proofs/f45/README.md) lists the dependencies and the four stages. The ten-vertex calculation covers all 12,005,168 graphs up to isomorphism. The other checks recover the 27 classes and their proportions. The two vendor directories include [Lluis Eriksson's certificates](https://github.com/lluiseriksson/schlafli-f45-exact-inducibility/tree/5d395ba17181f5e01f7d9d8782b0b5704065f68e) with their MIT license.
+For Theorem 3.7 on [F₄₅](proofs/f45), use Python 3.10 or later with NumPy and SciPy, nauty's geng on PATH, and C11 and C++17 compilers with OpenMP. The [verification guide](proofs/f45/README.md) lists the dependencies and the four stages. The ten-vertex calculation covers all 12,005,168 graphs up to isomorphism. The other checks recover the 27 classes and their proportions. The two vendor directories include [Lluis Eriksson's certificates](https://github.com/lluiseriksson/schlafli-f45-exact-inducibility/tree/5d395ba17181f5e01f7d9d8782b0b5704065f68e) with their MIT license.
 
 ~~~sh
 python3 proofs/f45/verify.py --threads 4

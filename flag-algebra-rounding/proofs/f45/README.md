@@ -1,6 +1,6 @@
 # The Schläfli construction for F₄₅
 
-Theorem 3.6 concerns the four-cycle with a leaf at each of two adjacent vertices. For unrestricted graphs its inducibility is 345600/7174453. The unique extremal graphon is the iterated balanced blowup of the 27-vertex complement of the Schläfli graph. The stability conclusion allows o(n²) edge edits.
+Theorem 3.7 concerns the four-cycle with a leaf at each of two adjacent vertices. For unrestricted graphs its inducibility is 345600/7174453. The unique extremal graphon is the iterated balanced blowup of the 27-vertex complement of the Schläfli graph. The stability conclusion allows o(n²) edge edits.
 
 Run the following command from this directory with Python 3.10 or later, NumPy, SciPy, and assertions enabled.
 

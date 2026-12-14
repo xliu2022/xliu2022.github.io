@@ -1,0 +1,12 @@
+{
+  "entrance": "3/100000",
+  "boxes_tested": 47823,
+  "admissible_boxes": 7221,
+  "a_lower": "53/64",
+  "a_upper": "41894531/50000000",
+  "core_degree_upper": "352403/50000000",
+  "outside_degree_upper": "5553/6250000",
+  "cross_pair_margin_lower": "499771/12500000",
+  "internal_pair_margin_lower": "40897/20000000",
+  "detector_per_edit_lower": "271881507/100000000"
+}

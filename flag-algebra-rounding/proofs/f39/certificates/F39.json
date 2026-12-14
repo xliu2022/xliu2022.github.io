@@ -1,0 +1,11 @@
+{
+  "case": 39,
+  "form": "unrestricted order-8 upper, dyadic Gram factors",
+  "bits": 46,
+  "upper": [
+    "87204086375561128028262117931",
+    "1386492843999625907887019130880"
+  ],
+  "approx": 0.06289544641572248,
+  "maximum_host_index": 4511
+}

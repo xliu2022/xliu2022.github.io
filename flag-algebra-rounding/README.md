@@ -20,6 +20,7 @@ This directory contains the certificates, verification programs and input data f
 | 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
+| 4.4 | [Packing density and stability of 1342](proofs/pp1342) | 7 | 5,040 | — |
 | 5 | [Four-cliques](proofs/four) | 8 | 6,431 | 835 |
 | 6 | [Triangle-degrees and tetrahedron coverings](proofs/triangles) | 8 | 12,346 | 682 |
 | 7 | [Baber–Talbot H₉](proofs/h9) | 7 | 2,851,342 | 25 |
@@ -183,6 +184,14 @@ The path certificate uses SageMath, a C++17 compiler with OpenMP, and nauty. The
 OR14_THREADS=4 bash proofs/path7/verify.sh
 python3 proofs/path7/path_extensions.py
 ```
+
+## Section 4.4. Packing 1342
+
+For [the permutation 1342](proofs/pp1342), use Bash, Python 3.10 or later, NumPy, python-flint and GNU g++ with C++17 and OpenMP. The checks cover seven-point flag inequalities, the geometric decomposition, interval bounds, the seven-block optimum and the [degree-144 polynomial](proofs/pp1342/results/p1342.json). The argument sets the number of workers.
+
+~~~sh
+bash proofs/pp1342/replay.sh 4
+~~~
 
 ## Section 5. Four-cliques
 

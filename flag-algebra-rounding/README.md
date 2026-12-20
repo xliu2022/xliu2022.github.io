@@ -1,33 +1,42 @@
 # Applications of flag algebras in extremal combinatorics
 
-This directory contains the certificates, verification programs and input data for Xizhi Liu's paper. The section numbers refer to the paper. For each density certificate, the last two columns count configurations up to isomorphism and record how many give equality. Counts within a row follow the order of the targets. A dash indicates that the checks use other inequalities or enumerations.
+This directory contains the certificates, verification programs and input data for Xizhi Liu's report *Flag Algebras, Codex, and an Expensive Workstation* and the earlier version *Applications of flag algebras in extremal combinatorics*.
 
-| Section | Problem and files | Vertices | Configurations | Tight |
-| --- | --- | ---: | ---: | ---: |
-| 2.1 | [Five vertices spanning five edges](proofs/five) and [stability](proofs/stability) | 8 | 12,346 | 465 |
-| 2.2 | Seven vertices spanning [five or seven edges](proofs/edge75-77) or [eight edges](proofs/edge78) | 8 | 12,346 | 88, 69, 40 |
-| 3.1 | [A three-vertex path and two isolated vertices](proofs/p3isolates), [F₇₆](proofs/f76) | 8 | 12,346 | 37, 53 |
-| 3.1 | [Triangle with two leaves H and F₁₈](proofs/f18) | 8 | 12,346 | 83, 236 |
-| 3.1 | [F₃₉ and the butterfly](proofs/f39) | 7, 8 | 1,044, 12,346 | — |
-| 3.1 | [F₅₂ and the degree gap](proofs/f52) | — | — | — |
-| 3.1 | [F₆₆ and an induced path](proofs/f66), partition and joint inequalities | 8 | 12,346 | 0, 37 |
-| 3.1 | [A paw and an isolated vertex, J](proofs/paw-isolate) | 8 | 12,346 | 99 |
-| 3.1 | [A diamond and an edge, F₄₈](proofs/f48), partition inequality | 8 | 12,346 | 0 |
-| 3.1 | [F₉, F₄₁, F₄₂](proofs/six) and [F₁₉](proofs/f19-23-67) | 8 | 12,346 | 25, 138, 278, 41 |
-| 3.2 | [F₁₁, F₂₀, F₅₇](proofs/six) and [F₂₃, F₆₇](proofs/f19-23-67) | 8 | 12,346 | 557, 557, 557, 303, 999 |
-| 3.3 | Recursive constructions for [F₂₂](proofs/f22), [F₂₆](proofs/f26), [F₂₉](proofs/f29), [F₃₄, F₆₂](proofs/f34-62), [F₄₇](proofs/f47) and [F₇₄](proofs/f74) | 8 | 12,346 | — |
-| 3.3 | [F₄₅ and the complement of the Schläfli graph](proofs/f45) | 8, 9, 10 | 12,346, 274,668, 12,005,168 | — |
-| 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
-| 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
-| 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
-| 4.4 | [Packing density and stability of 1342](proofs/pp1342) | 7 | 5,040 | — |
-| 5 | [Four-cliques](proofs/four) | 8 | 6,431 | 835 |
-| 6 | [Triangle-degrees and tetrahedron coverings](proofs/triangles) | 8 | 12,346 | 682 |
-| 7 | [Baber–Talbot H₉](proofs/h9) | 7 | 2,851,342 | 25 |
-| 7 | [Baber–Talbot H₁₀](proofs/h10) and [stability](proofs/stability) | 6 | 1,503 | 17 |
-| 8 | [Cancellative triple systems](proofs/fano) | 6 | 804 | 19 |
+## Verification by theorem
 
-The programs check the finite calculations. The paper and the accompanying proofs explain the asymptotic arguments. Some enumerations count several targets in one pass. The shared tables retain their original column order. The commands below verify the cases listed above.
+The first column follows the report. The second gives the section of the earlier version and matches the [verification instructions](#getting-the-files) below. Follow a problem link to open its files.
+
+For density certificates, the last two columns count configurations up to isomorphism and record how many give equality. Counts within a row follow the order of the targets. A dash indicates that the checks use other inequalities or enumerations.
+
+| Theorem | Earlier section | Problem and files | Vertices | Configurations | Tight |
+| --- | --- | --- | ---: | ---: | ---: |
+| 2.1 | 2.1 | [Five vertices spanning five edges](proofs/five) and [stability](proofs/stability) | 8 | 12,346 | 465 |
+| 2.2 | 2.2 | Seven vertices spanning [five or seven edges](proofs/edge75-77) or [eight edges](proofs/edge78) | 8 | 12,346 | 88, 69, 40 |
+| 3.1 | 3.1 | [A three-vertex path and two isolated vertices](proofs/p3isolates), [F₇₆](proofs/f76) | 8 | 12,346 | 37, 53 |
+| 3.2 | 3.1 | [Triangle with two leaves H and F₁₈](proofs/f18) | 8 | 12,346 | 83, 236 |
+| 3.2 | 3.1 | [F₃₉ and the butterfly](proofs/f39) | 7, 8 | 1,044, 12,346 | — |
+| 3.2 | 3.1 | [F₅₂ and the degree gap](proofs/f52) | — | — | — |
+| 3.2 | 3.1 | [F₆₆ and an induced path](proofs/f66) and the [joint inequality](proofs/p3isolates) | 8 | 12,346 | 0, 37 |
+| 3.3 | 3.1 | [A paw and an isolated vertex, J](proofs/paw-isolate) | 8 | 12,346 | 99 |
+| 3.3 | 3.1 | [A diamond and an edge, F₄₈](proofs/f48), partition inequality | 8 | 12,346 | 0 |
+| 3.4 | 3.1 | [F₉, F₄₁, F₄₂](proofs/six) and [F₁₉](proofs/f19-23-67) | 8 | 12,346 | 25, 138, 278, 41 |
+| 3.5 | 3.2 | [F₁₁, F₂₀, F₅₇](proofs/six) and [F₂₃, F₆₇](proofs/f19-23-67) | 8 | 12,346 | 557, 557, 557, 303, 999 |
+| 3.6 | 3.3 | Recursive constructions for [F₂₂](proofs/f22), [F₂₆](proofs/f26), [F₃₄, F₆₂](proofs/f34-62), [F₄₇](proofs/f47) and [F₇₄](proofs/f74) | 8 | 12,346 | — |
+| 3.7 | 3.3 | [F₂₉ and two iterated five-cycles](proofs/f29) | 8 | 12,346 | — |
+| 3.8 | 3.3 | [F₄₅ and the complement of the Schläfli graph](proofs/f45) | 8, 9, 10 | 12,346, 274,668, 12,005,168 | — |
+| 4.1 | 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
+| 4.2 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
+| 4.3 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
+| 5.1 | 4.4 | [Packing density of 1342, minimal polynomial and stability](proofs/pp1342) | 7 | 5,040 | — |
+| 6.1 | 5 | [Four-clique density, stability and the finite classification](proofs/four) | 8 | 6,431 | 835 |
+| 6.2, 6.3 | 6 | [Triangle-degrees and the equality cases for joins](proofs/triangles) | 8 | 12,346 | 682 |
+| 6.4 | 6 | Unequal joins, by direct counting in Section 6.3 of the report | — | — | — |
+| 7.1 | 6 | Tetrahedron coverings via the [triangle-degree inequality](proofs/triangles) in the proof of Theorem 6.2 | 8 | 12,346 | 682 |
+| 7.2 | 7 | [Baber–Talbot H₉](proofs/h9) | 7 | 2,851,342 | 25 |
+| 7.2 | 7 | [Baber–Talbot H₁₀](proofs/h10) and [stability](proofs/stability) | 6 | 1,503 | 17 |
+| 7.3, 7.4 | 8 | [Cancellative triple systems](proofs/fano) | 6 | 804 | 19 |
+
+The programs verify the finite calculations. The report outlines the arguments that derive the extremal structures and stability results from these calculations. The accompanying archive contains the detailed proofs. Some enumerations count several targets in one pass. The shared tables retain their original column order.
 
 ## Getting the files
 

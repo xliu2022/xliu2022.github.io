@@ -23,8 +23,8 @@ To download just this directory from the repository, run
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/xliu2022/xliu2022.github.io.git tight-cycle-checks
 cd tight-cycle-checks
-git sparse-checkout set tight-cycles-4
-cd tight-cycles-4
+git sparse-checkout set 4-uniform-tight-cycles
+cd 4-uniform-tight-cycles
 ```
 
 From this directory, check the files and run all five calculations with

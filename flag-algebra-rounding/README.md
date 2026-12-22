@@ -35,6 +35,9 @@ For density certificates, the last two columns count configurations up to isomor
 | 7.2 | 7 | [Baber–Talbot H₉](proofs/h9) | 7 | 2,851,342 | 25 |
 | 7.2 | 7 | [Baber–Talbot H₁₀](proofs/h10) and [stability](proofs/stability) | 6 | 1,503 | 17 |
 | 7.3, 7.4 | 8 | [Cancellative triple systems](proofs/fano) | 6 | 804 | 19 |
+| 8.1 | — | [4-uniform tight six-cycle](proofs/4-uniform-tight-cycles/cycle-6) and [cycles of length at least nine](proofs/4-uniform-tight-cycles/cycles-long) with length not divisible by four | 7 | 1,175,070 and 311,537 | 4 and 7 |
+| 8.1 | — | [Upper bound of 0.515235 for the tight seven-cycle](proofs/4-uniform-tight-cycles/cycle-7) | 7, 8 | 3,117,369 seven-vertex types | — |
+| 8.2 | — | Odd tight cycles minus one edge at [length seven](proofs/4-uniform-tight-cycles/minus-7) and [odd lengths at least nine](proofs/4-uniform-tight-cycles/minus-long) | 7, 8 | 100,349 and 11,839 seven-vertex types | — |
 
 The programs verify the finite calculations. The report outlines the arguments that derive the extremal structures and stability results from these calculations. The accompanying archive contains the detailed proofs. Some enumerations count several targets in one pass. The shared tables retain their original column order.
 
@@ -265,3 +268,11 @@ python3 proofs/fano/supplementary/verify.py proofs/fano/supplementary/certificat
 ```
 
 The [Fano directory](proofs/fano) includes the [exact certificate](proofs/fano/supplementary/certificate.json.gz), [verification script](proofs/fano/supplementary/verify.py), and [instructions and input files for repeating the search and rounding](proofs/fano/reproduction).
+
+## 4-uniform tight cycles (Theorems 8.1 and 8.2)
+
+The [tight cycle directory](proofs/4-uniform-tight-cycles) contains the five sets of certificates and their verification programs. The [instructions](proofs/4-uniform-tight-cycles#running-the-checks) list the compiler and Python requirements and explain how to run one calculation at a time. From the directory containing this README, run all five with
+
+```bash
+bash proofs/4-uniform-tight-cycles/check.sh
+```

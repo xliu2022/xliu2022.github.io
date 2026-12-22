@@ -28,6 +28,7 @@ For density certificates, the last two columns count configurations up to isomor
 | 4.2 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
 | 5.1 | 4.4 | [Packing density of 1342, minimal polynomial and stability](proofs/pp1342) | 7 | 5,040 | — |
+| 5.2 | — | [Packing density of 2413, uniqueness and weak stability](proofs/pp2413) | 6, 7, 8 | — | — |
 | 6.1 | 5 | [Four-clique density, stability and the finite classification](proofs/four) | 8 | 6,431 | 835 |
 | 6.2, 6.3 | 6 | [Triangle-degrees and the equality cases for joins](proofs/triangles) | 8 | 12,346 | 682 |
 | 6.4 | 6 | Unequal joins, by direct counting in Section 6.3 of the report | — | — | — |
@@ -35,6 +36,8 @@ For density certificates, the last two columns count configurations up to isomor
 | 7.2 | 7 | [Baber–Talbot H₉](proofs/h9) | 7 | 2,851,342 | 25 |
 | 7.2 | 7 | [Baber–Talbot H₁₀](proofs/h10) and [stability](proofs/stability) | 6 | 1,503 | 17 |
 | 7.3, 7.4 | 8 | [Cancellative triple systems](proofs/fano) | 6 | 804 | 19 |
+| 7.5 | — | [Turán density of the pair K₄⁻ and C₅⁽³⁾, stability and equality cases](proofs/k4minus-c5) | 6, 8 | 6,062 colored and 5,704,357 uncolored | — |
+| 7.6 | — | [The 714 intervals for the mean squared codegree](proofs/k4minus-c5/prior/spectrum/mixed.tsv) and [verification](proofs/k4minus-c5/prior/spectrum/verify.py) | — | — | — |
 | 8.1 | — | [4-uniform tight six-cycle](proofs/4-uniform-tight-cycles/cycle-6) and [cycles of length at least nine](proofs/4-uniform-tight-cycles/cycles-long) with length not divisible by four | 7 | 1,175,070 and 311,537 | 4 and 7 |
 | 8.1 | — | [Upper bound of 0.515235 for the tight seven-cycle](proofs/4-uniform-tight-cycles/cycle-7) | 7, 8 | 3,117,369 seven-vertex types | — |
 | 8.2 | — | Odd tight cycles minus one edge at [length seven](proofs/4-uniform-tight-cycles/minus-7) and [odd lengths at least nine](proofs/4-uniform-tight-cycles/minus-long) | 7, 8 | 100,349 and 11,839 seven-vertex types | — |
@@ -268,6 +271,22 @@ python3 proofs/fano/supplementary/verify.py proofs/fano/supplementary/certificat
 ```
 
 The [Fano directory](proofs/fano) includes the [exact certificate](proofs/fano/supplementary/certificate.json.gz), [verification script](proofs/fano/supplementary/verify.py), and [instructions and input files for repeating the search and rounding](proofs/fano/reproduction).
+
+## Packing 2413 (Theorem 5.2)
+
+The [verification guide](proofs/pp2413) describes the five stages. Run them together with
+
+```bash
+OMP_NUM_THREADS=4 bash proofs/pp2413/replay.sh
+```
+
+## Forbidding a tetrahedron minus one edge and a tight five-cycle (Theorem 7.5 and Corollary 7.6)
+
+The [verification guide](proofs/k4minus-c5) lists the requirements and the individual checks. The full run includes the exact reconstruction of all 714 intervals.
+
+```bash
+python3 -B proofs/k4minus-c5/verify.py --jobs 8
+```
 
 ## 4-uniform tight cycles (Theorems 8.1 and 8.2)
 

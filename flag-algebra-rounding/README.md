@@ -24,6 +24,7 @@ For density certificates, the last two columns count configurations up to isomor
 | 3.6 | 3.3 | Recursive constructions for [F₂₂](proofs/f22), [F₂₆](proofs/f26), [F₃₄, F₆₂](proofs/f34-62), [F₄₇](proofs/f47) and [F₇₄](proofs/f74) | 8 | 12,346 | — |
 | 3.7 | 3.3 | [F₂₉ and two iterated five-cycles](proofs/f29) | 8 | 12,346 | — |
 | 3.8 | 3.3 | [F₄₅ and the complement of the Schläfli graph](proofs/f45) | 8, 9, 10 | 12,346, 274,668, 12,005,168 | — |
+| 3.10 | — | Undirected paths [P₇](proofs/paths/p7) and [P₈](proofs/paths/p8) | 8 and 10, 8 and 9 | [Coverage](proofs/paths#what-the-programs-check) | — |
 | 4.1 | 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
 | 4.2 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
@@ -168,6 +169,15 @@ For Theorem 3.8 on [F₄₅](proofs/f45), use Python 3.10 or later with NumPy an
 
 ~~~sh
 python3 proofs/f45/verify.py --threads 4
+~~~
+
+### Theorem 3.10. The undirected paths P₇ and P₈
+
+Use Bash, Python 3.10 or later with NumPy and assertions enabled, and GNU gcc and g++ with C++17, OpenMP and 128-bit integers. The [verification guide](proofs/paths) describes the flag, local and cycle counts. For P₇ the ten-vertex checks cover 23,650,063 extensions, allowing repetitions. For P₈ the nine-vertex checks cover 274,668 isomorphism classes.
+
+~~~sh
+OMP_NUM_THREADS=4 bash proofs/paths/p7/replay.sh
+OMP_NUM_THREADS=4 bash proofs/paths/p8/replay.sh
 ~~~
 
 ## Section 4.1. Inducibility of an oriented four-cycle with a chord

@@ -1,0 +1,26 @@
+q = 9+x. Coefficients of W1 times each expression in the ordinary power basis.
+Group 1 item 1 degree 16 positive constant 1620061203033000/17
+Group 1 item 2 degree 14 positive constant 2172981534120
+Group 1 item 3 degree 16 positive constant 695725610809320
+Positive power coefficients: 49 of 51
+Group 2 item 1 degree 16 positive constant 984517462656000
+Group 2 item 2 degree 16 positive constant 9745019719344000
+Group 2 item 3 degree 16 positive constant 1205268976548
+Group 2 item 4 degree 16 positive constant 256795810689600
+Group 2 item 5 degree 16 positive constant 2969622910800000
+Group 2 item 6 degree 16 positive constant 1466743244606640
+Group 2 item 7 degree 16 positive constant 1951918534566000
+Group 2 item 8 degree 16 positive constant 1885088496200000
+Positive power coefficients: 136 of 136
+Group 3 item 1 degree 15 positive constant 6339924730139/5
+Group 3 item 2 degree 16 positive constant 1067536837198832/5
+Group 3 item 3 degree 14 positive constant 288424704061494
+Group 3 item 4 degree 16 positive constant 6496843072958784/83
+Group 3 item 5 degree 16 positive constant 12114841742640
+Positive power coefficients: 82 of 85
+q=8. Group minima times 10^6 rounded down: [135, 7, 31]
+Interval 0 17/1000 Bernstein leaves 5 strict lower bound 491721463/539043724800
+Interval 17/1000 21/1000 Bernstein leaves 4 strict lower bound 16057453/35343604800
+Interval 21/1000 23/1000 Bernstein leaves 5 strict lower bound 1515901523/2893623264000
+Interval 23/1000 5840333/243090000 Bernstein leaves 5 strict lower bound 38551922153/608250742344000
+PASS. Exact polynomial signs, cancellations, q=8 cubic and affine conversion.

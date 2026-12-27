@@ -1,0 +1,21 @@
+q = 3 gap = 234877063077/100000000000000 kappa*eta = 703750161/5915000000
+Phi coefficient = 44928741384423031206086515351315350990392903/497091024519199492776410380000000000000000000
+L count 96 zero 38 negative 0
+M count 119 zero 26 negative 0
+T count 70 zero 8 negative 0
+W count 2136 zero 20 negative 0
+PSD 56 cuts 244
+q = 4 gap = 26919917629/50000000000000 kappa*eta = 13256843/126328125
+L count 130 zero 45 negative 0
+M count 119 zero 26 negative 0
+T count 70 zero 8 negative 0
+W count 2136 zero 25 negative 0
+PSD 68 cuts 251
+Ternary subdivision leaves 2713 depth 12
+q = 5 gap = 24524733933/6250000000000 kappa*eta = 0
+L count 164 zero 52 negative 0
+M count 119 zero 26 negative 0
+T count 70 zero 8 negative 0
+W count 2136 zero 26 negative 0
+PSD 80 cuts 110
+Ternary subdivision leaves 1371 depth 13

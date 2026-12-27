@@ -1,0 +1,6 @@
+q7 endpoint floors [26459, 4817, 858] [7847, 25380]
+q7 endpoint floors [17976, 3503, 1257] [1669, 32345]
+Coefficients D,H,xi 49/145000 314219159/13812120000 96979/35235000
+Blocks {'zero': 19, 'one': 236, 'gap': 3, 'cap': 219, 'room': 67} PSD block ranks {1: 407, 2: 17, 3: 17, 4: 50, 5: 1, 7: 3, 8: 24, 9: 6}
+Residual at equal masses 0 error 33464389987318917/31360000000000000000000 slack to 0.319 80911435344732681083/31360000000000000000000
+PASS. All nonzero-multiplier PSD tests, reduced moments and scalar checks.

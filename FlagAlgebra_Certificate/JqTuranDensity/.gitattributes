@@ -1,0 +1,3 @@
+# Keep the original line endings of the checksummed inputs and reference logs.
+Stars/** -text
+Stars_audit/** -text

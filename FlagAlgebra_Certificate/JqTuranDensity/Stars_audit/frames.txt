@@ -1,0 +1,12 @@
+J4-free labelled six-vertex masks, six-orbits, possible new links: 772809 1513 27626
+Kept by number of minimum deletions: {1: 4637837, 2: 120519, 3: 2771, 4: 539, 5: 12, 6: 74, 7: 12}
+Retained tests: 4761764
+Labelled seven-vertex J4-free masks: 14704790947
+By edge count 0 through 28: [1, 35, 595, 6545, 52360, 324632, 1623055, 6721475, 23493190, 70224420, 181102803, 404984370, 786492805, 1323994910, 1921889140, 2384641595, 2497895680, 2172905000, 1537307415, 862382850, 372697521, 120748575, 28999530, 5349120, 829815, 110880, 11760, 840, 30]
+PASS. Direct counts agree at every edge count with the retained tests reweighted by 7 * orbit_size / ties.
+Independent score tables for 4761764 tests
+Five reference scores: [-39069450, -60007479, -55582161, -53865126, -4600961686435]
+Tests, maximum numerator, number of maximizers: 4761764 -39069450 1
+Maximizing mask: 0
+Maximum apart from zero: -39486822
+PASS. All independent rounded upper scores are negative. Denominator 105000000000000.

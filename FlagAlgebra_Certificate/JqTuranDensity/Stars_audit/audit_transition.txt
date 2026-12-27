@@ -1,0 +1,9 @@
+Profiles, full, bad, bad orbits: 105368 7 105361 744
+Six-position buckets, stabilizer orbits: 7334 383
+All slots, labelled unordered multisets: {'bad-bad': 9001447, 'bad-full': 924, 'interior2': 8309014, 'interior3': 54580141, 'size2': 8309014, 'size3': 54610213}
+Minimum determinant slacks in units of 1/S^2: {'bad-bad': 3914137152000, 'bad-full': 494187803439, 'interior2': 1599940282304, 'interior3': 2395600762774}
+Recovered counts with the first profile fixed up to symmetry: {'bad-bad': 123886, 'cliques': 1280828, 'bad-full': 10}
+Orbit pairs, norm bound, expanded orbits, explicit labelled checks: 277140 277116 24 2268
+Minimum slack among explicit checks: 131442648103120681/122500000000000000
+Reconstructed original rounding and sorting: 1554 15022006181270343/14000000000000000
+PASS

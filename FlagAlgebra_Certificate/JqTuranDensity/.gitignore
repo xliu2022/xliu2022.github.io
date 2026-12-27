@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.DS_Store
+*.pyc
+*.nbc
+*.nbi
+/Verification.aux
+/Verification.fdb_latexmk
+/Verification.fls
+/Verification.log
+/Verification.out
+/Verification.synctex.gz

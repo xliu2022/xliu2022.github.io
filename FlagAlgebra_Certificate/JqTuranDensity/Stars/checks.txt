@@ -1,0 +1,204 @@
+
+== Flag/q2/verify_all.py ==
+Python 3.13.12 NumPy 2.5.5 Numba 0.68.1
+
+verify_frames.py
+Target 1/2
+Admissible six-orbits 1513
+Gram factors, link terms, regularity, simultaneous labels and subset tables checked
+Terms added for six and seven points 3/200 -267/2500
+Seven-point tests, including ties 4761764
+Maximum integer score -39069450 at mask 0
+Common denominator 105000000000000
+PASS. At regular density 1/2, f6 < f7 times 178/25
+
+check_variance.py
+PASS 3/10 row 91 HS 113 splits 203 depth 13
+PASS 147/500 row 307 HS 352 splits 658 depth 19
+PASS 293/1000 row 904 HS 998 splits 1901 depth 25
+
+trans_check.py
+Verified. Orbits, bad-bad transitions, good-bad transitions, clique tests: 744 123886 10 1280828
+
+trans_zcheck.py
+Pair certificate verified. Orbit pairs: 277140 Explicit labelled comparisons: 1554
+Minimum margin among explicit comparisons: 15022006181270343/14000000000000000
+
+verify_top.py
+Light-light, mixed, heavy: [756, 16303, 741]
+Minimum rational slack for each test: 26903605981270343/28000000000000000 13355522249323593/35000000000000000 61468672934055133/210000000000000000
+PASS for k = 40 b = 147/500 q = 11/35
+
+All checks passed.
+PASS q2
+
+== Flag/q3/verify_all.py ==
+Running check_numbers
+All scalar bounds passed.
+Running check_frame
+Projective geometry check passed
+Parameter 321429/500000 scale 70000000000000000000000000000
+Link events 361 six-position orbits 2136
+PSD blocks 90 clique inequalities 249
+Link contribution 2633748838388511068197/312500000000000000000000000
+Six-position contribution -1236398028572413/5000000000000000000000
+Certified residual lower bound 2556473961602735255697/312500000000000000000000000
+PASS
+Parameter 9/14 scale 15542800000000000000000000000000000000000
+Link events 361 six-position orbits 2136
+PSD blocks 90 clique inequalities 249
+Link contribution 243479480559129245715467/747250000000000000000000000000
+Six-position contribution -12948096479497618697/100000000000000000000000000
+Certified residual lower bound 293449659232166580004269/1494500000000000000000000000000
+PASS
+Parameter 9/14 scale 15542800000000000000000000000000000000000
+Link events 361 six-position orbits 2136
+PSD blocks 90 clique inequalities 379
+Link contribution 26133098268974376830607/31850000000000000000000000000
+Six-position contribution 3215550191913838824151/16124062500000000000000000000000000
+Certified residual lower bound 1889983459174067169190516843/2303437500000000000000000000000000
+PASS
+Running check_charge
+Geometric orbits 2001 with a fixed initial choice 2604550
+Rule 0 minimum surplus in millionths 4948
+7 [3989100]
+8 [3389480, 3463898]
+9 [1528208, 1383466, 818348]
+10 [609962, 333056, 61038, 533948]
+11 [1244295, 172771, 763604, 2075012, 758948]
+12 [37552, 546733, 49293, 651916, 1465666, 518948]
+13 [31684, 37552, 110277, 49293, 55162, 234740, 678800]
+15 [4948, 10810, 519910, 237721, 28420, 537992, 40164, 905196, 2008348]
+Rule 1 minimum surplus in millionths 4948
+7 [5532078]
+8 [3623021, 4772342]
+9 [1931996, 1780611, 2287889]
+10 [974402, 429389, 778677, 1942256]
+11 [608440, 544941, 905938, 2423975, 2030618]
+12 [110112, 423705, 160226, 551753, 1731151, 1684942]
+13 [85053, 110112, 135170, 160226, 185284, 210348, 2134665]
+15 [4948, 117668, 2251869, 1392844, 1279784, 1705628, 569586, 2504048, 4969683]
+Both extension inequalities passed.
+Running check_partition
+Checking q = 3 p = 9/14 kappa = 6
+gap = 234877063077/100000000000000
+Phi multiplier = 44928741384423031206086515351315350990392903/497091024519199492776410380000000000000000000
+Link coefficients 96 zero 38 negative 0
+Marked link coefficients 119 zero 26 negative 0
+Four positions coefficients 70 zero 8 negative 0
+Six positions coefficients 2136 zero 20 negative 0
+PSD matrices 56 weighted clique inequalities 244
+The marked partition inequality passed.
+All computations passed. See the order-three section of the article for the mathematical argument.
+PASS q3
+
+== Flag/q45/check_both.py ==
+Checking q = 4 p = 8/11 kappa = 12
+Partition squares 3289 maximum depth 10
+gap = 26919917629/50000000000000
+Link coefficients 130 zero 45 negative 0
+Marked link coefficients 119 zero 26 negative 0
+Four positions coefficients 70 zero 8 negative 0
+Six positions coefficients 2136 zero 25 negative 0
+PSD matrices 68 weighted clique inequalities 251
+PASS. All checks used exact integer or rational arithmetic.
+Checking q = 5 p = 25/32 kappa = 0
+Partition squares 1913 maximum depth 10
+gap = 24524733933/6250000000000
+Link coefficients 164 zero 52 negative 0
+Marked link coefficients 119 zero 26 negative 0
+Four positions coefficients 70 zero 8 negative 0
+Six positions coefficients 2136 zero 26 negative 0
+PSD matrices 80 weighted clique inequalities 110
+PASS. All checks used exact integer or rational arithmetic.
+PASS q45
+
+== Flag/q6/verify.py ==
+Checking q = 6 p = 9/11 kappa = 0
+Partition squares 2229 maximum depth 11
+balance multiplier = 3598602051238313768490575908323905083036213649711663638696966796554895609682449/69415403439802979453733606381448841805795433451097024892939774747500000000000000
+Defect sum < 43 epsilon. Rounding error < 0.0026
+Loss upper bound 17364697/250000000000 < 6/43^3 = 6/79507
+Order 43 sampling bounds checked. Density gap at least 1/1000000
+gap = 2365341834841/100000000000000
+Link coefficients 198 zero 59 negative 0
+Marked link coefficients 119 zero 26 negative 0
+Four positions coefficients 70 zero 8 negative 0
+Six positions coefficients 2136 zero 26 negative 0
+PSD matrices 92 weighted clique inequalities 229
+PASS. All checks used exact integer or rational arithmetic.
+
+== Flag/q6/crosscheck.py ==
+Ternary subdivision leaves 1661 depth 14
+q = 6 gap = 2365341834841/100000000000000 kappa*eta = 0
+L count 198 zero 59 negative 0
+M count 119 zero 26 negative 0
+T count 70 zero 8 negative 0
+W count 2136 zero 26 negative 0
+PSD 92 cuts 229
+All cross-checks passed.
+PASS q6
+
+== Flag/q7/verify_q7.py ==
+Certificate blocks: {'zero': 19, 'one': 236, 'gap': 3, 'cap': 219, 'room': 67}
+Residual at the balanced graph: 0
+Lambda = 632837697721/2000000000000 , error coefficient <= 33464389987318917/31360000000000000000000
+PASS: (6/7)T - (9/49)V <= (319/1000)d.
+preliminary bound 0 floor(10^6 * margin) = 11805
+mass cap 139/5000 floor(10^6 * margin) = 9
+mass cap 6/25 floor(10^6 * margin) = 185827
+preliminary bound 1 floor(10^6 * margin) = 9654
+mass cap 43/1000 floor(10^6 * margin) = 459
+mass cap 8/25 floor(10^6 * margin) = 120227
+before normalization floor(10^6 * margin) = 1025329
+denominator floor(10^6 * margin) = 388800
+absorb square floor(10^6 * margin) = 14903966
+P coefficient floor(10^6 * margin) = 22749
+D coefficient floor(10^6 * margin) = 337
+intermediate coefficient floor(10^6 * margin) = 2752
+link conversion floor(10^6 * margin) = 71
+link certificate floor(10^6 * margin) = 1000
+normalization order floor(10^6 * margin) = 310043
+curvature floor(10^6 * margin) = 340014
+rate floor(10^6 * margin) = 9654
+mass after deletion floor(10^6 * margin) = 11609
+first (Fraction(457, 1000), 0) floor(10^6 * margin) = 26459
+first (Fraction(457, 1000), Fraction(8750029, 290000000)) floor(10^6 * margin) = 17976
+first (Fraction(637, 1000), 0) floor(10^6 * margin) = 4817
+first (Fraction(637, 1000), Fraction(8750029, 290000000)) floor(10^6 * margin) = 3503
+first (Fraction(17, 25), 0) floor(10^6 * margin) = 858
+first (Fraction(17, 25), Fraction(8750029, 290000000)) floor(10^6 * margin) = 1257
+second (Fraction(7, 25), 0) floor(10^6 * margin) = 7847
+second (Fraction(7, 25), Fraction(8750029, 290000000)) floor(10^6 * margin) = 1669
+second (Fraction(61, 100), 0) floor(10^6 * margin) = 25380
+second (Fraction(61, 100), Fraction(8750029, 290000000)) floor(10^6 * margin) = 32345
+PASS: 28 strict rational inequalities.
+PASS: order-seven estimates for Theorem 1.3.
+The symbolic proof uses these checks. The program does not formalize the proof.
+
+== Flag/q7/crosscheck_q7.py ==
+Principal minors checked: 18377
+Balanced cancellation: exact
+Error coefficient: 33464389987318917 / 31360000000000000000000
+PASS: independent integer check of the order-seven normalized graph inequality.
+PASS q7
+
+== Flag/q8plus/verify.py ==
+q >= 9. Group / margins / positive / zero / floor(min positive)
+I 3 49 2 15334661422
+II 8 136 0 6486064865
+III 5 82 3 708114388101
+q = 8. Group / margins / floor(10^6 * min)
+I 6 135
+II 8 7
+IV 12 31
+Scale row / H/u^2 / curvature / left / right / slope / gap
+Floor after multiplication by 10^k, k = 2, 2, 4, 4, 6, 8
+1 660 328 207 95 152 0
+2 692 322 135 139 6834 74
+3 708 323 71 72 5612 207
+4 717 323 33 30 5057 37
+All arithmetic checks passed.
+PASS q8plus
+
+All requested computational checks passed.

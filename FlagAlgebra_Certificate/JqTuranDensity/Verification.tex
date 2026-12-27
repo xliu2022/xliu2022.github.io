@@ -1,0 +1,854 @@
+% Build with latexmk -pdf Verification.tex.  All paper references use the numbering in mainV2.tex.
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[skip=0.45\baselineskip plus 2pt,indent=0pt]{parskip}
+\usepackage{booktabs,graphicx,tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
+\AddToHook{env/tabular/begin}{\renewcommand{\arraystretch}{1.12}}
+\usepackage{enumitem,aliascnt,needspace}
+\setlist{topsep=3pt,itemsep=2pt,parsep=1pt}
+\definecolor{accent}{HTML}{154F64}
+\definecolor{ink}{HTML}{162633}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfencoding=auto]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\hypersetup{pdftitle={Verification of the computational inequalities},pdfauthor={Wanfang Chen, Xizhi Liu},pdfsubject={Supplement to Projective planes and the Turán densities of 3-uniform stars}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\crefname{subsection}{Section}{Sections}
+\crefname{section}{Section}{Sections}
+\newcommand{\field}[1]{\texttt{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\ex}{ex}
+\newcommand{\pl}{\pi_{\mathrm{link}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\T}{\mathsf T}
+\newcommand{\Score}{\mathcal S}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\JJ}{J_{q+2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\bw}{\boldsymbol w}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{tocdepth}{2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Verification of the computational inequalities\par}
+\medskip
+Supplement to \emph{Projective planes and the Tur\'an densities of 3-uniform stars}\\[3pt]
+Wanfang Chen and Xizhi Liu
+\end{center}
+
+We give the expansions, finite comparisons and error bounds used in the paper. We keep the notation of the corresponding sections. Numbers beginning with S refer to this supplement. All other section, result, table and equation numbers refer to the paper. Each calculation uses the supplied rational coefficients. No optimization solver is required.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Section & Paper & Calculation & Directory in \field{Stars/Flag/}\\
+\midrule
+\ref{sec:arithmetic} & 3 and 4.1 & Polynomial signs and four scales & \field{q8plus}\\
+\ref{sup:q7} & 3 and 4.2 & Flags in common neighborhoods & \field{q7}\\
+\ref{sup:q45} & 5 and 8 & Choice of centers and marked flags & \field{q45}, \field{q6}\\
+\ref{sup:q3} & 6 and 8 & Line assignments and the coloring & \field{q3}\\
+\ref{sup:q2} & 7 and 8 & Fano frames and replacements & \field{q2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reproducing the checks.} The \href{https://github.com/xliu2022/xliu2022.github.io/tree/main/FlagAlgebra_Certificate/JqTuranDensity}{supplement folder on GitHub} contains the certificates, verification programs and recorded results. Install the packages listed in \field{Stars/requirements.txt} and run \field{python -IB verify.py} from that folder. The three steps can also be run separately.
+\begin{quote}
+\field{python -IB Stars/verify\_all.py}\\
+\field{python -IB Stars\_audit/recheck.py}\\
+\field{python -IB verify\_induced.py}
+\end{quote}
+The first command runs six groups of checks. Append directory names from the last column to select groups. The second checks the input files against the manifest and compares nine further calculations with their recorded results. The third checks the numerical estimates for Theorem~1.3 at orders two through six. See \field{README.md} for details. Paths starting with \field{Flag/} are relative to \field{Stars/}.
+
+\section{Arithmetic for \texorpdfstring{$q\ge8$}{q at least 8}}\label{sec:arithmetic}
+
+We collect the numerical comparisons used in Sections~3 and~4.1. For $q\ge9$, clearing denominators reduces each comparison to the positivity of a polynomial on the integers $q\ge9$. At $q=8$ we evaluate the relevant expressions directly. We write $h=h_*$ throughout. The program \field{Flag/q8plus/verify.py} reproduces the tables using integer and rational arithmetic.
+
+For $q\ge8$, (3.1) and Table~1 give $R<0.022$, $\eps<0.025$ and $\eta c(1-R)>1$. For the bound on $\eps$, observe that $c-p_0=2q/((q+1)(q^2+q+2))$ decreases for $q\ge8$. We group the remaining expressions according to where their positivity is used.
+
+Group I checks the endpoint bounds in Lemma~3.1. For $G_\tau(z)\coloneqq z(2(c-\tau)-cz)-\eps$ take
+\[
+       b-\frac{u+\eps}{1-\tau},\qquad G_\tau(a),\qquad G_\tau(b).
+\]
+Use $(\tau,a,b)=(\ell,R,0.2)$ and, only for $q=8$, also $(h,0.032,0.27)$.
+
+Group II gives the signs used in Sections~3.2 and~4.1. Its eight expressions are
+\begin{gather*}
+ h-4R,\qquad 3-\eta(h-3R),\qquad d_*-0.00009,\qquad p_* ,\\
+ C-B,\qquad D_0,\qquad 1-\ell-Ku,\qquad
+             (C-B)\left(1-2u-\frac1q\right)-3uB .
+\end{gather*}
+Here $d_*,p_*$ are given by~(3.21)--(3.23), and $D_0=L-A$.
+
+For $q\ge9$ we also need Group III, which checks the derivative test and the hypothesis of Lemma~4.1. With $H_*=f(Ku,\eps)$ and $\lambda=0.415$ take
+\[
+ -\Phi(Ku,\eps),\quad -\Phi(1-\ell,\eps),\quad H_*,
+ \quad\lambda-(3-2u)u-\frac{(3-2u)^2H_*}{12\lambda},\quad D_0-C\lambda .
+\]
+The functions $f$ and $\Phi$ occur in~(4.9) and~(4.10).
+
+\paragraph{Orders at least nine.} For each of the sixteen expressions $E$ in Groups I--III put
+\[
+            W_1(q)\coloneqq q^3t^5m^2(m+1)(m-20),\qquad P_E(q)\coloneqq W_1(q) E(q).
+\]
+Each $P_E$ is a polynomial of degree at most $16$. Indeed, $h-4R=(8/25)(m-20)/m$ and $\eps=2c/(m+1)+1/(10^4m)$. In Group I the denominators divide $tm^2(m+1)$ up to constant factors. In Group II they divide $q^3t m(m+1)(m-20)$. For Group III the denominator of $f$ at either argument divides $qt^3m(m+1)$, and multiplication by the other factors needs at most $q^2t^2$ in addition. All the expressions are bounded as $q\to\infty$, and $W_1$ has degree $16$.
+
+Since $\deg P_E\le16$, the values $P_E(9),\ldots,P_E(25)$ determine $P_E$ exactly. Starting with this row of values, form each successive row by subtracting each entry from its right neighbor. The first entries of the seventeen rows are the Newton coefficients
+\[
+ a_j(E)\coloneqq \sum_{i=0}^j(-1)^{j-i}\binom ji P_E(9+i),\qquad 0\le j\le16.
+\]
+In each case $a_0(E)>0$. The positive and zero entries in \cref{tab:newton} account for all $17$ coefficients of each expression, so every coefficient is nonnegative. Newton's identity
+\[
+              P_E(q)=\sum_{j=0}^{16}a_j(E)\binom{q-9}{j}
+\]
+proves positivity for every integer $q\ge9$, since each binomial coefficient is nonnegative and the constant term is strictly positive.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Group & Expressions & Positive & Zero & Minimum, rounded down\\
+\midrule
+I   & 3 & 49 & 2 & $15\,334\,661\,422$\\
+II  & 8 & 136 & 0 & $6\,486\,064\,865$\\
+III & 5 & 82 & 3 & $708\,114\,388\,101$\\
+\bottomrule
+\end{tabular}
+\caption{Signs of the coefficients $a_j(E)$ for $q\ge9$. The last column is the floor of the smallest positive coefficient in the group.}\label{tab:newton}
+\end{table}
+
+\paragraph{Order eight.} Here Groups I and II still apply. To check both stages of the weight reduction we replace Group III by Group IV. Set $z_0=0.032$, $\gamma=0.136$, $w=0.88$, $\beta=B/C$ and $\alpha=3-2\beta-(2-\beta)u$. Use the twelve expressions
+\begin{gather*}
+ x_*,\qquad 2(c-\ell)-cR-2\eps,\qquad 1-z_0-h-Ku,\\
+ -\omega-\Phi(1-z_0-h,\eps),\qquad -\omega-\Phi(1-\ell,\eps),\\
+ 2(Ku-u-\eps)-\gamma,\qquad 1-z_0-\frac{\eps}{\gamma}-\frac{1-\ell}w,\qquad C-B+2uB-D_0,\\
+ D_0\eps-\Phi(Ku,\eps),\qquad D_0\eps-\Phi(w,\eps),\qquad
+ (2-\beta)u-\beta,\qquad \alpha .
+\end{gather*}
+With $t=9$ and $m=73$, direct substitution gives
+\[
+ \left\lfloor 10^6\min E\right\rfloor
+       =135,\ 7,\ 31\quad\text{for Groups I, II and IV, respectively}.
+\]
+
+For each row of Table~2 put $H_*=f(Ku,d_2)$ and let $\mathcal P_*$ be the cubic in~(4.16). Define
+\[
+   \tau(y)\coloneqq \mathcal P_*(x_0)+(y-x_0)\mathcal P_*'(x_0),\qquad
+   g(d)\coloneqq \frac{D_0}{C}d-\ell_0 u(d+t\delta^2)-\beta(2\delta d+\delta^2)
+\]
+with $\delta=(1-s)u$. \Cref{tab:tangent} gives the values rounded down after scaling. Since $\tau$ is affine, positivity at $0$ and $K$ gives positivity throughout $[0,K]$. Similarly $g'>0$ and $g(d_1)\ge0$ give $g(d)\ge0$ for $d\ge d_1$. In the first row $g(0)=0$ exactly, since $\delta=0$. These are the comparisons in~(4.16) and~(4.17).
+
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+Row & $10^2H_*/u^2$ & $10^2(\ell_0-2\beta s)$ & $10^4\tau(0)$ & $10^4\tau(K)$ & $10^6g'$ & $10^8g(d_1)$\\
+\midrule
+1 & 660 & 328 & 207 & 95  & 152  & 0\\
+2 & 692 & 322 & 135 & 139 & 6834 & 74\\
+3 & 708 & 323 & 71  & 72  & 5612 & 207\\
+4 & 717 & 323 & 33  & 30  & 5057 & 37\\
+\bottomrule
+\end{tabular}
+\caption{Rational lower bounds for the four scales in Table~2. Each entry is the floor of the expression in its column heading.}\label{tab:tangent}
+\end{table}
+
+\section{Flags in common neighborhoods for \texorpdfstring{$q=7$}{q = 7}}\label{sup:q7}
+We express the left side of (4.20) as a linear combination of labeled graph probabilities. The certificate leaves a residual linear combination. Its value at the balanced complete eight-partite graph is exactly zero, so we only have to bound the change in each probability in terms of $d$.
+
+Draw positions independently with replacement using the weights $w$. Positions with equal values are nonadjacent. Let $t(r,n,g)$ be the probability that the first $r$ positions form a clique, the next $n$ lie in its common neighborhood, and the nonedges among these $n$ positions have mask $g$. Number them from zero and assign $i<j$ the bit $\binom j2+i$, starting at the least significant bit. On three positions the mask $3$ specifies exactly the nonedges $01,02$, and $7$ specifies all three. Thus $\int b_i^2\dd i=t(0,3,3)+t(0,3,7)$ and
+\[
+ d=t(0,2,1)-\frac18,\qquad T=t(0,3,3),\qquad
+ V=t(0,3,3)+t(0,3,7)-\frac{t(0,2,1)}4+\frac1{64} .
+\]
+
+Denote the common neighborhood of the first $r$ positions by $U$, taking $U$ to be the whole space if $r=0$. Require these positions to form a clique and the next $a$ roots $v_0,\ldots,v_{a-1}$ to lie in $U$ with nonedge mask $g$. Let $E$ denote these root conditions. A flag $(b,w')$ requires $b$ new positions in $U$. The mask $w'$ specifies the $\binom{a+b}2-\binom a2$ additional nonedge bits, numbered from zero after the bits of $g$. Write $z_{b,w'}$ for the conditional probability of the flag given the roots. This includes the requirement of membership in $U$, so we do not divide by $w(U)^b$.
+
+We now describe the nonnegative terms in the certificate. For a column $z$ of flag probabilities, each block contributes
+\begin{equation}\label{q7:block}
+ \E[\one_E\,m\,z^{\mathsf T}D_0z]\ge0 .
+\end{equation}
+The matrix $D_0$ is positive semidefinite whenever the multiplier $m$ can be nonzero. The table lists the multipliers.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Operation & Multiplier & Blocks\\
+\midrule
+\texttt{one}  & $1$ &236\\
+\texttt{room} & $1-w(U)$ &67\\
+integer $i$ & $0.28-\int_U F(v_i,y)\dd w(y)$ &219\\
+\texttt{gap} & $0.155173-\int F$, with $r=0$ &3\\
+\texttt{zero} & $1-w(U)$, with $r=0$ &19\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the third row, $\int_U F(v_i,y)\dd w(y)\le b_{v_i}\le0.28$. For the fourth, $\int F=1/8+d\le0.155173$. In the last row $w(U)=1$, so no matrix sign condition is needed.
+
+The files for this calculation are in \field{Flag/q7/}. The file \texttt{q7\_certificate.json} gives a common denominator \texttt{scale}, a \texttt{numerator} and a list \texttt{blocks}. Put
+\[
+ \lambda_*=\frac{\texttt{numerator}}{\texttt{scale}}
+           =\frac{632837697721}{2000000000000}.
+\]
+Each block is $[r,a,g,\mathrm{op},\mathrm{flags},\mathrm{vec}]$. The last entry lists the numerators of the upper triangle of $D_0$, column by column from top to bottom. Divide each by \texttt{scale}.
+
+Let $\mathcal P$ be the sum of \eqref{q7:block} over all blocks. The verifier expands
+\begin{equation}\label{q7:residual}
+ \lambda_* d+B V-C T-\mathcal P=\sum_{\zeta} c_{\zeta} t_{\zeta} ,
+\end{equation}
+where $\zeta$ ranges over the patterns obtained as follows. For a product of flags use the same roots and two independent groups of new positions. Sum over all unspecified pairs between the groups. For $w(U)$ add a position in $U$. For $\int_U F(v_i,y)\dd w(y)$ also require that position to be nonadjacent to $v_i$. For $\int F$ add two independent positions and require a nonedge between them. Sum over all remaining unspecified bits.
+
+Each nonzero term uses at most five positions beyond the initial clique. Move every position adjacent to all others into that clique. Patterns containing a $K_9$ have probability zero. For each remaining pattern, permute the positions outside the clique to minimize the nonedge mask. These operations preserve the probabilities of the labeled events that remain. Add their coefficients with all multiplicities.
+
+To estimate the right side of \eqref{q7:residual}, we compare each pattern with its value on a balanced graph. For a pattern $\zeta$ on $s$ positions, let $t_\zeta^*$ be its labeled probability in the balanced complete eight-partite graph. This probability vanishes unless the nonedges together with the diagonal form an equivalence relation. If there are $j$ classes, counting each member of the initial clique separately, there are $(8)_j$ ways to assign them distinct parts. Thus $t_\zeta^*=(8)_j/8^s$, where $(8)_j$ is the falling factorial. By (4.21) of the paper,
+\[
+ |t_{\zeta}-t_{\zeta}^*|\le11\binom{s}{2}d .
+\]
+This reduces the error estimate to a weighted sum of absolute values of the coefficients in \eqref{q7:residual}.
+
+The program \texttt{verify\_q7.py} checks the matrix signs by rational symmetric elimination. It takes a Schur complement at each positive pivot and requires a zero row at each zero pivot. Writing $|\zeta|$ for the total number of positions, the program finds
+\[
+ \sum_{\zeta} c_{\zeta}t_{\zeta}^*=0,\qquad
+ \sum_{\zeta}11\binom{|\zeta|}{2}|c_{\zeta}|
+ =\frac{33464389987318917}{31360000000000000000000}<10^{-5}.
+\]
+Subtracting the balanced value in \eqref{q7:residual} and using \eqref{q7:block} gives
+\[
+ CT-BV=\lambda_*d-\mathcal P-\sum_\zeta c_\zeta(t_\zeta-t_\zeta^*)
+ \le(\lambda_*+10^{-5})d\le0.319d .
+\]
+This proves Lemma~4.2. The program \texttt{crosscheck\_q7.py} checks all $18\,377$ nonempty principal minors by integer determinants and reproduces the error fraction with a different encoding.
+
+For the application in Theorem~1.3 we use $\eps=7/232+10^{-7}<0.030173$. The program \texttt{verify\_q7.py} checks the 28 strict scalar comparisons in Sections~3 and~4.2 with this value of $\eps$. In particular, the initial bound in Lemma~3.1 uses $(1-c+\eps)/(1-\tau)$. The program also checks the bounds on $Z,D$ from (3.21) and the numerical estimates in the sampling argument of Section~8. The additional check in \field{Stars\_audit/links.py} uses the sum of the 57 conditioning factors $\kappa_j$ directly.
+
+\section{Codegree partitions for \texorpdfstring{$q=4,5,6$}{q = 4, 5, 6}}\label{sup:q45}
+
+\subsection{The choice of a center}
+The proof of Lemma~5.1 reduces the case of two short pairs to (5.5). Recall that the two short codegrees $a,d$ lie in $[0,\tau]$, the third is at most $W(a,d)$, and
+\[
+ f(x)\coloneqq (x-\ell)(h_0-x)^2,\qquad
+ W(a,d)\coloneqq a+d-\frac{ad}p+\frac{\sqrt{a(2p-a)d(2p-d)}}p.
+\]
+We check (5.5) by subdividing $[0,\tau]^2$. On a closed square $[x,x+s]\times[y,y+s]$ put
+\[
+ U_*\coloneqq W(x+s,y+s),\qquad
+ L_*\coloneqq \min\{f(x),f(x+s)\}+\min\{f(y),f(y+s)\}.
+\]
+Since $f'(u)=(h_0-u)(h_0+2\ell-3u)$ and $\tau<h_0$, $f$ takes its minimum on any subinterval of $[0,\tau]$ at an endpoint. Hence $W(a,d)\le U_*$ and $f(a)+f(d)\ge L_*$. The square satisfies (5.5) if $U_*\le \tau$, or if $L_*\ge0$ and $U_*\le b+L_*/\lambda$. Otherwise bisect both sides and check the four smaller squares. All comparisons are rational, since $W(x,y)\le z$ is equivalent to
+\[
+ B_*\coloneqq p(z-x-y)+xy\ge0,\qquad B_*^2\ge xy(2p-x)(2p-y).
+\]
+Starting with $[0,\tau]^2$, \texttt{verify\_partition\_constants} in \texttt{check\_both.py} checks $3289$ squares for $q=4$ and $1913$ for $q=5$. Every branch for these two orders ends by depth $10$. At order six the same calculation in \field{q6/verify.py} checks $2229$ squares through depth $11$. Each test includes the boundary. The routine \texttt{verify\_centers} checks the table in the proof of Lemma~5.1 for all eight assignments of short and long pairs.
+
+\subsection{Verification of the flag inequality}
+
+To prove Lemma~5.2 we express the negative of the left side of (5.11) as a sum of nonnegative terms, up to identities between sampling probabilities. The identity is \eqref{q45:identity} below. The balance term in (5.9) occurs on the left of (5.11) with its actual coefficient. In particular the identity does not require $B\ge0$. The estimates (5.8)--(5.10) enter only in the application of the lemma.
+
+As in Section~2.4, draw positions independently from $\mu$. Given their values, take an independent Bernoulli trial $E_{ijk}$ on each unordered triple of positions with success probability given by $G$. Use the same trial on each occurrence of the triple. A clique of size $q+2$ in a sampled link would have distinct values at all its vertices and at the root. It would give a clique of that size in a link of the positive support of $G$. Hence every sampled link has clique number at most $q+1$.
+
+\paragraph{Sampling probabilities.} Starting at bit zero, assign the pair $i<j$ the bit $\binom j2+i$. Order triples by increasing largest entry, breaking ties by the middle and then the smallest entry. The first four triples are $012,013,023,123$. A link bit records a \emph{nonedge}, a triple bit records an edge, and a class bit records membership in the same class. Each probability includes averaging over the roots. The table lists each family of probabilities. An entry $n/z$ means that $z$ of the $n$ coefficients in the final identity are zero.
+\begin{center}\small
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+ & Event & $q=4$ & $q=5$ & $q=6$\\
+\midrule
+$L$ & Specified labeled nonedge graph in a link & $130/45$ & $164/52$ & $198/59$\\
+$M$ & Same, with class marks relative to the root & $119/26$ & $119/26$ & $119/26$\\
+$T$ & Six class bits and four edge bits on four positions & $70/8$ & $70/8$ & $70/8$\\
+$W$ & Isomorphism class of a six-position $3$-graph & $2136/25$ & $2136/26$ & $2136/26$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $L,M,T$ one variable denotes the probability of one specified labeling, with equal variables identified by exchangeability. For $W$ the probability is that of the entire orbit, so its coefficient is the average over $6!$ labelings. We omit impossible $L$ events that require a clique of size greater than $q+1$, and $T$ events that require an edge inside a class.
+
+The following identities let us pass between these families. Each difference is zero, so its multiplier may have either sign. An extension by one position sums over all assignments to the new bits while keeping the original bits fixed.
+\begin{itemize}
+\item \texttt{link\_extend} and \texttt{marked\_extend} take an event minus its one-position extension. The term \texttt{forget\_marks} subtracts the $L$ event from the sum of the $M$ events over all marks.
+\item \texttt{link\_to\_six} takes the probability in $W$ that the five-position link at $0$ is in a prescribed orbit and subtracts the sum of the $L$ events over all distinct labelings in that orbit.
+\item \texttt{marked\_to\_four} takes the probability in $T$ of the marked three-position link at $0$ and subtracts the corresponding $M$. Its nonedge bits are the complements of the first three triple bits.
+\item \texttt{four\_to\_six} takes the probability in $T$ of a given labeled $3$-graph, summing over all class bits, and subtracts the probability of that restriction to the first four positions in $W$.
+\item \texttt{transitive} uses $N\coloneqq \Pr[0\sim1,0\sim2,1\not\sim2]=0$, where relations between positions refer to their sampled values. The term \texttt{no\_internal} uses $\Pr[0\sim1,0\sim2,E_{012}=1]=0$.
+\end{itemize}
+
+\paragraph{Conditional squares.} Condition on the root values and their internal trials. Let $J$ be a root event and $v$ a vector of conditional probabilities of extensions. The product $v_iv_j$ is the conditional probability of the two extensions on disjoint groups of fresh positions, with trials across the groups unrestricted. Hence, for a positive semidefinite matrix $A$ and a nonnegative weight $\omega$ determined by the root data,
+\begin{equation}\label{q45:square}
+ \E[\one_J\,\omega v^{\mathsf T}Av]\ge0 .
+\end{equation}
+The events listed in the vector need not be disjoint and may involve different numbers of positions. In the product $v_iv_j$ the two events are tested on separate groups. Even if two positions take the same value, their trials are indexed by positions, so conditional independence still holds.
+
+For $L$, fix a link root and require $r$ positions in its link to form a clique $C$. Require another $a$ positions to lie in the common neighborhood of $C$ with specified nonedge pattern $u$ among them. These conditions constitute $J$. A flag $(k,z)$ requires $k$ more positions in the common neighborhood, with $z$ encoding all nonedge bits on the $a+k$ positions involving at least one new position. The code skips the first $\binom a2$ bits. This gives $50$, $62$ and $74$ matrices for $q=4,5,6$, respectively. The operation \texttt{no} takes $\omega=1$, and \texttt{mass} takes $\omega=1-m_C$, where $m_C$ is the conditional probability of a fresh position entering the common neighborhood. To expand the term containing $m_C$, require one extra position to be adjacent to every vertex of $C$. In $L$ the clique vertices are isolates of the nonedge graph, so we count them together with the other isolates.
+
+For the nine matrices in $M$, take $r=0$ and include in $J$ the marks of the $a$ positions. A mark is one if a position lies in the class of the link root. The flag $(k,z,w)$ further specifies the $k$ marks of the fresh positions by $w$. Expand \eqref{q45:square} in $M$ with $\omega=1$. The scalar \texttt{mass} rows for marked events use $\E[\one_J(R-r_x)]\ge0$ by (5.6). At root $x$ an extra position marked one gives the term containing $r_x$.
+
+The family $M$ also gives the moments of $\widehat h_{xy}$. The $2$-by-$2$ matrix in \texttt{codegree} yields
+\[
+ \int I_{xy}\widehat h_{xy}(1,\widehat h_{xy})A
+                      (1,\widehat h_{xy})^{\mathsf T}\dd x\dd y\ge0 .
+\]
+Given $x,y$, the probability that each of $j$ independent fresh positions completes this pair is $\widehat h_{xy}^{\,j}$. For $0\le j\le3$ this expresses the required moments with either value of $I_{xy}$ in $M$.
+
+To use the positive part in (5.6), take positions $y,v,w$ in the link at $x$. Record their three nonedge bits and three marks, requiring $I_{xy}=1$. The $8\cdot4=32$ events $J_j$ are disjoint and cover the event $I_{xy}=1$. For the multiplier $u$ of \texttt{partition} and the corresponding \texttt{soft} multipliers $z_j$, the verifier checks $u\ge0$ and $0\le z_j\le\lambda u$. It follows that
+\begin{equation}\label{q45:joint}
+ \mathcal P\coloneqq 
+ u\int S_{xy} f(\widehat h_{xy})\dd x\dd y
+   +\sum_{j=1}^{32} z_j\E[\one_{J_j}(b-\widehat h_{xy})]\ge0 .
+\end{equation}
+Indeed, $\sum_j\one_{J_j}=I_{xy}$, so pointwise
+\[
+ \sum_j z_j\one_{J_j}(b-\widehat h_{xy})
+ \ge-\lambda u I_{xy}(\widehat h_{xy}-b)_+ .
+\]
+Taking expectations and applying (5.6) proves \eqref{q45:joint} for the whole combination. In each summand use an extra position $s$ to write $\widehat h_{xy}$ as the conditional mean of $E_{xys}$. In the first integral expand
+\[
+ f(v)=-\ell h_0^2+(h_0^2+2\ell h_0)v-(2h_0+\ell)v^2+v^3
+\]
+and use the preceding moments. Hence \eqref{q45:joint} uses only $M$.
+
+The entry \texttt{variance} multiplies $B$ in (5.9). For example, using $0$ as the link root, we have
+\[
+ P_{\rm col}=\Pr[0\sim1,0\not\sim2,E_{012}=1],\qquad
+ \E_x[r_x^2]=\Pr[0\sim1,0\sim2].
+\]
+The term subtracted in $D$ is $\Pr[0\not\sim1,0\not\sim2,E_{012}=1]$. Also $e=1-\Pr[E_{012}=0]$. To expand $V$ we use $\E_x[d_x^2]=\Pr[E_{012}=E_{034}=1]$, with no conditions on other pairs.
+
+It remains to describe the terms in $W$. Split the $20$ edge bits into four consecutive blocks $r,u,v,w$ of lengths $4,6,6,4$. Here $r$ records the triples on the first four roots, $u,v$ the triples formed by a pair of roots with positions $4,5$ respectively, and bit $i$ of $w$ is $E_{i45}$.
+
+Eight matrices use \eqref{q45:square} with $\omega=1$. Each group of fresh positions gives a state. When the two states are $s,t$ the contribution is $\one_J A_{st}$.
+\begin{itemize}
+\item With roots $0,1,2$ take the two cases $E_{012}=0,1$. For $j=3,4$ the state is $E_{01j}+2E_{02j}+4E_{12j}$. This gives two matrices of order eight.
+\item With roots $0,1$ take $(j,k)=(2,3),(4,5)$ and use $E_{01j}+E_{01k}+3E_{0jk}+6E_{1jk}$. This gives one matrix of order twelve.
+\item With roots $0,1,2,3$ take $r=0,1,3,7,15$ separately. Replace each of $u,v$ by its minimum under permutations of the roots preserving $r$, then index these minima in increasing order. The five matrix orders are $11,20,28,20,11$.
+\end{itemize}
+
+\paragraph{Clique bounds.} The remaining terms in $W$ come from one or two links on a common set of selected positions. For two loopless graphs $A,A'$ on a weighted set of mass $M$, with clique numbers at most $a,b'$ respectively, write $F=1-A$ and $F'=1-A'$, including ones on the diagonal. By (2.4) in Lemma~2.3,
+\[
+ \int FF'+\frac1{b'}\int F\ge\frac{2M^2}{ab'} ,
+\]
+where multiplication is pointwise. To apply this or Lemma~2.2, condition on the roots and their internal trials. Draw $N'$ fresh positions and assign weight $w_j/N'$ to position $j$, where $w_j$ is a bounded nonnegative function of its state relative to the roots. Apply the graph inequality for each realization and take conditional expectations. For instance, with $M\coloneqq \sum_j w_j/N'$, exchangeability gives
+\[
+ \E[M^2]=\frac{1}{N'}\E[w_1^2]+
+           \left(1-\frac1{N'}\right)\E[w_1w_2]\longrightarrow \E[w_1w_2].
+\]
+The diagonal similarly contributes $O(1/N')$ to each graph integral. Taking the limit gives an inequality on two positions even when the two links share trials.
+
+Each record in \texttt{cuts} specifies a four-root mask $r$ and a clique $C$ in link $0$ on root positions. Some records also specify a clique $C'$ in link $i$, $1\le i\le3$. Empty cliques are allowed. Take $a\coloneqq q+1-|C|$ and, when applicable, $b'\coloneqq q+1-|C'|$. Require a fresh position to be adjacent to all vertices of each clique in its respective link, assigning weight zero if any requirement fails. For the allowed six-bit states, in increasing order, use the listed nonnegative integer weights divided by $100$. The resulting function is denoted by $w$. On positive-weight positions the clique bounds are $a,b'$ because the corresponding fixed cliques can be adjoined. Let $J$ be the prescribed root event, $X\coloneqq E_{045}$ and, for two links, $Y\coloneqq E_{i45}$. The preceding argument gives a nonnegative expectation in each case,
+\[
+ \E\left[\one_J w(u)w(v)
+ \begin{cases}
+  1-\frac1a-X &\text{for one link},\\
+  (1-X)(1-Y)+\frac{1-X}{b'}-\frac2{ab'} &\text{for two links}
+ \end{cases}\right]\ge0 .
+\]
+There are $251$, $110$ and $229$ records for $q=4,5,6$, respectively. The verifier checks all clique edges and generates the allowed states. For example, a \texttt{d3} row with specified $i,j$ uses $C=\{i,j\}$, $C'=\{0,j\}$ and the common root edge $0ij$. A fresh position $z$ can have positive weight only when $E_{0iz}=E_{0jz}=E_{ijz}=1$, and $a=b'=q-1$.
+
+\paragraph{The certificate identity.} Write $s_0,y,v_0$ for \texttt{scale}, \texttt{gap} and \texttt{variance}, respectively. The coefficients in (5.11) are $\delta=y/s_0$ and $\gamma=v_0/s_0$. Let $\mathcal E$ be the signed sum of the marginal and zero-event identities above. Write $\mathcal A$ for the sum of the nonnegative terms with the indicated matrices or nonnegative multipliers, counting \eqref{q45:joint} as a single term. The verifier checks the identity
+\begin{equation}\label{q45:identity}
+\begin{aligned}
+ &-s_0\big(O-\kappa V+\kappa\alpha Z\big)-y(D+Z+P_{\rm col}+N)-v_0 B
+                                  +\mathcal E-\mathcal A\\
+ &\hspace{35mm}=\sum_i\gamma_i p_i,\qquad \gamma_i\ge0 ,
+\end{aligned}
+\end{equation}
+where the $p_i$ are probabilities in $L,M,T,W$. Since $N=0$ and $\mathcal E=0$, we deduce from \eqref{q45:identity} that
+\[
+ O-\kappa V+\kappa\alpha Z+\delta(D+Z+P_{\rm col})+\gamma B
+ =-\frac{\mathcal A+\sum_i\gamma_i p_i}{s_0}\le0 .
+\]
+This proves (5.11) and completes the proof of Lemma~5.2.
+
+To check \eqref{q45:identity}, the verifier sums over all unconstrained bits and identifies isomorphic labeled events in $L,M,T$. In the six-position family the verifier first computes the coefficient on each labeled mask and sums it over all $720$ permutations, with repetition. The common denominator is $36\,000\,000$ at orders four and five and $252\,000\,000$ at order six. It accounts for the clique bounds and the two weight denominators $100$. Both this denominator and the averaging factor can be dropped in the sign check. The verifier checks all $2^{20}$ labeled masks. The six positions refer to the sample. The argument places no bound on the size of the underlying $3$-graph.
+
+The symmetric matrices are stored as integer upper triangles, column by column. At a positive pivot the verifier takes a Schur complement and rescales it by a positive factor, checking exact divisibility. At a zero pivot all remaining entries in that row must vanish. The final counts are
+\begin{center}\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$q$ & PSD blocks & Clique bounds & Coefficients & Positive & Zero & Negative\\
+\midrule
+4 & 68 & 251 & 2455 & 2351 & 104 & 0\\
+5 & 80 & 110 & 2489 & 2377 & 112 & 0\\
+6 & 92 & 229 & 2523 & 2404 & 119 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $q=6$, \field{q6/verify.py} and \field{q6/crosscheck.py} both verify \field{cert6.json}. The latter expands events using sets of edges, generates the six-position orbits by adjacent transpositions and uses a different pivot order for rational elimination. It checks (5.5) by ternary subdivision. Both programs check the estimates in Section~5.3, including the comparison of the total loss with $6/43^3$.
+
+For $q=4,5$, \field{verify\_induced.py} reads $\delta,\gamma$ from the same certificates. It checks $1-\kappa\eta>\delta>1/2000$, $0\le\gamma<0.01$ and $(1+2\kappa+\gamma\beta/2)/\delta<52000$. Thus (5.12) bounds $L+D+Z+P_{\rm col}$ by $52000/(10^7m^4)<4\cdot10^{-8}$ under (8.1). At each of the three orders it checks the two bounds on $\tau_1$, the change of weights on triples meeting two classes and the final comparison $70\cdot10^{-6}<6/m^3$.
+
+\section{The partition into thirteen classes for \texorpdfstring{$q=3$}{q = 3}}\label{sup:q3}
+The calculation has three parts. The first controls internal edges after a choice of lines. The second gives a frame with a small coloring error. The third rules out a positive deficit in the final partition. In addition, \field{check\_numbers.py} checks the scalar inequalities in the construction of the coloring. Its auxiliary variable $d=0.09b$ measures the inactive weight on a different scale. The bounds in Section~6.2 written directly in terms of $b$ are checked by \field{verify\_induced.py}.
+
+\subsection{Line assignments and deletions}
+We use the notation of Section~6.2 and set $p=9/14$. For a choice of one incident line at each point, $C$ counts pairs choosing the same line. Starting from the graph $B_*$ of mutually allowed pairs, delete $H_*$ edges to obtain $R$. Then $D=15-C+H_*$. The two tables in \field{charge.json} give the functions $f_a$ in the two bounds below.
+Put $(\alpha_0,\beta_0)=(0.422,0.785)$ and $(\alpha_1,\beta_1)=(0.090,2.270)$. For each line assignment and each $R\subseteq B_*$ the table satisfies
+\begin{equation}\label{q3:charges}
+ \sum_i f_a(j_i,b_i^*,s_i)+0.225N_6
+ \le0.98+(2-\alpha_a)D-\beta_a\one_{\{C\ne15\}}.
+\end{equation}
+To verify \eqref{q3:charges}, we separate the case of large $D$, where a linear estimate suffices, from the case $D\le8$, where we enumerate assignments of lines. The program \texttt{check\_charge.py} uses $g_i\coloneqq m_i^*-\deg_{B_*}(i)$ and $a_i^*\coloneqq \deg_{B_*}(i)-d_i$. Then $s_i=g_i+a_i^*$ and $\sum_i a_i^*=2H_*$. We first justify $\sum_i g_i\le2(15-C)$.
+
+At $i$, the gain $g_i$ is the maximum number of other points choosing one line through $i$, minus the number choosing $L_i$. The latter numbers sum to $2C$. To bound the sum of the maxima, allow one choice at each point and sum the positive excess over this allowance over all incident lines. Only lines chosen by $k\ge2$ points contribute. The $k$ choosing points see $k-1$ other choices and the $4-k$ remaining points see $k$. The total excess on this line is
+\[
+ k(k-2)+(4-k)(k-1)=3k-4\le2\binom{k}{2}.
+\]
+Hence $\sum_i g_i\le13+2C-2C=13\le2(15-C)$ for $C\le8$. For larger $C$ the orbit check below verifies the bound directly.
+
+When $D\ge9$, we have $j_i+s_i=D$ and $0\le s_i\le9$. The table then gives $f_a(j_i,b_i^*,s_i)\le0.75001+0.14s_i$. Since
+\[
+ \sum_i s_i\le2(15-C)+2H_*=2D,\qquad
+ 3N_6\le\sum_i(9-d_i)=9+2D,
+\]
+the left side of \eqref{q3:charges} is at most
+\[
+ 13\cdot0.75001+0.28D+0.075(9+2D)
+ =10.42513+0.43D\le0.98+(2-\alpha_a)D-\beta_a.
+\]
+The last inequality holds for both $a$ at $D=9$, and $2-\alpha_a>0.43$.
+
+When $D\le8$ we have $C\ge7$. The verifier constructs all $5616$ projectivities from invertible matrices modulo three up to scalar. The stabilizer of the first point acts transitively on its four choices. Fixing that choice leaves four options at each of twelve points. The program counts assignments with $C\ge7$, using bit sets to process the last six choices together. It finds $2\,604\,550$ assignments. The images of the $2001$ representatives in \texttt{orbits.json} and \texttt{low.json} give disjoint orbits covering this count with the first choice fixed. In particular $C=14$ never occurs.
+
+For fixed choices let $h=H_*$. Since $D=15-C+h$, the following three checks cover $0\le h\le C-7$.
+\begin{itemize}
+\item The program computes (6.10) exactly for every deletion of $h$ edges if $C\in\{7,8\}$, if $11\le C\le13$ and $1\le h\le\min(4,C-8)$, or if $C=15$ and $1\le h\le5$. Each bit represents a deletion set. For each triangle, the union of the bit sets of its edges records all deletions destroying it. Intersecting over triangles tests triangle-freeness. The cap of three in (6.10) requires trying at most two vertex deletions. The program splits the two largest batches by the first deleted edge.
+
+\item In the remaining cases with $C=15$, the graph $B_*$ consists of an isolated center and a $K_{3,3,3,3}$. For a part of size three, let $d$ be the sum of $a_i^*$ over the part. This counts the deleted edges meeting it. At each point $i$ of the part we have
+\[
+ b_i^*\ge\max\left\{0,3-\left\lfloor\frac{h-d}3\right\rfloor\right\}.
+\]
+Indeed, two maximum choices in (6.10) leave a $K_{3,3,3}$ before the edge deletions. After deleting $u<3$ vertices, the product of any two remaining part sizes is at least $3(3-u)$. Sampling one vertex from each part and applying the union bound shows that destroying all triangles needs at least $3(3-u)$ edge deletions. Only $h-d$ are available. One nonmaximum choice already costs at least two in (6.10) and leaves two vertices in each other part, so a triangle survives if $h-d\le2$. Two nonmaximum choices cost at least four. The verifier checks these set sizes. It enumerates the four totals $d$ summing to $2h$ and their distributions within the parts. It uses monotonicity in $b$ and the upper bound $f_a(h,0,0)$ at the center.
+
+\item In all other cases, fix $a_i^*$ at each index in turn. In (6.10) replace $\tau$ by the minimum number of vertex deletions that allow the corresponding subgraph of $B_*$ to become triangle-free after at most $h-a_i^*$ further edge deletions. All edges incident to $i$ lie outside that subgraph, so this can only decrease $b_i^*$. To compute the minimum number of edge deletions, branch on the three edges of a surviving triangle. For an allowance greater than six use the lower bound zero. After each index keep the largest partial left side of \eqref{q3:charges} for each running sum of the $a_i^*$. The value at $2h$ after thirteen indices covers every actual deletion pattern.
+\end{itemize}
+For $D\le8$ the minimum verified slack in each inequality is $4948/10^6$.
+
+\subsection{The flag inequality for four roots}\label{q3:flag}
+The four roots determine the event $F$ of Section~6.1. We prove $\Pr[F]>0$ and (6.2). The program \field{check\_frame.py} verifies three certificates in succession. The first two bound a linear combination of the density and a second moment on selected sets. The third bounds the error of the resulting coloring.
+
+In this subsection let $T$ be a symmetric $[0,1]$-valued kernel on triples, zero on repeated arguments, such that the support of each link is $K_5$-free. For independent samples from a probability law put $d_T\coloneqq \E[T_{123}]$ and $m_T\coloneqq \E[T_{123}T_{124}]$. Thus $m_T$ is the second moment of the conditional probability that a fresh position completes the pair $12$. Use Bernoulli outcomes $E$ with means $T$ as for $G$. Even with repetitions, a sampled link is a subgraph of a blowup of a positive link. Where indicated, we also assume that for every finite nonnegative measure $\xi$ on the underlying space $\Omega$,
+\begin{equation}\label{q3:univ}
+  \int T\,d\xi^3\le p\,\xi(\Omega)^3.
+\end{equation}
+For a finitely supported sampling law we need this only on its support. In particular, $G$ satisfies \eqref{q3:univ} by (2.10).
+
+Assume \eqref{q3:univ} and select fresh positions using $b_i\coloneqq E_{01i}(1-E_{02i})(1-E_{12i})$. Then
+\begin{equation}\label{q3:ball}
+ \E[E_{012}b_3b_4b_5(p-E_{345})]\ge0.
+\end{equation}
+Indeed, condition on the first three values and their internal trial. The selectors use disjoint trials and leave $E_{345}$ untested. As in (2.11), use the conditional probability of selection given the fresh value as a density in \eqref{q3:univ}.
+
+A second estimate depends on pairs of fresh positions. To handle this dependence we first prove a finite inequality that measures the error in treating a symmetric relation as a partition. Let $R$ be a reflexive symmetric relation on a finite set $V$ and suppose $\sum_{B^3}T\le p|B|^3$ for all $B\subseteq V$. Put $K_{xyz}\coloneqq R_{xy}R_{xz}R_{yz}$ and $Q_{xyz}\coloneqq R_{xy}R_{xz}(1-R_{yz})$. We claim
+\begin{equation}\label{q3:deletion}
+ \sum_{V^3}K_{xyz}(T_{xyz}-p)\le3\sum_{V^3}Q_{xyz}.
+\end{equation}
+Use induction on $|V|$, starting with the empty set. Write $B_t\coloneqq \{x\colon R_{tx}=1\}$ and $r_t\coloneqq |B_t|$. For each $t$ delete $B_t$. We compare the contributions removed from the two sides, summed over $t$. For triples inside $B_t$ the subset assumption gives
+\[
+ \sum_{B_t^3}K(T-p)
+ =\sum_{B_t^3}(T-p)+\sum_{B_t^3}(1-K)(p-T)
+ \le p\sum_{B_t^3}(1-K).
+\]
+Since $1-K_{xyz}\le(1-R_{xy})+(1-R_{xz})+(1-R_{yz})$, the total over $t$ is at most $3p\sum_{t,x,y}r_t R_{tx}R_{ty}(1-R_{xy})$.
+
+For a triple meeting both $B_t$ and its complement, exactly two of the six ordered pairs of positions have their first vertex $x$ inside and their second vertex $y$ outside. When $K=1$ the third vertex lies in $B_x$. Since $T-p\le1-p$, summing over all six ordered pairs of positions and dividing by two bounds the total contribution of these triples by
+\[
+ 3(1-p)\sum_{t,x,y}R_{tx}(1-R_{ty})R_{xy}\,r_x .
+\]
+Interchanging $t,x$ in this sum shows that the two bounds add to $3\sum_{x,y,z}r_xQ_{xyz}$. The removed right side contributes at least this much, since $Q_{xyz}$ is removed whenever $t\in B_x$. For some $t$ the removed left side is therefore at most the removed right side. Since $t\in B_t$, induction on $V\setminus B_t$ proves \eqref{q3:deletion}.
+
+Given roots $0,1$, draw $N$ further positions and retain those with $E_{01x}=1$. On retained positions set $R_{xx}\coloneqq 1$ and $R_{xy}\coloneqq (1-E_{0xy})(1-E_{1xy})$ for $x\ne y$. The subset assumption holds by \eqref{q3:univ} applied to counting measures. Trials internal to the fresh positions are still unused. Apply \eqref{q3:deletion}, take expectations and divide by $N^3$. Terms with repeated positions contribute $O(1/N)$. Letting $N$ tend to infinity gives
+\begin{equation}\label{q3:pivot}
+ \E\left[E_{012}E_{013}E_{014}
+   \left(K_{234}(p-E_{234})+3Q_{234}\right)\right]\ge0.
+\end{equation}
+
+\paragraph{The second moment on a selected set.} A direct expansion of $m_T$ would require two independent completions of the same pair in $B_t$. We show that one of them can be replaced by the center $t$, at a cost controlled by the failures of transitivity of $R$. Suppose $d_T-m_T/20\le L$ for the uniform distribution on each $B_t$ above, with $T$ evaluated before testing internal edges. We claim
+\begin{equation}\label{q3:star}
+ \E\left[E_{012}b_3b_4b_5
+ \left(L-E_{345}+\frac{E_{345}E_{235}}{20}
+                   +\frac3{20}(1-R_{34})\right)\right]\ge0 .
+\end{equation}
+Write
+\[
+ h_t(x,y)\coloneqq r_t^{-1}\sum_{z\in B_t}T_{xyz},\qquad
+ Q_*\coloneqq \sum_{t,x,y,z}R_{tx}R_{ty}R_{tz}(1-R_{xy}).
+\]
+Multiplying the assumed bound by $r_t^3$ and summing gives
+\[
+ \sum_t\sum_{x,y,z\in B_t}
+ \big(L-T_{xyz}+\frac1{20}T_{xyz}h_t(x,y)\big)\ge0.
+\]
+Replace $h_t(x,y)$ in this expression by $T_{xyt}$. Summing first over $z$ and expanding $r_t h_t(x,y)$ as a sum over $w\in B_t$, we find that the original sum minus the new one, multiplied by $20$, is
+\[
+ \sum_{t,x,y,w} R_{tx}R_{ty}R_{tw}
+ h_t(x,y)(T_{xyw}-T_{xyt}).
+\]
+Terms with $R_{wx}=0$ or $R_{wy}=0$ contribute at most $2Q_*$ by relabeling the indices. The remaining index set is invariant under exchanging $t,w$. Averaging the two expressions and using $|T_{xyw}-T_{xyt}|\le1$ bounds the remaining contribution by
+\[
+ \frac12\sum_{t,w}R_{tw}
+ \sum_{x,y\in B_t\cap B_w}|h_t(x,y)-h_w(x,y)|.
+\]
+The two uniform laws have common mass $|B_t\cap B_w|/\max(r_t,r_w)$. Since $0\le T\le1$,
+\[
+ |h_t(x,y)-h_w(x,y)|\le1-\frac{|B_t\cap B_w|}{\max(r_t,r_w)}
+ \le\frac{|B_t\setminus B_w|+|B_w\setminus B_t|}{\max(r_t,r_w)}.
+\]
+By symmetry and $|B_t\cap B_w|^2/\max(r_t,r_w)\le r_t$, the preceding sum is at most $\sum_{t,w}R_{tw}r_t|B_t\setminus B_w|=Q_*$. Thus the total loss is at most $3Q_*/20$.
+
+Divide by $N^4$ and let $N$ tend to infinity. As in the proof of \eqref{q3:pivot}, repeated positions contribute only $O(1/N)$ after normalization. With $t=2$, membership of $i$ in $B_t$ is exactly $b_i=1$ for $i=3,4,5$, given $E_{012}=1$. Use $x=3,y=5,z=4$ for the product of the two kernel values and take $3,4$ as the missing relation in $Q_*$ by symmetry. Given the sampled values, the trials for $345$ and $235$ are independent of each other and of all selections and relation trials. This proves \eqref{q3:star}.
+
+\paragraph{Expanding the certificates.} We describe how the verifier combines the preceding inequalities. The same conventions apply in \cref{q3:marked}. Bit positions start at zero. A pair $i<j$ has bit $\binom j2+i$ and a triple $i<j<k$ has bit $\binom k3+\binom j2+i$. Link masks record nonedges with the link root omitted from the pair indexing. Triple masks record edges. Each certificate expands a residual $\mathcal T+\mathcal E-\mathcal A$. Here $\mathcal T$ is the target, $\mathcal E$ is a signed sum of identities of mean zero and $\mathcal A$ is a sum of nonnegative terms. Thus a lower bound for the residual gives the same lower bound for the target. Multipliers come from the indicated data file.
+
+The identity \texttt{link\_extend} sums over one new vertex. The identity \texttt{link\_to\_six} equates a five-position link event, summed over its orbit, with the corresponding event in the link of position zero in a six-position triple system. Only in the regular model, \texttt{link\_reg} multiplies a link pattern by $p$ minus the adjacency indicator of two fresh positions in that link, and \texttt{reg} multiplies a four-root pattern by $p-E_{045}$. Both means vanish by (2.9). The nonnegative terms \texttt{ball}, \texttt{pivot} and \texttt{star} use \eqref{q3:ball}, \eqref{q3:pivot} and \eqref{q3:star}, respectively.
+
+Each row of \texttt{cuts} fixes four roots and their internal pattern. It specifies a clique $C$ in the link of root zero and optionally a clique $D$ in the link of another root $i$. A fresh position must be adjacent to every member of each clique in its respective link. The row lists weights for the admissible six-bit codes in increasing order. Divide these by $100$ and give all other codes weight zero. The verifier checks the cliques and the signs of the weights. On positive-weight positions the two clique numbers are at most $a\coloneqq 4-|C|$ and $b\coloneqq 4-|D|$, since the links are $K_5$-free. For weights $v_4,v_5$ and $X\coloneqq E_{045}$ the term on this pattern is one of
+\[
+ v_4v_5\left(\frac{a-1}a-X\right),\qquad
+ v_4v_5\left((1-X)(1-E_{i45})+\frac{1-X}b-\frac2{ab}\right).
+\]
+Their means are nonnegative by Lemma~2.2 and (2.4), respectively. Indeed, apply the finite inequalities to many fresh positions with these weights, divide by the number of ordered distinct pairs and take the limit. Diagonal terms tend to zero.
+
+For each positive semidefinite matrix $A$ and conditional flag probability vector $z$, the square $z^{\mathsf T}Az$ remains nonnegative when multiplied by a root event. As in Section~2.4, the two flags use disjoint fresh labels and are independent given the root values and internal trials. The verifier sums out unspecified bits between their labels. It reads the upper triangles of the matrices by columns and checks positive semidefiniteness by fraction-free elimination. A zero pivot must have a zero remaining row.
+\begin{itemize}
+\item A \texttt{link} record fixes a link root, an $r$-clique in that link and a nonedge pattern on further vertices in the common neighborhood of the clique. Extensions also lie in this neighborhood and specify all remaining internal and root incidences. The option \texttt{no} uses the square directly. The option \texttt{mass} multiplies it by the conditional probability that a fresh vertex lies outside the common neighborhood, written as a difference of two terms.
+\item Among \texttt{H} records, \texttt{e} fixes three roots and their edge bit and uses the three incidence bits of a fresh vertex. The \texttt{pair} record fixes roots $0,1$ and uses $E_{01i}+E_{01j}+3E_{0ij}+6E_{1ij}$ on two new positions. The \texttt{4} record groups the six-bit extension codes into orbits under automorphisms of the four-root pattern, ordered by least mask. The \texttt{full} records use all $64$ codes separately. In both four-root families, type $k$ means precisely the first $k$ triples are edges.
+\end{itemize}
+
+To bound the residual we may discard link patterns with a five-clique, since they have probability zero. In a pattern on $k$ link positions, remove all isolated vertices of the nonedge graph. Let $b$ points remain with nonedge mask $m$, taken up to isomorphism. Write $L_{k,b,m}$ for the probability of one labeled event, $c_{k,b,m}$ for the sum of the coefficients of isomorphic events and $N_{k,b,m}\coloneqq \binom{k}{b}|\mathrm{Orb}_b(m)|$ for the orbit size. For $k>0$, disjointness gives $\sum_{b,m}N_{k,b,m}L_{k,b,m}\le1$, so
+\[
+ \sum_{b,m}c_{k,b,m}L_{k,b,m}
+ \ge\min\left(0,\min_{b,m}\frac{c_{k,b,m}}{N_{k,b,m}}\right).
+\]
+For $k=0$ take the signed constant. For six-position triple systems, average coefficients over all $720$ permutations, including repetitions from automorphisms. Take the smallest average among the $2136$ orbits. The clique denominators divide $3600\cdot100^2$, so the verifier scales coefficients by $36\,000\,000$ and divides the permutation sum by $720\cdot36\,000\,000$ at the end. Adding the link and six-position bounds gives the lower bound for the residual.
+
+\paragraph{The three successive bounds.} We give the targets in the order in which the verifier uses them. Let $S_0$ be the positive integer \texttt{scale} in the current file and put
+\[
+ u_1\coloneqq 0.642858,\qquad L\coloneqq \frac{12419}{20000},\qquad
+ L'\coloneqq p-\frac{27}{1220}+10^{-6}.
+\]
+Each file uses $361$ link coordinates and $90$ positive semidefinite blocks. The numbers of weighted clique inequalities are $249,249,379$, respectively. All residual bounds below are divided by $S_0$.
+
+First, \texttt{local.json} has target
+\[
+ \mathcal T\coloneqq S_0\left(L-d_T+\frac{m_T}{20}\right)-Y_1(u_1-d_T),
+\]
+where $Y_1$ is the nonnegative \texttt{density} multiplier. Here $m_T$ is the probability of two specified incident link edges. Using only marginal identities, squares and clique inequalities gives the residual lower bound
+\[
+ \frac{2556473961602735255697}{312500000000000000000000000}>0.
+\]
+Thus $d_T\le u_1$ implies $d_T-m_T/20\le L$ without any regularity or subset hypothesis.
+
+Next assume \eqref{q3:univ} and let the sampling law $\sigma$ have finite support. Put $d_x\coloneqq \int T(x,y,z)\,d\sigma(y)d\sigma(z)$ and $a_x\coloneqq d_x-p$. In \eqref{q3:univ} take $d\xi=(1+a_x/2)d\sigma$. Expanding the integral of $T-p$ gives
+\[
+ 0\ge d_T-p+\frac32\E[a_x^2]+
+ \frac34\E[(T_{xyz}-p)a_xa_y]
+ +\frac18\E[(T_{xyz}-p)a_xa_ya_z].
+\]
+Indeed, $\E[(T_{xyz}-p)a_x]=\E[a_x^2]$. Since $|T-p|,|a_z|\le1$ and $\E[|a_xa_y|]\le\E[a_x^2]$, the last two terms are bounded below by $-(3/4+1/8)\E[a_x^2]$. Hence $p-d_T\ge(3/2-3/4-1/8)\E[a_x^2]=\tfrac58\E\big[(d_x-p)^2\big]$.
+
+The target of \texttt{inner.json} is
+\[
+ \mathcal T\coloneqq S_0\left(L'-d_T+\frac{m_T}{20}\right)-Y_1(p-d_T)
+           -Y_2\left(p-d_T-\frac58\E\big[(d_x-p)^2\big]\right),
+\]
+with nonnegative \texttt{density} and \texttt{variance} multipliers. The degree second moment uses two disjoint pairs in one link. There are no regularity terms. By \eqref{q3:univ} the uniform laws on $B_t$ have density at most $p<u_1$. Thus the first certificate supplies the bound with $L$ needed in \eqref{q3:star}. Using this inequality along with \eqref{q3:ball} and \eqref{q3:pivot} gives the residual lower bound
+\[
+ \frac{293449659232166580004269}{1494500000000000000000000000000}>0.
+\]
+The density and variance estimates show that the target is at most $S_0(L'-d_T+m_T/20)$. The positive lower bound therefore gives $d_T-m_T/20\le L'$. Applying this to the empirical laws on $B_t$ gives \eqref{q3:star} with $L'$ in place of $L$.
+
+Finally take $T=G$ with its regular word distribution. The target of \texttt{frame.json} is
+\[
+ Y(p-d_T)+S_0\E\left[\one_F
+ \big(0.000052-K-0.35d-14v-0.025s(1-s)-0.0001s\big)\right],
+\]
+where $Y$ is \texttt{objective} and $d$ again denotes the comparison error from Section~6.1. The first term vanishes by (2.9). The verifier uses the strengthened \eqref{q3:star}. Its routine \texttt{frame\_table} evaluates the target on $F$ using the two six-bit codes and four comparison bits. Indeed, $v=\sum_i a_i^2-w^2/13$ is the probability of two positions of the same natural color minus $1/13$ times the probability that both are colored. For $s(1-s)$ take the first uncolored and the second colored. Rounding the added coefficients down preserves a lower bound. The resulting bound is
+\[
+ \frac{1889983459174067169190516843}
+      {2303437500000000000000000000000000}>0.
+\]
+The target would vanish if $\Pr[F]=0$. Thus $\Pr[F]>0$, and dividing by $S_0\Pr[F]$ proves (6.2).
+
+For Theorem~1.3 and Section~9, assume instead that every degree differs from $p$ by at most $\omega$ and that \eqref{q3:univ} still holds. The first two certificates apply unchanged. In the last one each term of \field{reg} and \field{link\_reg} before multiplication has absolute expectation at most $\omega$ by conditioning on its roots. Also $|p-d_T|\le\omega$. Let $c_j$ run over the signed multipliers in both lists. The program \field{verify\_induced.py} checks $(|Y|+\sum_j|c_j|)/S_0<475$. Thus the unconditioned expectation in the target, after removing the objective and dividing by $S_0$, exceeds $8\cdot10^{-7}-475\omega$. This is positive for $\omega\le1/(10^7\cdot13^4)$, and also for $\omega=o(1)$ once the order of the $3$-graph is large enough.
+
+\subsection{The marked partition inequality}\label{q3:marked}
+We use the notation of Sections~5.2 and~6.3 with the kernel $G_k$ and $R=R_0=113/1000$. Mark a pair if its vertices belong to the same class. The positive links are $K_5$-free, internal triples and repeated arguments give zero, and each class has weight at most $R_0$. We keep the coefficient of $B$ in (5.9), so the resulting inequality also applies when $B$ is slightly negative.
+
+The constants in (6.20) satisfy
+\[
+ \delta=\frac{234877063077}{10^{14}},\qquad
+ 0.09<\gamma<0.1,\qquad
+ \gamma_B=\frac{5788232}{10^{14}} .
+\]
+
+To verify (6.20), \texttt{check\_partition.py} uses \texttt{cert3.json}. Sample positions independently and, given their values, take independent edge trials of means $G_k$. Use the flag conventions of \cref{q3:flag}, marking each position $y$ in the link of $x$ by $I_{xy}$. Let $s_0,y_0,u_0,v_0$ be the integers in \field{scale}, \field{gap}, \field{partition} and \field{variance}, respectively. Then $(\delta,\gamma,\gamma_B)=(y_0,u_0,v_0)/s_0$. Let $N$ be the probability that $I_{01}=I_{02}=1$ but $I_{12}=0$. Transitivity gives $N=0$. The verifier checks the identity
+\[
+ \begin{aligned}
+ &-s_0(O-6V+6\alpha Z)-y_0(D+Z+P_{\rm col}+N)\\
+ &\hspace{12mm}{}-u_0(\Phi-\rho)-v_0B+\mathcal E-\mathcal A
+       =\sum_j b_j p_j,\qquad b_j\ge0 .
+ \end{aligned}
+\]
+Here $p_j$ are probabilities, $\mathcal E$ is a signed sum of identities with value zero and $\mathcal A$ is a sum of nonnegative terms. Moving $\mathcal A$ to the right and dividing by $-s_0$ gives (6.20).
+
+We describe the terms involving marks. The operations \texttt{forget\_marks} and \texttt{marked\_extend} sum over marks and over one extra position, respectively. The operation \texttt{marked\_to\_four} equates a marked three-position link event with its marginal from the four-position distribution of equivalence bits and triple bits. The operation \texttt{four\_to\_six} sums out the equivalence bits and compares with the six-position triple distribution. The terms \texttt{no\_internal} and \texttt{transitive} use the zero probabilities of an internal edge and a violation of transitivity. These identities belong to $\mathcal E$.
+
+The terms in $\mathcal A$ include the clique inequalities and squares of \cref{q3:flag}, and \texttt{marked} squares specifying marks on the fixed positions and both extensions. A \texttt{mass} record multiplies a marked event by $R_0-r_x\ge0$. One further position with mark one gives the term in $r_x$. A \texttt{codegree} matrix $A\succeq0$ gives
+\[
+ \E\left[I_{xy}\widehat h_{xy}(1,\widehat h_{xy})
+          A(1,\widehat h_{xy})^{\mathsf T}\right]\ge0 .
+\]
+To realize $\E[I_{xy}\widehat h_{xy}^k]$, use $k$ independent fresh positions, each completing the fixed pair to an edge. In the target the multipliers for $k=2,3$ are $-82(23/100)u_0$ and $82u_0$, respectively. The degree square in $V$ uses two disjoint pairs in one link. The verifier groups isomorphic labeled events and averages over all permutations on six positions. It checks $56$ positive semidefinite blocks and $244$ weighted clique inequalities. The table gives the resulting coefficient counts.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Events & Total & Zero & Negative\\
+\midrule
+Link & 96 & 38 & 0\\
+Marked link & 119 & 26 & 0\\
+Four positions & 70 & 8 & 0\\
+Six positions & 2136 & 20 & 0\\
+\midrule
+Total & 2421 & 92 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Fano frames for \texorpdfstring{$q=2$}{q = 2}}\label{sup:q2}
+We take $p=1/2$. The calculation in \cref{q2:s4} supplies the strict margin in the comparison of six and seven draws. The next checks concern the degree bound, changes of profile and pairs of vertices that cannot replace a frame entry.
+
+\subsection{Counting dense samples on six and seven vertices}\label{q2:s4}
+A $J_4$-free $3$-graph on six or seven vertices has at most $e_6\coloneqq16$ or $e_7\coloneqq28$ edges, respectively. Indeed, Tur\'an's theorem bounds each link by $8$ or $12$ edges, giving $6\cdot8/3=16$ and $7\cdot12/3=28$. The Fano complement and any of its one-vertex deletions attain these bounds.
+
+For $G\coloneqq U/(2P)$ as in Section~2.4, let $f_r(G)$ be the probability that $r$ sampled positions span $e_r$ edges. We will prove $f_6(G)<(178/25)f_7(G)$. To do so, we construct a score on seven positions with nonnegative expectation. We bound the score of each sample in terms of the number of vertices whose deletion leaves $e_6$ edges and whether the sample itself has $e_7$ edges.
+
+Sample a $3$-graph $F$ on positions $0,\ldots,6$ from $G$ as in Section~2.4. To use the coefficients in \field{frames.json}, encode $F$ by placing the bit $E_{ijk}$ at index $\binom k3+\binom j2+i$ for $i<j<k$, starting at zero. Let $e,r,t$ be the masks on the first three, four and five positions, respectively. In particular $e\coloneqq E_{012}$. The code of a new position $a$ relative to the first $s$ roots is
+\[
+ U_s(a)\coloneqq \sum_{0\le i<j<s}2^{\binom j2+i}E_{ija}.
+\]
+Put $D\coloneqq 10^{16}$ and $M\coloneqq 10^{12}$. Define $\Score(F)$ as the average of $S_6+S_7$ over the $7!$ labelings of $F$, where
+\[
+ S_6\coloneqq e-p+R_4+Q_2+Q_4+C_3+L,\qquad
+ S_7\coloneqq R_5+Q_3+Q_5+J+C_4 .
+\]
+Only the first six positions enter $S_6$. The degree terms have mean zero. The remaining terms have nonnegative means by conditional independence, the density bound on selected sets, or the clique bounds in links.
+
+For the degree terms, divide the entries of \field{reg4} and \field{reg5} by $D$ to get $\lambda_r$ and $\beta_{t,i}$, respectively. The first list gives $\lambda_r$ for $r=0,1,3,7,8,9,11,15$ in this order. All other $\lambda_r$ are zero. Set
+\[
+ R_4\coloneqq \lambda_r(E_{045}-p),\qquad R_5\coloneqq \frac15\sum_{i=0}^4\beta_{t,i}(E_{i56}-p).
+\]
+Conditioning on the roots and using (2.9) gives $\E[R_4]=\E[R_5]=\E[e-p]=0$.
+
+\paragraph{Conditional squares.} Five terms use the conditional square argument from Section~2.4. Each block gives an integer matrix $V$. We use the entry of $V^\T V/D$ indexed by the two codes specified below. The lists of codes are increasing and start at index zero. The subscript of $Q$ is the number of roots.
+
+For $Q_2$ (\field{pair}), the two pairs $(a,b)=(2,3),(4,5)$ have code $E_{01a}+E_{01b}+3E_{0ab}+6E_{1ab}$.
+
+For $Q_4$ (\field{four}), use block $k$ with codes $U_4(4),U_4(5)$ if $r=2^k-1$ for some $0\le k\le4$. Otherwise set $Q_4=0$.
+
+For $Q_3$ (\field{seven}), use block $e$ with pairs $(a,b)=(3,4),(5,6)$. Put
+\[
+ A_a\coloneqq E_{12a}+2E_{02a}+4E_{01a},\qquad B_{ab}\coloneqq E_{0ab}+2E_{1ab}+4E_{2ab}.
+\]
+The code $\min(A_a,A_b)+8\max(A_a,A_b)+64B_{ab}$ lies in the list of $288$ values $u+8v+64w$ with $0\le u\le v<8$ and $0\le w<8$.
+
+For $Q_5$ and $J$ (\field{five} and \field{joint}), each record gives the minimum root mask, a code list and $V$. Consider all permutations of the roots that minimize $t$. For $Q_5$, minimize $U_5(5)$ and $U_5(6)$ separately over these permutations. For $J$, apply the same permutation to both codes, then average the matrix entry over the permutations. The common permutation preserves the relative positions of the two extensions. Conditioning also on this permutation leaves the two codes independent and identically distributed. Thus all five terms have nonnegative expectation.
+
+\paragraph{Restrictions and links.} The terms $C_3,C_4$ use the bound (2.11) on a selected set. Read the eight entries $\gamma_{b,h}$ of \field{cells} in lexicographic order on $\{0,1\}\times\{0,1,3,7\}$. Put
+\[
+ C_3\coloneqq \frac{p-E_{345}}D\sum_{b,h}\gamma_{b,h}\one_{\{e=b\}}
+              \prod_{a=3}^5\one_{\{U_3(a)=h\}} .
+\]
+If the four roots span $k$ edges, sum over the records $(k,T,v,0)$ of \field{filter} to obtain $C_4$. Each record contributes the average of
+\[
+ \frac vM(p-E_{456})\prod_{a=4}^6\one_{\{U_4(a)\in T\}}
+\]
+over common root labelings with $r=2^k-1$. Such labelings exist because each triple omits one root. The weights are nonnegative, so (2.11) gives $\E[C_3],\E[C_4]\ge0$.
+
+The last term uses link inequalities. To form $L$, sum over those of the $32$ records $(r_0,\mathrm{key},w,c)$ in \field{cuts} for which $r_0=r$. Write $X=E_{045}$ and $Y=E_{i45}$. Each record contributes $(c/D)w_4w_5$ times one of the following expressions, depending on the key.
+\[
+   \frac23-X\quad(\field{all}),\qquad
+   \frac12-X\quad(\field{n},i),\qquad
+   (1-X)(1-Y)-\frac12 X\quad(\field{d},i).
+\]
+Here $w_a$ is the weight listed for $U_4(a)$ divided by $100$. The list for \field{all} includes all $64$ codes in order. For each other key, $1\le i\le3$, and the list includes the $32$ codes with $E_{0ia}=1$ in order. The remaining codes have weight zero. All weights and coefficients are nonnegative.
+
+Fix the root data and sample $N$ fresh positions with these weights. For \field{all}, the link of $0$ is $K_4$-free. For the other keys, the links of $0$ and $i$ on the positive-weight positions are triangle-free, since the other root would extend a triangle to a $K_4$. Apply Lemma~2.2 with $k=3,2$ to \field{all} and \field{n}, respectively, and (7.1) to \field{d}. Each inequality sums over ordered pairs. Take conditional expectations and divide by $N(N-1)$. The off-diagonal terms have equal means and the diagonal contributes $O(1/N)$ since the weights are bounded. Letting $N\to\infty$ gives $\E[L]\ge0$. As the sample is exchangeable, averaging over labelings preserves the mean. We conclude that
+\begin{equation}\label{positive}
+                         \E[\Score(F)]\ge0 .
+\end{equation}
+
+\paragraph{An upper bound for each sample.} We next bound $\Score(F)$ for every $J_4$-free $F$ on seven positions. The rounding in this calculation is one-sided so that the strict inequality survives when we take expectations.
+
+Write $[x]\coloneqq \lceil Mx\rceil$, rounding upwards also for negative $x$. Group the terms of the score by their root sets. With subscripts indicating the numbers of choices, the verifier computes
+\begin{equation}\label{total}
+  105M\Score(F)\le Z(F)\coloneqq 15\sum_{7}s+\sum_{105}q+
+    \sum_{21}\left(5g+5j+\sum_{i=0}^4 b_i\right)+3\sum_{35}c .
+\end{equation}
+For each $3$-graph $F'$ obtained by deleting one vertex, set $s\coloneqq \big\lceil\frac1{720}\sum_{\tau\in\sym_6}[S_6(\tau F')]\big\rceil$. For each triple of roots, the remaining positions split into two pairs in three ways. This gives $3\binom73=105$ choices. Set $q\coloneqq [x]$ for the mean $x$ of $Q_3$ over the six root orders. Swapping the entries of a pair preserves its code, and swapping the pairs preserves the matrix entry.
+
+For each set of five roots, use local coordinates and put $g\coloneqq [Q_5]$, $j\coloneqq [J]$ and $b_i\coloneqq [\beta_{t,i}(E_{i56}-p)]$. The verifier checks that every permutation of the roots permutes the coefficients $\beta_{t,i}$ in the same way. To compute $J$, one can fix a minimum labeling and average over its automorphism group. For each four-set of roots compute $c$ from $MC_4$ by rounding up each summand before averaging over labelings, then rounding up the sum of these averages. The denominators $7,105,21,35$ of the four averages divide $105$. The factor $1/5$ in $R_5$ accounts for the coefficient of $\sum_i b_i$ in \eqref{total}.
+
+To cover all possible $F$, the verifier tests all $2^{20}$ masks on six vertices and keeps the least mask in each $J_4$-free isomorphism class. It adds a vertex with each possible $K_4$-free link. A new copy of $J_4$ centered at an old root $i$ occurs precisely when the old link of $i$ contains a triangle $abc$ and the new link contains $ia,ib,ic$. The verifier rejects these extensions. Among the rest it keeps an extension whenever the starting class is least among the seven deletion classes, allowing ties. This covers every admissible $F$ up to relabeling. Indeed, delete a vertex giving a least class, relabel the remaining vertices by its representative, and put the deleted vertex last.
+
+Throughout this calculation the verifier uses arbitrary-precision integers or checks that the sums fit in signed $64$-bit integers. For the five-root matrix products, each squared column norm times the number of permutations summed is below $2^{62}$. Cauchy's inequality then bounds each partial inner product. The filter table satisfies $24\sum(v+2)<10^{15}$. Every rounded entry has absolute value below $10^{15}$. The six-vertex sums have total weight $720$, and the weight in \eqref{total} is $15\cdot7+105+15\cdot21+3\cdot35=630$. The two corrections below add less than $2\cdot10^{13}$ in absolute value.
+
+Let $j(F)$ count the vertices of $F$ whose deletion leaves $e_6$ edges. Write $j=j(F)$ for the rest of this calculation. Each edge survives four deletions, so $j=7$ if and only if $4|F|=7\cdot16$, or equivalently $|F|=e_7$. Using the entries of \field{bonus}, set
+\[
+ Z^+(F)\coloneqq Z(F)+15j\cdot15\,000\,000\,000
+       -105\cdot106\,800\,000\,000\ \one_{\{j=7\}} .
+\]
+Using the data in \field{frames.json}, the program \field{verify\_frames.py} finds $1\,513$ six-vertex classes and tests $4\,761\,764$ extensions including ties. The maximum of $Z^+$ is $-39\,069\,450$, attained at mask zero. Taking expectations in \eqref{total} and using $\E[j]=7f_6(G)$ and $\Pr[j=7]=f_7(G)$ gives
+\begin{equation}\label{eq:seven-score}
+ \E[\Score(F)]+\frac3{200}f_6(G)-\frac{267}{2500}f_7(G)
+ \le \frac{\E[Z^+(F)]}{105M}
+ \le \frac{-39\,069\,450}{105\cdot10^{12}}.
+\end{equation}
+Since $\E[\Score(F)]\ge0$ by \eqref{positive}, the strict inequality in \eqref{eq:seven-score} gives $f_7(G)>0$ and $f_6(G)/f_7(G)<178/25$.
+
+For Theorem~1.3 and Section~9, let the maximum degree error from $p$ be $\omega$, retaining the selected-set and link bounds. The only terms affected in \eqref{positive} are $e-p,R_4,R_5$. Since $R_5$ is an average, conditioning on the roots gives
+\[
+ \E[\Score(F)]\ge-\omega\big(1+\max_r|\lambda_r|+\max_{t,i}|\beta_{t,i}|\big)\ge-8\omega .
+\]
+The last inequality follows directly from \field{reg4} and \field{reg5}. The program \field{verify\_induced.py} checks it and $8/(10^7\cdot7^4)<39\,069\,450/(105\cdot10^{12})$. Thus \eqref{eq:seven-score} still gives $f_7>0$ for the error in (8.1), and the right side remains strictly negative after adding $8\omega$ when $\omega=o(1)$ and $n$ is large.
+
+\subsection{Subdivision for the degree bound}
+In Section~7.2 a counterexample to (7.5) leads to two necessary conditions on $x,y$. Here $\beta=147/500$, $V=xy$, $u=(1+x)(1-y)$, $s=2+x-y$ and $m=1+x$. We need only $0<x<1.33$ and $0<y<0.64$.
+The program \field{check\_variance.py} uses rational arithmetic to rule out (7.9) and (7.10) holding together on $[0,1.33]\times[0,0.64]$. For a box $[\ell,h]\times[q,r]$ put $D_*(\ell)\coloneqq 1/2+\beta \ell/(1+\ell)$. The box is discarded if $D_*(\ell)>2/3$. Otherwise (7.9) requires
+\[
+ \beta^2\ell\left(\frac{3+\ell}2-r\right)^2\le D_*(\ell)\left(\frac23-D_*(\ell)\right)\,r(2+h-q)^2(1+h)^2 .
+\]
+If this fails, discard the box. Otherwise bound the right side of (7.10) from above, using
+\[
+ \ell q\le V\le hr,\qquad (1+\ell)(1-r)\le u\le(1+h)(1-q),\qquad s\le2+h-q .
+\]
+Use the largest $V$ and smallest $u$ in the positive fraction and the smallest $V$ and largest $u,s$ in the negative terms. Reject the box if this upper bound is negative. Otherwise bisect a longest side.
+
+The first test rejects $307$ boxes and the second rejects $352$, with maximum depth $19$. This rules out a counterexample independently of the number of vertices. Letting $\epsilon\downarrow0$ proves (7.5).
+
+\subsection{Changes of profile}
+Recall the notation of Section~7.3. An admissible profile is a graph on the seven nonzero vectors of $\mathbb F_2^3$ in which, for each $i$, the neighborhood of $i$ misses both members of some pair $\{j,i+j\}$. The seven full profiles $P_k$ have edges $ij$ with $k\notin\{i,j,i+j\}$. All remaining profiles are bad. Put $b=147/500$.
+
+We now recover the loss term in (7.12). Fix a replacement $T'=T^{i\gets x}$ and follow the profile of a vertex $y$. A change from a full profile to a bad one contributes to $\ell(T,T')$. We assign three kinds of weights to a bad profile $X$ to compare the two directions of a change. The numbers $c_i(X)$ enter the degree identity in Section~7.4, $h_X$ weights the change in $f$, and $r_i(X)$ controls a link on a fiber. For full profiles put $h_X=0$. Write $\delta_X\coloneqq12-|X|$, where $|X|$ counts edges.
+
+The file \field{trans\_top.json} gives one row $(X,h_X,c_1,\ldots,c_7,r_1,\ldots,r_7)$ per orbit of bad profiles. It encodes $X$ by $\sum_{ij\in X}(2^{7i+j}+2^{7j+i})$, using indices from $1$ to $7$ and counting each unordered edge once. The remaining entries are in units of $10^{-8}$. The program \field{trans\_check.py} verifies that the $168$ invertible linear maps of $\mathbb F_2^3$ extend the $744$ rows consistently to all labeled bad profiles, permuting the coordinates of $c$ and $r$ along with the vertices.
+
+Set $X\coloneqq R_y(T)$, $Y\coloneqq R_y(T')$ and $A\coloneqq \one_{\{\{t_i,x,y\}\in H\}}$. Then $X-i=Y-i$. If $A=1$, the set $N_X(i)\cap N_Y(i)$ is independent in the common graph, since an edge there together with $t_i,x$ would form a $K_4$ in the link of $y$. Let $A_0$ indicate this independence, so $A\le A_0$. Fixing the first bad profile up to symmetry, the checker tries all seven choices of $i$ and all $2^6$ new neighborhoods at $i$, keeping every admissible $Y$.
+
+The contribution of $y$ to a directed replacement will be
+\[
+j_y(T,T')\coloneqq 
+ \begin{cases}
+  2(\delta_X-\delta_Y+A)-c_i(X),&X\text{ bad},\\
+  -\delta_Y+A,&X\text{ full},\ Y\text{ bad},\\
+  0,&X,Y\text{ full}.
+ \end{cases}
+\]
+The degree calculation in Section~7.4 explains the factor of two in the first case. Here we pair the two directions of each replacement. Write $u\coloneqq f(T)$ and $v\coloneqq f(T')$ for $f\ge0$.
+
+Suppose first that $X$ is bad and $Y$ is full. For $z=\delta_X-A_0$ the checker verifies
+\[
+z\ge1,\qquad
+ (z-b)(c_i(X)-\delta_X-3A_0)\ge(h_X-z)^2 .
+\]
+We claim that
+\begin{equation}
+u^2j_y(T,T')+v^2j_y(T',T)+b(u-v)^2\le 2h_Xu(u-v).\label{q2:T4}
+\end{equation}
+At $A=A_0$ the right side minus the left side equals
+\[
+ (z-b)(u-v)^2+2(h_X-z)u(u-v)+(c_i(X)-\delta_X-3A_0)u^2 .
+\]
+This quadratic is nonnegative by the two checks and $z>b$, proving \eqref{q2:T4} for $A=A_0$. Replacing $A_0$ by $A$ increases the difference by $(A_0-A)(2u^2+v^2)$. Interchanging the frames deals with the reverse direction.
+
+If both profiles are bad, put
+\[
+ \begin{aligned}
+ X_0&\coloneqq c_i(X)+2h_X-2(\delta_X-\delta_Y+A_0),\\
+ Y_0&\coloneqq c_i(Y)+2h_Y-2(\delta_Y-\delta_X+A_0),\\
+ Z_0&\coloneqq r_i(X)+r_i(Y)+2(h_X+h_Y)-4A_0 .
+ \end{aligned}
+\]
+The checker verifies $X_0,Y_0\ge0$ and $4X_0Y_0\ge(Z_0)_+^2$. Hence
+\begin{equation}
+u^2j_y(T,T')+v^2j_y(T',T)
+ \le 2h_Xu(u-v)+2h_Yv(v-u)+(4A-r_i(X)-r_i(Y))uv .\label{q2:T5}
+\end{equation}
+Indeed, the difference of the two sides, right minus left, is
+\[
+ X_0u^2+Y_0v^2-Z_0uv+2(A_0-A)(u-v)^2\ge0
+\]
+since $X_0u^2+Y_0v^2\ge2\sqrt{X_0Y_0}\,uv\ge Z_0uv$.
+
+It remains to average the last term in \eqref{q2:T5}. Fix $y$ and the six entries other than $i$. Retain the entries $a$ at $i$ for which $R_y(T^{i\gets a})$ is bad, and give each such $a$ weight $\mu(a)f(T^{i\gets a})$. If the total is zero the term vanishes. Otherwise normalize these weights to probabilities $p_a$. Put $A_{ad}\coloneqq \one_{\{\{y,a,d\}\in H\}}$. The table gives
+\begin{equation}
+2\sum_{a,d}p_ap_d A_{ad}\le\sum_a p_a r_a,\qquad
+ r_a\coloneqq r_i(R_y(T^{i\gets a})).\label{q2:T6}
+\end{equation}
+To see why a finite check suffices, maximize the left side of \eqref{q2:T6} minus the right side and choose a maximizer of smallest support. Transferring weight between two nonadjacent vertices changes the objective affinely, so the support is a clique. The link of $y$ is loopless and $K_4$-free, so the clique has at most three vertices. For a singleton the bound follows from $r_a\ge0$. For a clique of size $n=2,3$ the objective is $2-2\sum_a p_a^2-\sum_a p_ar_a$. At an interior maximum $4p_a+r_a$ is constant. Summing and substituting back gives
+\[
+ p_a=\frac{4+\sum_j r_j-nr_a}{4n},\qquad
+ 2-2\sum_a p_a^2-\sum_a p_ar_a
+ =\frac{16n+n\sum_jr_j^2-(4+\sum_jr_j)^2}{8n}.
+\]
+Thus we test $16n+n\sum_j r_j^2\le(4+\sum_j r_j)^2$ only if $n\max_a r_a<4+\sum_j r_j$. Boundary maxima have smaller support.
+
+In such a clique any two candidate neighborhoods meet in an independent set of the common six-position graph. For a triangle the three neighborhoods also have empty intersection, since a common neighbor would complete a $K_4$ in the link of $y$. With the first profile fixed up to symmetry, the checker tries all admissible neighborhoods for the other one or two profiles, allowing repeated profiles. It tests $1\,280\,828$ cliques of sizes two and three, $123\,886$ transitions between bad profiles and $10$ from bad to full profiles.
+
+The fiber contains all eligible entries, so the measure on the old and new representatives is a common constant times $\mu(a)\mu(d)$. By \eqref{q2:T6},
+\[
+ \sum_{a,d}p_ap_d(4A_{ad}-r_a-r_d)
+ =4\sum_{a,d}p_ap_d A_{ad}-2\sum_a p_a r_a\le0 .
+\]
+Thus the last term in \eqref{q2:T5} has nonpositive integral. Set
+\[
+ J(T,T')\coloneqq \int j_y(T,T')\dd\mu(y),\qquad
+ H_*(T)\coloneqq \int_B h_{R_y(T)}\dd\mu(y).
+\]
+Averaging the two directions as in the paper gives (7.16).
+
+\subsection{The pair inequality with \texorpdfstring{$k=36$}{k = 36}}
+For a bad profile $X$ define
+\[
+ b_i(X)\coloneqq 2\deg_X(i)+c_i(X),\qquad C_i(X)\coloneqq b_i(X)-\frac17\sum_j b_j(X),\qquad L_X\coloneqq 49-\sum_i b_i(X).
+\]
+Write $\mathbf C(X)\coloneqq(C_i(X))_{i\in I}$. The program also checks $20L_X\ge\min(9h_X,13)>0$.
+
+\paragraph{Pairs in the exceptional set.} To bound $Z(B)$ we need to know how many of the seven links can contain a given pair in $B$. For two bad profiles $X,Y$, let $\alpha(X,Y)$ be the largest size of a set $J\subseteq I$ such that $X[J]$ and $Y[J]$ are triangle-free and $N_X(i)\cap N_Y(i)$ is independent in $P_i$ for every $i\in J$.
+
+For $y,z\in B$ with profiles $X,Y$, take $J\coloneqq \{i\colon t_iyz\in H\}$. A triangle in $X[J]$ or $Y[J]$ would extend to a $K_4$ in the link of $y$ or $z$. An edge of $P_i$ in the common neighborhood would give a $K_4$ in the link of $t_i$. When $y=z$ the set is empty and $W(t_i,y,y)=0$, since $t_i\notin B$. Thus $\sum_iW(t_i,y,z)=|J|\le\alpha(X,Y)$.
+
+To bound this quantity by separate functions of $X$ and $Y$, fix $a=3/175$, $k=36$ and $t=9/10$. Then $0<ka<1$. For each bad profile put
+\[
+u_X\coloneqq \frac{7h_X^2}{b},\qquad v_X\coloneqq \frac{7(2th_X-t^2)}{b} .
+\]
+Both are positive by the table bound $h_X\ge 7/10$. For $u,\ell>0$ set
+\[
+F(u,\ell)\coloneqq u-\frac{(\sqrt u-\sqrt{k\ell})_+^2}{1-ka}.
+\]
+Define
+\[
+B_X\coloneqq \min\left\{F(v_X,L_X),\
+ \begin{cases}
+ \frac{L_X}a & \text{if }L_X\ge ka^2u_X,\\
+ F(u_X,L_X)&\text{otherwise}.
+ \end{cases}\right\} .
+\]
+The program \field{trans\_zcheck.py} establishes the following inequality for all labeled pairs of bad profiles.
+\begin{equation}
+\mathbf C(X)\cdot \mathbf C(Y)+14\alpha(X,Y)-49\le B_X+B_Y .\label{q2:T9}
+\end{equation}
+For \eqref{q2:T9} the program stores $7\cdot10^8 \mathbf C(X)$ as an integer vector. It uses integer square roots on a grid of step $10^{-7}$. To obtain a lower bound for $F$, it replaces $\sqrt u$ by its grid floor plus one step and $\sqrt{k\ell}$ by its grid floor before taking the positive part. It then rounds the bound for each profile down to the same grid.
+
+For each pair of orbits, the rearrangement inequality bounds the scalar product by that of the sorted vectors. Also $\alpha$ is at most the smaller of the two maximum sizes of induced triangle-free subgraphs. If these bounds do not settle \eqref{q2:T9}, the program fixes the first profile and generates the whole second orbit. For each labeling it tests the allowed subsets in decreasing order of size to find $\alpha$. The check covers $277\,140$ unordered orbit pairs and makes $1\,554$ explicit labeled comparisons.
+
+\end{document}

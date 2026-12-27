@@ -1,0 +1,15 @@
+q >= 9. Group / margins / positive / zero / floor(min positive)
+I 3 49 2 15334661422
+II 8 136 0 6486064865
+III 5 82 3 708114388101
+q = 8. Group / margins / floor(10^6 * min)
+I 6 135
+II 8 7
+IV 12 31
+Scale row / H/u^2 / curvature / left / right / slope / gap
+Floor after multiplication by 10^k, k = 2, 2, 4, 4, 6, 8
+1 660 328 207 95 152 0
+2 692 322 135 139 6834 74
+3 708 323 71 72 5612 207
+4 717 323 33 30 5057 37
+All arithmetic checks passed.

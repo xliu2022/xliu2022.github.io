@@ -1,6 +1,6 @@
 # Turán densities of 3-uniform stars
 
-Exact arithmetic checks for *Projective planes and the Turán densities of 3-uniform stars* by Wanfang Chen and Xizhi Liu.
+Exact arithmetic checks for *On the Turán densities of 3-uniform stars* by Wanfang Chen and Xizhi Liu.
 
 [Verification of the computational inequalities](Verification.pdf) explains the flag identities, finite case analyses and error estimates. Numbers beginning with S refer to this note. Other numbers refer to the paper. The programs check the supplied certificates without an optimization solver. The paper proves the reduction to finite calculations, the characterization of equality and qualitative stability.
 

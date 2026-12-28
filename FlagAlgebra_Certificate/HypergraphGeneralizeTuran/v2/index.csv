@@ -1,0 +1,81 @@
+entry,forbidden,target,group,component,scope,value_or_endpoint
+02.02,K43m,S2,H6,run.sh,structural argument also needed,24/43
+02.03,K43m,S3,R15,Six,upper with analytic reduction,0.322997
+02.04,K43m,S4,R15,Six,upper with analytic reduction,0.23736
+02.08,K43m,C53m,H6,run.sh,structural argument also needed,120/259
+02.09,K43m,C53,H6,run.sh,structural argument also needed,24/259
+03.03,K43,S3,R03,Four,finite inequality,170/81
+03.04,K43,S4,Flags,K43_S4.json.xz,flag upper,1220523/524288
+03.08,K43,C53m,Flags,K43_C53m.json.xz,flag upper,5273149/864000
+03.09,K43,C53,Flags,K43_C53.json.xz,flag upper,176113/230400
+03.10,K43,J4,Flags,K43_J4.json.xz,flag upper,16033/38400
+04.03,K53,S3,Flags,K53_S3.json.xz,flag upper,45/8
+04.04,K53,S4,Flags,K53_S4.json.xz,flag upper,255/32
+04.05,K53,K43m,Flags,K53_K43m.json.xz,flag upper,2
+04.08,K53,C53m,R09,Bip,structural argument also needed,45/2
+04.09,K53,C53,R09,Bip,structural argument also needed,15/4
+04.10,K53,J4,Flags,K53_J4.json.xz,flag upper,25/16
+05.03,C53m,S3,R02,stars,alternative proof (analytic proof in paper),1/4
+05.04,C53m,S4,templates.py,B4,lower example (analytic proof in paper),0.18733582
+06.03,C53,S3,R06,Semi,structural argument also needed,W* (recursive semi-bipartite)
+06.04,C53,S4,R06,Semi,structural argument also needed,W* (recursive semi-bipartite)
+06.05,C53,K43m,R15,Semi,upper with analytic reduction,0.42427868
+06.06,C53,K43,R08,Four,structural argument also needed,2/21
+06.08,C53,C53m,R15,Semi,upper with analytic reduction,2.1159378
+06.10,C53,J4,R04,Semi,structural argument also needed,W* (recursive semi-bipartite)
+07.03,K43m+C53,S3,R02,stars,structural argument also needed,1/4
+07.04,K43m+C53,S4,R15,Three,upper with analytic reduction,0.18775675
+07.08,K43m+C53,C53m,R08,Cycle,structural argument also needed,3/20
+08.04,F32,S4,Flags,F32_S4.json.xz,flag upper,2115615/1048576
+08.05,F32,K43m,Flags,F32_K43m.json.xz,flag upper,27/64
+08.10,F32,J4,Flags,F32_J4.json.xz,flag upper,256/625
+09.03,F33,S3,Flags,F33_S3.json.xz,flag upper,45/8
+09.04,F33,S4,Flags,F33_S4.json.xz,flag upper,255/32
+09.05,F33,K43m,Flags,F33_K43m.json.xz,flag upper,2
+09.06,F33,K43,Flags,F33_K43.json.xz,flag upper,3/8
+09.08,F33,C53m,Flags,F33_C53m.json.xz,flag upper,45/2
+09.09,F33,C53,Flags,F33_C53.json.xz,flag upper,15/4
+10.02,J4,S2,R03,J4,structural argument also needed,32/19
+10.03,J4,S3,R03,J4,structural argument also needed,8/5
+10.04,J4,S4,R03,J4,structural argument also needed,3840/2801
+10.05,J4,K43m,R03,J4,structural argument also needed,32/57
+10.06,J4,K43,R08,Four,structural argument also needed,2/21
+10.08,J4,C53m,R04,Fano,structural argument also needed,24/5
+10.09,J4,C53,R04,Fano,structural argument also needed,3/5
+11.01,J5,edge,R03,J5,upper,0.644745001
+11.02,J5,S2,R03,J5,structural argument also needed,162/61
+11.03,J5,S3,R04,PG,structural argument also needed,729/238
+11.04,J5,S4,R06,Star,structural argument also needed,98415/30941
+11.05,J5,K43m,R03,J5,link transfer from 11.02,72/61
+11.06,J5,K43,R15,Affine,upper with analytic reduction,0.19780584
+11.07,J5,K53,R08,Five,structural argument also needed,1/26
+11.08,J5,C53m,R06,Cycles,structural argument also needed,1458/119
+11.09,J5,C53,R06,Cycles,structural argument also needed,216/119
+11.10,J5,J4,R04,PG,structural argument also needed,81/238
+12.03,K43m+F32,S3,R15,Six,upper with analytic reduction,0.3229762
+12.04,K43m+F32,S4,R15,Six,upper with analytic reduction,0.235479
+12.08,K43m+F32,C53m,R01,cycles,finite inequality,25/54
+12.09,K43m+F32,C53,R01,cycles,finite inequality,5/54
+13.01,C53m+F32,edge,Flags,C53mF32_edge.json.xz,flag upper,2/9
+13.02,C53m+F32,S2,Flags,C53mF32_S2.json.xz,flag upper,4/9
+13.03,C53m+F32,S3,Flags,C53mF32_S3.json.xz,flag upper,20/81
+13.04,C53m+F32,S4,R09,Three,finite inequality,A4 (one-level tripartite)
+14.03,C53+K43m+F32,S3,Flags,C53K43mF32_S3.json.xz,flag upper,20/81
+14.04,C53+K43m+F32,S4,R15,Three,upper with analytic reduction,0.17086795
+14.08,C53+K43m+F32,C53m,R01,cycles,finite inequality,360/2401
+15.03,J4+F32,S3,Flags,J5F32_S3.json.xz,flag upper by inclusion,15/16
+15.04,J4+F32,S4,R08,Star,structural argument also needed,45/64
+15.05,J4+F32,K43m,Flags,J5F32_K43m.json.xz,flag upper by inclusion,3/8
+15.06,J4+F32,K43,Flags,J5F32_K43.json.xz,flag upper by inclusion,3/32
+15.08,J4+F32,C53m,Flags,J5F32_C53m.json.xz,flag upper by inclusion,45/32
+16.03,J5+F32,S3,Flags,J5F32_S3.json.xz,flag upper,15/16
+16.04,J5+F32,S4,R08,Star,structural argument also needed,45/64
+16.05,J5+F32,K43m,Flags,J5F32_K43m.json.xz,flag upper,3/8
+16.06,J5+F32,K43,Flags,J5F32_K43.json.xz,flag upper,3/32
+16.08,J5+F32,C53m,Flags,J5F32_C53m.json.xz,flag upper,45/32
+16.10,J5+F32,J4,Cone,run.sh,structural argument also needed,24/625
+extra,F33C53,K43,Flags,F33C53_K43.json.xz,flag upper,3/32
+extra,F33J5,J4,Flags,F33J5_J4.json.xz,flag upper,2014709/10485760
+extra,F33J5,K43,Flags,F33J5_K43.json.xz,flag upper,24/125
+extra,K43,edge+S2,Flags,K43_edge+S2.json.xz,flag upper,23/9
+extra,K63mm,K43,Flags,K63mm_K43.json.xz,flag upper,3/8

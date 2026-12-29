@@ -32,6 +32,7 @@ For density certificates, the last two columns count configurations up to isomor
 | 3.14 | — | [Upper bound for P₄](proofs/paths/p4) | 9–12 | [Coverage](proofs/paths#what-the-programs-check) | — |
 | 3.15 | — | [F₄₄, the house and an isolated vertex](proofs/f44) | 7, 8 | 1,044, 12,346 | — |
 | 3.16 | — | [F₆₃, a diamond with a pendant path](proofs/f63) | 7, 8, 9 | [Coverage](proofs/f63#what-the-programs-verify) | — |
+| 3.17 | — | [F₄₆ and the line graph of K₈](proofs/f46) | 8, 9 | [Coverage](proofs/f46#what-the-programs-verify) | — |
 | 4.1 | 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
 | 4.2 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
@@ -218,6 +219,14 @@ The [F₆₃ instructions](proofs/f63) describe the nine positive weights, the c
 ~~~sh
 python3 -B proofs/f63/defect/exact.py
 OMP_NUM_THREADS=4 bash proofs/f63/replay.sh
+~~~
+
+### The line graph of K₈ (Theorem 3.17)
+
+The [F₄₆ instructions](proofs/f46) cover the seven-cycle partition, the class masses and the local estimates for correcting errors. Use Python 3.10 or later with NumPy and GNU `g++` with C++17 and OpenMP. Allow about 2 GiB of temporary space.
+
+~~~sh
+OMP_NUM_THREADS=6 ALT_THREADS=4 python3 -B -u proofs/f46/replay.py
 ~~~
 
 ## Section 4.1. Inducibility of an oriented four-cycle with a chord

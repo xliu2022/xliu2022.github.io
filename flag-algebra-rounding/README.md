@@ -30,6 +30,7 @@ For density certificates, the last two columns count configurations up to isomor
 | 3.12 | — | [P₆ = F₃₀ and the pentagonal prism](proofs/paths/p6) | 8 | 12,346 | — |
 | 3.13 | — | [P₅ and the Johnson graph J(6,3)](proofs/paths/p5) | 8 | 12,346 | — |
 | 3.14 | — | [Upper bound for P₄](proofs/paths/p4) | 9–12 | [Coverage](proofs/paths#what-the-programs-check) | — |
+| 3.15 | — | [F₄₄, the house and an isolated vertex](proofs/f44) | 7, 8 | 1,044, 12,346 | — |
 | 4.1 | 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
 | 4.2 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
@@ -198,6 +199,15 @@ OMP_NUM_THREADS=4 bash proofs/paths/p8/replay.sh
 bash proofs/paths/p6/replay.sh 4
 python3 -B -u proofs/paths/p5/verify.py
 python3 -B -u proofs/paths/p4/verify.py
+~~~
+
+### The house and an isolated vertex (Theorem 3.15)
+
+The [F₄₄ instructions](proofs/f44) give the exact value, the scope of the checks and a standalone NumPy test of the seven-vertex certificate. The full check also uses the existing P₅ directory, SciPy and a C++17 compiler with OpenMP.
+
+~~~sh
+python3 -B proofs/f44/pentagon/seven/verify.py
+OMP_NUM_THREADS=4 bash proofs/f44/replay.sh
 ~~~
 
 ## Section 4.1. Inducibility of an oriented four-cycle with a chord

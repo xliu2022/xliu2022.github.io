@@ -31,6 +31,7 @@ For density certificates, the last two columns count configurations up to isomor
 | 3.13 | — | [P₅ and the Johnson graph J(6,3)](proofs/paths/p5) | 8 | 12,346 | — |
 | 3.14 | — | [Upper bound for P₄](proofs/paths/p4) | 9–12 | [Coverage](proofs/paths#what-the-programs-check) | — |
 | 3.15 | — | [F₄₄, the house and an isolated vertex](proofs/f44) | 7, 8 | 1,044, 12,346 | — |
+| 3.16 | — | [F₆₃, a diamond with a pendant path](proofs/f63) | 7, 8, 9 | [Coverage](proofs/f63#what-the-programs-verify) | — |
 | 4.1 | 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
 | 4.2 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
@@ -208,6 +209,15 @@ The [F₄₄ instructions](proofs/f44) give the exact value, the scope of the ch
 ~~~sh
 python3 -B proofs/f44/pentagon/seven/verify.py
 OMP_NUM_THREADS=4 bash proofs/f44/replay.sh
+~~~
+
+### A diamond with a pendant path (Theorem 3.16)
+
+The [F₆₃ instructions](proofs/f63) describe the nine positive weights, the certificates and the local estimate. Use NumPy, SciPy, SymPy and a C++17 compiler with OpenMP. Pass `--scalar` to the replay to compare the final Gram contributions with Python integer arithmetic.
+
+~~~sh
+python3 -B proofs/f63/defect/exact.py
+OMP_NUM_THREADS=4 bash proofs/f63/replay.sh
 ~~~
 
 ## Section 4.1. Inducibility of an oriented four-cycle with a chord

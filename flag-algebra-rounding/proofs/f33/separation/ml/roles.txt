@@ -1,0 +1,26 @@
+| MAALLA |04| $b c_-$ |
+| MMALLA |04| $n c_-$ |
+| MAALAL |05| $2v c_-$ |
+| LMALLA |10| $y c_+$ |
+| MLALAA |01| $b c_+$ |
+| MALLAL |05| $r c_A$ |
+| MLALLA |01| $r c_A$ |
+| MLALAL |01| $2r c_A$ |
+| MAMLLM |04|1|
+| MMALLL |05|2|
+| MLLLAL |01|4|
+| AMLLMM |12|0|
+| AMLLLM |12|0|
+| ALLLMM |51|0|
+| ALLLLM |51|0|
+| LALLLM |50|1|
+| AMLLML |15|0|
+| AMLLLL |15|0|
+| ALMLMM |51|0|
+| ALMLLM |51|0|
+| MAALLL |05|1|
+| MALLLM |02|1|
+| LAMLLM |50|1|
+| LMALLL |10|2|
+| MALLLL |05|1|
+| MLALLL |01|2|

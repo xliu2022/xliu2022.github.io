@@ -1,4 +1,4 @@
-# Theorem 3.12. The five-vertex path
+# Theorem 3.13. The five-vertex path
 
 Run `python3 -B -u verify.py` here with NumPy and Python assertions enabled. The [guide](../README.md) describes all three stages. The vertices of the Johnson graph are the triples of {0,…,5} in lexicographic order. The report uses {1,…,6}.
 

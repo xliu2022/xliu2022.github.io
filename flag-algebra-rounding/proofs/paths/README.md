@@ -4,11 +4,11 @@ Section 3.5 of *Flag Algebras, Codex, and an Expensive Workstation* concerns ind
 
 | Result | Target | Density or bound | Construction |
 | --- | --- | --- | --- |
-| Theorem 3.10 | [P₇](p7) | 7!/(8⁶ − 1) = 80/4161 | Iterated balanced blowup of C₈ |
-| Theorem 3.10 | [P₈](p8) | 8!/(9⁷ − 1) = 5040/597871 | Iterated balanced blowup of C₉ |
-| Theorem 3.11 | [P₆ = F₃₀](p6) | 480/11111 | Iterated balanced blowup of the pentagonal prism |
-| Theorem 3.12 | [P₅](p5) | 720/7619 | Iterated balanced blowup of J(6,3) |
-| Proposition 3.13 | [P₄](p4) | 6600/32767 ≤ I(P₄) < 0.203323591543 | The known 32-vertex construction gives the lower bound. The exact value is open. |
+| Theorem 3.11 | [P₇](p7) | 7!/(8⁶ − 1) = 80/4161 | Iterated balanced blowup of C₈ |
+| Theorem 3.11 | [P₈](p8) | 8!/(9⁷ − 1) = 5040/597871 | Iterated balanced blowup of C₉ |
+| Theorem 3.12 | [P₆ = F₃₀](p6) | 480/11111 | Iterated balanced blowup of the pentagonal prism |
+| Theorem 3.13 | [P₅](p5) | 720/7619 | Iterated balanced blowup of J(6,3) |
+| Proposition 3.14 | [P₄](p4) | 6600/32767 ≤ I(P₄) < 0.203323591543 | The known 32-vertex construction gives the lower bound. The exact value is open. |
 
 The programs verify the finite computations in the proofs. The deductions from these inequalities, including recursion and stability, use mathematical arguments. The files here suffice to reproduce the calculations offline without a solver or external graph database.
 

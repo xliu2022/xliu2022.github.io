@@ -21,13 +21,14 @@ For density certificates, the last two columns count configurations up to isomor
 | 3.3 | 3.1 | [A diamond and an edge, F₄₈](proofs/f48), partition inequality | 8 | 12,346 | 0 |
 | 3.4 | 3.1 | [F₉, F₄₁, F₄₂](proofs/six) and [F₁₉](proofs/f19-23-67) | 8 | 12,346 | 25, 138, 278, 41 |
 | 3.5 | 3.2 | [F₁₁, F₂₀, F₅₇](proofs/six) and [F₂₃, F₆₇](proofs/f19-23-67) | 8 | 12,346 | 557, 557, 557, 303, 999 |
-| 3.6 | 3.3 | Recursive constructions for [F₂₂](proofs/f22), [F₂₆](proofs/f26), [F₃₄, F₆₂](proofs/f34-62), [F₄₇](proofs/f47) and [F₇₄](proofs/f74) | 8 | 12,346 | — |
-| 3.7 | 3.3 | [F₂₉ and two iterated five-cycles](proofs/f29) | 8 | 12,346 | — |
-| 3.8 | 3.3 | [F₄₅ and the complement of the Schläfli graph](proofs/f45) | 8, 9, 10 | 12,346, 274,668, 12,005,168 | — |
-| 3.10 | — | Undirected paths [P₇](proofs/paths/p7) and [P₈](proofs/paths/p8) | 8 and 10, 8 and 9 | [Coverage](proofs/paths#what-the-programs-check) | — |
-| 3.11 | — | [P₆ = F₃₀ and the pentagonal prism](proofs/paths/p6) | 8 | 12,346 | — |
-| 3.12 | — | [P₅ and the Johnson graph J(6,3)](proofs/paths/p5) | 8 | 12,346 | — |
-| 3.13 | — | [Upper bound for P₄](proofs/paths/p4) | 9–12 | [Coverage](proofs/paths#what-the-programs-check) | — |
+| 3.6 | — | [F₃₃, a twelve-class extremal graphon](proofs/f33) | 8 | [Coverage](proofs/f33#guide-to-the-files) | — |
+| 3.7 | 3.3 | Recursive constructions for [F₂₂](proofs/f22), [F₂₆](proofs/f26), [F₃₄, F₆₂](proofs/f34-62), [F₄₇](proofs/f47) and [F₇₄](proofs/f74) | 8 | 12,346 | — |
+| 3.8 | 3.3 | [F₂₉ and two iterated five-cycles](proofs/f29) | 8 | 12,346 | — |
+| 3.9 | 3.3 | [F₄₅ and the complement of the Schläfli graph](proofs/f45) | 8, 9, 10 | 12,346, 274,668, 12,005,168 | — |
+| 3.11 | — | Undirected paths [P₇](proofs/paths/p7) and [P₈](proofs/paths/p8) | 8 and 10, 8 and 9 | [Coverage](proofs/paths#what-the-programs-check) | — |
+| 3.12 | — | [P₆ = F₃₀ and the pentagonal prism](proofs/paths/p6) | 8 | 12,346 | — |
+| 3.13 | — | [P₅ and the Johnson graph J(6,3)](proofs/paths/p5) | 8 | 12,346 | — |
+| 3.14 | — | [Upper bound for P₄](proofs/paths/p4) | 9–12 | [Coverage](proofs/paths#what-the-programs-check) | — |
 | 4.1 | 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
 | 4.2 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
@@ -110,7 +111,7 @@ bash proofs/paw-isolate/replay.sh 4
 bash proofs/f48/replay.sh 4
 ~~~
 
-The remaining computations in Sections 3.1 and 3.2 use SageMath with NumPy, SciPy, NetworkX and Arb. Run on Linux with Python assertions enabled. Use a single worker for the verification steps if memory is limited.
+The computations for Theorems 3.4 and 3.5 use SageMath with NumPy, SciPy, NetworkX and Arb. Run on Linux with Python assertions enabled. Use a single worker for the verification steps if memory is limited.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
@@ -119,9 +120,15 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 (cd proofs/f19-23-67 && sage -python stability.py)
 ```
 
+For Theorem 3.6 on [F₃₃](proofs/f33), use Python 3.10 or later with NumPy, GNU g++ with C++17, OpenMP, 128-bit integers and GMP on a system with 64-bit long. The [verification guide](proofs/f33#running-the-checks) explains how to run individual stages. The final stage checks 1,000 parameter intervals and 236,727,205 terminal boxes.
+
+~~~sh
+python3 -B proofs/f33/verify.py --threads 4
+~~~
+
 ### Section 3.3. Recursive constructions
 
-Theorems 3.6 and 3.7 use eight-vertex inequalities to find a partition and local inequalities to correct it. The checks for F₂₂, F₃₄, F₆₂ and F₄₇ cover the initial flag products, the comparisons for a fixed vertex, the cost of changing pairs, and the optimization of the proportions. Use Linux, g++ with OpenMP, SageMath with NumPy and SciPy, and a system Python environment with NumPy and SymPy. The F₄₇ calculation uses all 30,240 orders of the ten proportions up to symmetry. Allow 12 GB of memory and 9 GB of temporary storage for this check.
+Theorems 3.7 and 3.8 use eight-vertex inequalities to find a partition and local inequalities to correct it. The checks for F₂₂, F₃₄, F₆₂ and F₄₇ cover the initial flag products, the comparisons for a fixed vertex, the cost of changing pairs, and the optimization of the proportions. Use Linux, g++ with OpenMP, SageMath with NumPy and SciPy, and a system Python environment with NumPy and SymPy. The F₄₇ calculation uses all 30,240 orders of the ten proportions up to symmetry. Allow 12 GB of memory and 9 GB of temporary storage for this check.
 
 ```sh
 (cd proofs/f22 && python3 verify.py --sage "$(command -v sage)" --threads 4)
@@ -168,13 +175,13 @@ For F₂₉ the [verifier](proofs/f29/verify_all.py) compares two enumerations o
 python3 proofs/f29/verify_all.py --threads 4
 ```
 
-For Theorem 3.8 on [F₄₅](proofs/f45), use Python 3.10 or later with NumPy and SciPy, nauty's geng on PATH, and C11 and C++17 compilers with OpenMP. The [verification guide](proofs/f45/README.md) lists the dependencies and the four stages. The ten-vertex calculation covers all 12,005,168 graphs up to isomorphism. The other checks recover the 27 classes and their proportions. The two vendor directories include [Lluis Eriksson's certificates](https://github.com/lluiseriksson/schlafli-f45-exact-inducibility/tree/5d395ba17181f5e01f7d9d8782b0b5704065f68e) with their MIT license.
+For Theorem 3.9 on [F₄₅](proofs/f45), use Python 3.10 or later with NumPy and SciPy, nauty's geng on PATH, and C11 and C++17 compilers with OpenMP. The [verification guide](proofs/f45/README.md) lists the dependencies and the four stages. The ten-vertex calculation covers all 12,005,168 graphs up to isomorphism. The other checks recover the 27 classes and their proportions. The two vendor directories include [Lluis Eriksson's certificates](https://github.com/lluiseriksson/schlafli-f45-exact-inducibility/tree/5d395ba17181f5e01f7d9d8782b0b5704065f68e) with their MIT license.
 
 ~~~sh
 python3 proofs/f45/verify.py --threads 4
 ~~~
 
-### Induced paths (Theorems 3.10–3.12 and Proposition 3.13)
+### Induced paths (Theorems 3.11–3.13 and Proposition 3.14)
 
 The [verification guide](proofs/paths) lists the dependencies, counts and normalization for each path. Run each target independently with Python 3.10 or later, NumPy and assertions enabled. P₄ also needs Numba. P₆, P₇ and P₈ use Bash and GNU compilers with C++17, OpenMP and 128-bit integers.
 

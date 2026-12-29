@@ -20,6 +20,7 @@ For density certificates, the last two columns count configurations up to isomor
 | 3.3 | 3.1 | [A paw and an isolated vertex, J](proofs/paw-isolate) | 8 | 12,346 | 99 |
 | 3.3 | 3.1 | [A diamond and an edge, F₄₈](proofs/f48), partition inequality | 8 | 12,346 | 0 |
 | 3.4 | 3.1 | [F₉, F₄₁, F₄₂](proofs/six) and [F₁₉](proofs/f19-23-67) | 8 | 12,346 | 25, 138, 278, 41 |
+| 3.4 | — | [F₄₀ and the ten-clique construction](proofs/f40) | 8 | 12,346 | — |
 | 3.5 | 3.2 | [F₁₁, F₂₀, F₅₇](proofs/six) and [F₂₃, F₆₇](proofs/f19-23-67) | 8 | 12,346 | 557, 557, 557, 303, 999 |
 | 3.6 | — | [F₃₃, a twelve-class extremal graphon](proofs/f33) | 8 | [Coverage](proofs/f33#guide-to-the-files) | — |
 | 3.7 | 3.3 | Recursive constructions for [F₂₂](proofs/f22), [F₂₆](proofs/f26), [F₃₄, F₆₂](proofs/f34-62), [F₄₇](proofs/f47) and [F₇₄](proofs/f74) | 8 | 12,346 | — |
@@ -111,7 +112,13 @@ bash proofs/paw-isolate/replay.sh 4
 bash proofs/f48/replay.sh 4
 ~~~
 
-The computations for Theorems 3.4 and 3.5 use SageMath with NumPy, SciPy, NetworkX and Arb. Run on Linux with Python assertions enabled. Use a single worker for the verification steps if memory is limited.
+The checks for [F₄₀](proofs/f40) in Theorem 3.4 use Python 3, GNU C++17 with OpenMP and 128-bit integers, GMP and gzip. They compare two exact computations on the 12,346 graphs, identify the 257 compatible graphs and verify the estimates used to correct the partition.
+
+~~~sh
+OMP_NUM_THREADS=4 bash proofs/f40/replay.sh
+~~~
+
+The remaining computations for Theorems 3.4 and 3.5 use SageMath with NumPy, SciPy, NetworkX and Arb. Run on Linux with Python assertions enabled. Use a single worker for the verification steps if memory is limited.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1

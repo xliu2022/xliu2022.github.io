@@ -5,74 +5,415 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MATH1009 线性代数(B1) (2026 秋季)</title>
   <style>
-    body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 900px; margin: auto; padding: 20px; }
-    h1, h2 { color: #2c3e50; }
-    ul { list-style-type: square; }
-    a { color: #2980b9; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .info { background: #f4f6f7; padding: 10px 15px; border-radius: 8px; }
-    .semester { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 1.25rem 0; }
-    .semester h2 { margin: 0; }
-    #page-views { color: #526779; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+    :root {
+      --ink: #142f34;
+      --text: #263e44;
+      --muted: #576e73;
+      --teal: #076957;
+      --line: #dee7e4;
+      --wash: #f4f8f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #fff;
+      font: 16px/1.6 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, dl, dd { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--teal); }
+    a:focus-visible { outline: 3px solid #c58526; outline-offset: 4px; }
+    .wrap { width: min(1100px, 88%); margin-inline: auto; }
+    nav, .brand, .anchors, .home, .term, .practice, .resources a,
+    article, .subhead, .quizzes li, footer { display: flex; align-items: center; }
+    nav { min-height: 72px; gap: 32px; font-size: 15px; }
+    .brand { margin-right: auto; gap: 14px; color: var(--ink); font-size: 18px; font-weight: 650; letter-spacing: .06em; }
+    .matrix {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 7px);
+      gap: 3px;
+      padding: 5px 7px;
+      border-inline: 2px solid var(--teal);
+      background: linear-gradient(to right, var(--teal) 5px, transparent 5px calc(100% - 5px), var(--teal) 0)
+                  top / 100% 2px no-repeat,
+                  linear-gradient(to right, var(--teal) 5px, transparent 5px calc(100% - 5px), var(--teal) 0)
+                  bottom / 100% 2px no-repeat;
+    }
+    .matrix i { height: 7px; background: var(--teal); border-radius: 1px; }
+    .matrix i:nth-child(2) { background: #da9e41; }
+    .anchors { gap: 32px; }
+    .anchors a:hover, .home:hover, dd a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .home { border-left: 1px solid var(--line); padding-left: 28px; gap: 10px; color: var(--teal); }
+    .arrow, .resources a::after {
+      content: "";
+      display: inline-block;
+      flex: none;
+      width: 11px;
+      height: 11px;
+      border-top: 1.6px solid;
+      border-right: 1.6px solid;
+      position: relative;
+      background: linear-gradient(-45deg, transparent 43%, currentColor 44% 55%, transparent 56%);
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 75% 60%, #116253 0%, transparent 55%),
+                  linear-gradient(108deg, #073a36 12%, #064c44 75%, #094a42);
+      color: #fff;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(#c1f6da10 1px, transparent 1px),
+                        linear-gradient(90deg, #c1f6da10 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(90deg, transparent 12%, #000 67%, #0009);
+    }
+    .hero .wrap { position: relative; display: flex; align-items: center; min-height: 258px; }
+    .intro { position: relative; z-index: 1; padding: 42px 0; }
+    .term { gap: 16px; font-size: 15px; color: #d7f1e8; letter-spacing: .075em; }
+    .term span { font: 600 15px/1.15 Arial, sans-serif; color: #f3d096; letter-spacing: .12em; padding-right: 16px; border-right: 1px solid #a4c2b78c; }
+    h1 { margin: 14px 0 3px; font-size: clamp(42px, 4.5vw, 58px); line-height: 1.32; letter-spacing: .035em; font-weight: 650; }
+    h1 span { font: 400 .85em Georgia, serif; letter-spacing: 0; }
+    .english { font: italic 31px/1.35 Georgia, "Times New Roman", serif; color: #c3e8dc; }
+    #surface { position: absolute; width: min(57%, 570px); height: auto; right: -1%; top: 50%; transform: translateY(-50%); }
+    main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr); gap: 46px 6.5%; padding: 40px 0 60px; }
+    section { scroll-margin-top: 22px; }
+    h2 { font-size: 23px; font-weight: 650; line-height: 1.4; letter-spacing: .03em; color: var(--ink); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    h2::before { content: ""; width: 4px; height: .9em; background: #118472; border-radius: 2px; }
+    h3 { font-size: 17px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+    small { font-size: 14px; color: var(--muted); margin-left: 8px; font-weight: 400; }
+    .practice, .resources a { gap: 16px; }
+    .practice {
+      border-radius: 9px;
+      background: #e5f4ef;
+      color: #06604f;
+      padding: 17px 21px;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .practice:hover { background: #d8efe6; }
+    .book { display: flex; width: 24px; }
+    .book::before, .book::after {
+      content: "";
+      height: 15px;
+      width: 10px;
+      border: 1.7px solid currentColor;
+      border-radius: 2px 4px 0 1px;
+      transform: skewY(10deg);
+    }
+    .book::after { transform: scaleX(-1) skewY(10deg); margin-left: -1px; }
+    .practice .arrow, .resources a::after { margin-left: auto; }
+    .resources li { border-bottom: 1px solid var(--line); }
+    .resources a { padding: 15px 21px; line-height: 1.65; }
+    .resources a:hover { background: var(--wash); }
+    .resources a::after { color: #687f83; }
+    .resources a:hover::after { color: var(--teal); }
+    .pdf {
+      flex: none;
+      position: relative;
+      width: 19px;
+      height: 23px;
+      margin-inline: 2px 3px;
+      border: 1.4px solid;
+      border-radius: 2px;
+      color: #537779;
+      font: bold 8px/27px Arial, sans-serif;
+      text-align: center;
+    }
+    .pdf::before {
+      content: "";
+      position: absolute;
+      top: -1.5px;
+      right: -1.5px;
+      width: 6px;
+      height: 6px;
+      border: solid currentColor;
+      border-width: 0 0 1px 1px;
+      background: linear-gradient(45deg, transparent 42%, currentColor 44% 54%, #fff 55%);
+    }
+    .exams { border: 1px solid var(--line); border-radius: 12px; padding-inline: 23px; }
+    article { align-items: flex-start; gap: 19px; padding: 32px 0; }
+    article + article { border-top: 1px solid var(--line); }
+    article time {
+      display: grid;
+      flex: none;
+      width: 68px;
+      text-align: center;
+      padding: 10px 0;
+      color: var(--teal);
+      background: #e7f4ef;
+      border-radius: 8px;
+      font: 600 29px/1.1 Arial, sans-serif;
+    }
+    article time span { font-size: 12px; letter-spacing: .04em; line-height: 1.3; margin-bottom: 5px; }
+    article + article time { background: #f0f4f4; color: #4c646b; }
+    article p, .subhead p, #textbook p { color: var(--muted); font-size: 14px; }
+    .hours { font: 500 16px/1.5 Arial, sans-serif; color: var(--text); margin: 5px 0; font-variant-numeric: tabular-nums; }
+    .scope, .rooms { display: inline-block; }
+    .scope::before { content: "·"; margin: 0 7px 0 3px; }
+    .subhead { justify-content: space-between; gap: 5px 15px; flex-wrap: wrap; margin-bottom: 12px; }
+    table, .quizzes { width: 100%; border-collapse: collapse; margin-bottom: 28px; font-size: 15px; }
+    th { font-size: 14px; font-weight: 500; color: var(--muted); background: var(--wash); }
+    td, th { padding: 11px 15px; text-align: left; }
+    tr, .quizzes li { border-bottom: 1px solid var(--line); }
+    td:last-child, th:last-child { text-align: right; }
+    .quizzes li { padding: 11px 15px; justify-content: space-between; gap: 10px; }
+    #work time { font-variant-numeric: tabular-nums; }
+    dl > div { display: flex; gap: 22px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    dl > div:first-child { padding-top: 0; }
+    dt { width: 4.2em; font-size: 14px; color: var(--muted); }
+    dd { color: var(--ink); font-weight: 550; }
+    dd a, dd span { display: block; font: 400 14px/1.7 Arial, sans-serif; color: var(--teal); overflow-wrap: anywhere; }
+    dd span { color: var(--muted); }
+    #textbook { margin-top: 36px; }
+    #textbook h3 { margin: 0 0 7px -.5em; }
+    #textbook p { line-height: 1.9; }
+    footer { border-top: 1px solid var(--line); padding: 19px 0 25px; font-size: 14px; color: var(--muted); }
+    footer a { margin-left: auto; }
+    #page-views { font-variant-numeric: tabular-nums; }
+    @media (max-width: 940px) {
+      .wrap { width: 92%; }
+      main { column-gap: 4%; grid-template-columns: minmax(0, 1fr) 340px; }
+      nav, .anchors { gap: 20px; }
+      .home { padding-left: 20px; }
+      .exams { padding-inline: 16px; }
+      article { gap: 14px; }
+      .resources a, .practice { padding-inline: 14px; gap: 12px; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 40px); }
+      nav { flex-wrap: wrap; gap: 0; padding: 15px 0 11px; font-size: 14px; }
+      .brand { gap: 9px; font-size: 16px; }
+      .matrix { transform: scale(.85); transform-origin: left; }
+      .home { padding: 0; border: 0; gap: 6px; }
+      .anchors { order: 1; width: 100%; margin-top: 14px; gap: 24px; }
+      .hero .wrap { min-height: 215px; }
+      .intro { padding: 33px 0; }
+      .english { font-size: 25px; }
+      .term, .term span { font-size: 13px; }
+      .term { gap: 10px; }
+      .term span { padding-right: 10px; }
+      h1 { font-size: clamp(33px, 7vw, 42px); }
+      #surface { width: 59%; right: -9%; }
+      main { grid-template-columns: 100%; padding: 28px 0 40px; row-gap: 34px; }
+      h2 { font-size: 21px; margin-bottom: 15px; }
+      .practice { font-size: 16px; padding-block: 15px; }
+      .resources a { font-size: 15px; padding-block: 14px; }
+      article { padding: 20px 0; gap: 18px; }
+      .exams { padding-inline: 20px; }
+      table, .quizzes { font-size: 14px; }
+      td, th, .quizzes li { padding-inline: 6px; }
+    }
+    @media (max-width: 540px) {
+      .hero .wrap { min-height: 194px; }
+      .hero::before { background-size: 22px 22px; }
+      #surface { width: 65vw; right: -15vw; opacity: .85; top: 55%; mask-image: linear-gradient(90deg, transparent 3%, black 39%); }
+      .term { letter-spacing: .025em; }
+      .english { font-size: 22px; }
+      .exams { padding-inline: 16px; }
+      article time { width: 60px; font-size: 26px; }
+      article { gap: 13px; }
+      .subhead p, article p { font-size: 13px; }
+    }
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 28px); }
+      .anchors { gap: 18px; }
+      #surface { right: -21vw; }
+      .brand { letter-spacing: 0; gap: 4px; }
+      .home { font-size: 13px; }
+      td, th, .quizzes li { padding-inline: 2px; }
+      table, .quizzes { font-size: 13px; }
+    }
   </style>
 </head>
-<body>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="课程导航">
+      <a class="brand" href="#top">
+        <span class="matrix" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        中国科学技术大学
+      </a>
+      <div class="anchors">
+        <a href="#materials">课程资料</a>
+        <a href="#work">作业与小测</a>
+        <a href="#exams">考试安排</a>
+      </div>
+      <a class="home" href="index.html">教师主页<span class="arrow" aria-hidden="true"></span></a>
+    </nav>
+    <div class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <div class="term"><span>MATH1009</span>2026 秋季学期</div>
+          <h1>线性代数 <span>(B1)</span></h1>
+          <div class="english" lang="en">Linear Algebra</div>
+        </div>
+        <canvas id="surface" width="1200" height="520" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </header>
 
-<h1>MATH1009 线性代数(B1) (Linear Algebra)</h1>
-<div class="semester">
-  <h2>2026 秋季学期</h2>
-  <span id="page-views" hidden></span>
-</div>
+  <main class="wrap">
+    <section id="materials">
+      <h2>课程资料</h2>
+      <a class="practice" href="https://xliu2022.github.io/LectureNotes/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0B1_%E5%A4%8D%E4%B9%A0%E4%B8%8E%E7%BB%83%E4%B9%A0.html" target="_blank" rel="noopener noreferrer">
+        <span class="book" aria-hidden="true"></span>
+        <span>复习与练习（网页版）</span>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+      <ul class="resources">
+          <li><a href="https://xliu2022.github.io/LectureNotes/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0B1_%E7%AC%AC%E4%B8%80%E4%BA%8C%E7%AB%A0.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="pdf" aria-hidden="true">PDF</span>
+            <span>第一、二章课程 PPT</span>
+          </a></li>
+          <li><a href="https://xliu2022.github.io/LectureNotes/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0B1_%E7%AC%AC%E5%9B%9B%E7%AB%A0%E5%A4%8D%E4%B9%A0.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="pdf" aria-hidden="true">PDF</span>
+            <span>第四章复习 PPT</span>
+          </a></li>
+          <li><a href="https://github.com/xliu2022/xliu2022.github.io/blob/main/LectureNotes/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0B1_%E7%AC%AC%E4%BA%94%E7%AB%A0%E5%A4%8D%E4%B9%A0.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="pdf" aria-hidden="true">PDF</span>
+            <span>第五章复习 PPT</span>
+          </a></li>
+          <li><a href="https://xliu2022.github.io/LectureNotes/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0B1_%E7%AC%AC8.4%E8%8A%82_%E4%BA%8C%E6%AC%A1%E6%9B%B2%E7%BA%BF%E4%B8%8E%E6%9B%B2%E9%9D%A2%E7%9A%84%E5%88%86%E7%B1%BB.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="pdf" aria-hidden="true">PDF</span>
+            <span>第 8.4 节 二次曲线与曲面的分类 PPT</span>
+          </a></li>
+      </ul>
+    </section>
 
-<div class="info">
-  <p><strong>授课教师：</strong> 刘西之，邮箱: liuxizhi [at] ustc.edu.cn</p>
-  <p><strong>助教：</strong></p>
-  <ul>
-    <li>范腾涛，邮箱: fantt [at] mail.ustc.edu.cn</li>
-    <li>吴启轩，邮箱: wuqixuan_aq [at] mail.ustc.edu.cn</li>
-  </ul>
-</div>
+    <section id="exams">
+      <h2>考试安排</h2>
+      <div class="exams">
+        <article>
+          <time datetime="2027-01-11" aria-label="2027年1月11日"><span>2027.01</span>11</time>
+          <div>
+            <h3>期末考试 <small>周一</small></h3>
+            <p class="hours">19:00–21:00</p>
+            <p>东区第二教学楼 <span class="rooms">2105、2106 教室</span></p>
+          </div>
+        </article>
+        <article>
+          <time datetime="2026-11-22" aria-label="2026年11月22日"><span>2026.11</span>22</time>
+          <div>
+            <h3>期中考试 <small>周日</small></h3>
+            <p class="hours">14:30–16:30</p>
+            <p>3B101、3B102 <span class="scope">范围为前五章</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-<h2>课程资料</h2>
-<ul>
-  <li><a href="https://xliu2022.github.io/LectureNotes/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0B1_%E7%AC%AC%E4%B8%80%E4%BA%8C%E7%AB%A0.pdf" target="_blank" rel="noopener noreferrer">第一、二章课程 PPT</a></li>
-  <li><a href="https://xliu2022.github.io/LectureNotes/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0B1_%E7%AC%AC%E5%9B%9B%E7%AB%A0%E5%A4%8D%E4%B9%A0.pdf" target="_blank" rel="noopener noreferrer">第四章复习 PPT</a></li>
-  <li><a href="https://github.com/xliu2022/xliu2022.github.io/blob/main/LectureNotes/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0B1_%E7%AC%AC%E4%BA%94%E7%AB%A0%E5%A4%8D%E4%B9%A0.pdf" target="_blank" rel="noopener noreferrer">第五章复习 PPT</a></li>
-  <li><a href="https://xliu2022.github.io/LectureNotes/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0B1_%E7%AC%AC8.4%E8%8A%82_%E4%BA%8C%E6%AC%A1%E6%9B%B2%E7%BA%BF%E4%B8%8E%E6%9B%B2%E9%9D%A2%E7%9A%84%E5%88%86%E7%B1%BB.pdf" target="_blank" rel="noopener noreferrer">第 8.4 节 二次曲线与曲面的分类 PPT</a></li>
-  <li><a href="https://xliu2022.github.io/LectureNotes/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0B1_%E5%A4%8D%E4%B9%A0%E4%B8%8E%E7%BB%83%E4%B9%A0.html" target="_blank" rel="noopener noreferrer">复习与练习（网页版）</a></li>
-</ul>
+    <section id="work">
+      <h2>作业与小测</h2>
+      <div class="subhead"><h3>作业</h3><p>手写，不许迟交。</p></div>
+      <table>
+        <thead><tr><th scope="col">作业</th><th scope="col">章节</th><th scope="col">提交时间</th></tr></thead>
+        <tbody>
+          <tr><td>第一次作业</td><td>第二章</td><td><time datetime="2026-09-24">2026年9月24日（周四）</time></td></tr>
+          <tr><td>第二次作业</td><td>第三章</td><td><time datetime="2026-10-27">2026年10月27日（周二）</time></td></tr>
+          <tr><td>第三次作业</td><td>第四章</td><td><time datetime="2026-12-01">2026年12月1日（周二）</time></td></tr>
+          <tr><td>第四次作业</td><td>第五章</td><td><time datetime="2026-12-08">2026年12月8日（周二）</time></td></tr>
+          <tr><td>第五次作业</td><td>第六章</td><td><time datetime="2026-12-22">2026年12月22日（周二）</time></td></tr>
+        </tbody>
+      </table>
+      <div class="subhead"><h3>课堂小测</h3><p>大约每月一次。</p></div>
+      <ul class="quizzes">
+        <li>第二次小测 <time datetime="2026-11-05">2026年11月5日（周四）</time></li>
+        <li>第三次小测 <time datetime="2026-12-17">2026年12月17日（周四）</time></li>
+      </ul>
+      <div class="subhead"><h3>习题 / 答疑课</h3><p>大约每两周一次，具体时间待定。</p></div>
+    </section>
 
-<h2>习题 / 答疑课</h2>
-<p>大约每两周一次，具体时间待定。</p>
+    <div class="side">
+      <section id="teachers">
+        <h2>教学团队</h2>
+        <dl>
+          <div><dt>授课教师</dt><dd>刘西之 <span>liuxizhi [at] ustc.edu.cn</span></dd></div>
+          <div><dt>助教</dt><dd>范腾涛 <a href="mailto:fantt@mail.ustc.edu.cn">fantt@mail.ustc.edu.cn</a></dd></div>
+          <div><dt>助教</dt><dd>吴启轩 <a href="mailto:wuqixuan_aq@mail.ustc.edu.cn">wuqixuan_aq@mail.ustc.edu.cn</a></dd></div>
+        </dl>
+      </section>
+      <section id="textbook">
+        <h2>教材</h2>
+        <h3>《线性代数 I》<small>第1版</small></h3>
+        <p>陈发来、王新茂、陈效群、李思敏</p>
+        <p>高等教育出版社</p>
+      </section>
+    </div>
+  </main>
 
-<h2>课堂小测</h2>
-<p>大约每月一次。</p>
-<ul>
-  <li><strong>第二次小测</strong>定于<time datetime="2026-11-05">2026年11月5日（周四）</time>。</li>
-  <li><strong>第三次小测</strong>定于<time datetime="2026-12-17">2026年12月17日（周四）</time>。</li>
-</ul>
+  <footer class="wrap">
+    <span id="page-views" hidden></span>
+    <a href="#top">返回顶部 ↑</a>
+  </footer>
+  <script async src="MATH1009_2026Fall_views.js"></script>
+  <script>
+    // Oblique projection of the saddle z = x² − y².
+    const ctx = document.getElementById('surface').getContext('2d');
+    ctx.scale(2, 2);
+    ctx.translate(310, 125);
+    ctx.lineJoin = 'round';
 
-<h2>作业</h2>
-<p>作业要求：手写，不许迟交。</p>
-<ul>
-  <li><strong>第一次作业（第二章）</strong>，提交时间：<time datetime="2026-09-24">2026年9月24日（周四）</time>。</li>
-  <li><strong>第二次作业（第三章）</strong>，提交时间：<time datetime="2026-10-27">2026年10月27日（周二）</time>。</li>
-  <li><strong>第三次作业（第四章）</strong>，提交时间：<time datetime="2026-12-01">2026年12月1日（周二）</time>。</li>
-  <li><strong>第四次作业（第五章）</strong>，提交时间：<time datetime="2026-12-08">2026年12月8日（周二）</time>。</li>
-  <li><strong>第五次作业（第六章）</strong>，提交时间：<time datetime="2026-12-22">2026年12月22日（周二）</time>。</li>
-</ul>
+    function project(x, y, z) {
+      return [132 * x - 104 * y, 29 * x + 39 * y - 73 * z];
+    }
 
-<h2>考试安排</h2>
-<ul>
-  <li><strong>期中考试</strong>定于<time datetime="2026-11-22">2026年11月22日（周日）</time> 14:30–16:30，考场为 3B101、3B102，考试范围为前五章。</li>
-  <li><strong>期末考试</strong>定于<time datetime="2027-01-11">2027年1月11日（周一）</time> 19:00–21:00，考场为东区第二教学楼 2105、2106 教室。</li>
-</ul>
+    function curve(point, color, width) {
+      ctx.beginPath();
+      for (let i = 0; i <= 72; i++) {
+        ctx.lineTo(...point(i / 36 - 1));
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
 
-<h2>教材</h2>
-<ul>
-  <li>陈发来、王新茂、陈效群、李思敏，《线性代数 I》（第1版），高等教育出版社。</li>
-</ul>
+    function axis(x, y, z, label) {
+      const [dx, dy] = project(x, y, z);
+      ctx.save();
+      ctx.rotate(Math.atan2(dy, dx));
+      const length = Math.hypot(dx, dy);
+      ctx.strokeStyle = '#c1e6d788';
+      ctx.fillStyle = '#c1e6d7';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-length, 0);
+      ctx.lineTo(length, 0);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(length, 0);
+      ctx.lineTo(length - 8, -2.6);
+      ctx.lineTo(length - 8, 2.6);
+      ctx.fill();
+      ctx.restore();
+      ctx.font = 'italic 17px Georgia, serif';
+      ctx.fillStyle = '#d8f0e4';
+      ctx.fillText(label, dx + (dx < 0 ? -12 : 7), dy + (dx < 0 ? 10 : 3));
+    }
 
-<script async src="MATH1009_2026Fall_views.js"></script>
+    axis(1.9, 0, 0, 'x');
+    axis(0, 2.1, 0, 'y');
+    axis(0, 0, 1.4, 'z');
+    for (let i = -16; i <= 16; i++) {
+      const u = i / 16;
+      const edge = Math.abs(i) === 16;
+      const color = edge ? '#a0e8d5' : i % 4 === 0 ? '#96e9d5bc' : '#84dfcba0';
+      curve(v => project(u, v, u*u - v*v), color, edge ? 1.6 : 0.85);
+      curve(v => project(v, u, v*v - u*u), color, edge ? 1.6 : 0.85);
+    }
+    curve(x => project(x, 0, x*x), '#ffda92', 2);
+    curve(y => project(0, y, -y*y), '#ffda92', 2);
+    ctx.fillStyle = '#ffda92';
+    ctx.beginPath();
+    ctx.arc(0, 0, 3.4, 0, 2 * Math.PI);
+    ctx.fill();
+  </script>
 </body>
 </html>

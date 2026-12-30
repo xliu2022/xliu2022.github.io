@@ -75,10 +75,8 @@
 
 <script>
   async function showPageViews() {
-    const counter = new URL('https://counterapi.com/api/xliu2022.github.io/view/math1009-2026fall');
-    if (location.hostname !== 'xliu2022.github.io') {
-      counter.searchParams.set('readOnly', 'true');
-    }
+    const action = location.hostname === 'xliu2022.github.io' ? 'hit' : 'get';
+    const counter = `https://countapi.mileshilliard.com/api/v1/${action}/xliu2022_github_io_math1009_2026fall`;
 
     try {
       const response = await fetch(counter, {
@@ -87,7 +85,8 @@
         referrerPolicy: 'no-referrer'
       });
       if (!response.ok) return;
-      const { value } = await response.json();
+      const data = await response.json();
+      const value = typeof data.value === 'string' ? Number(data.value) : data.value;
       if (!Number.isSafeInteger(value) || value < 0) return;
 
       const views = document.getElementById('page-views');

@@ -16,7 +16,9 @@
     const data = await response.json();
     const value = typeof data.value === 'string' ? Number(data.value) : data.value;
     if (!Number.isSafeInteger(value) || value < 0) return;
-    views.textContent = '浏览量 ' + value.toLocaleString('zh-CN') + ' 次（含练习页）';
+    views.setAttribute('role', 'status');
+    views.setAttribute('aria-label', '课程主页与练习页累计浏览量');
+    views.textContent = value.toLocaleString('zh-CN');
     views.hidden = false;
   } catch {
     // 计数服务不可用时隐藏浏览量。

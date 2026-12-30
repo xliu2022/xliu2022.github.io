@@ -15,7 +15,7 @@ python3 -IB templates.py
 python3 -IB verify.py R01
 ```
 
-Run `python3 -IB verify.py` for all eleven groups or give one or more group names, for example `python3 -IB verify.py R03 Flags`. The launcher verifies SHA-256 for the selected archives and the template script, runs the latter, and unpacks each group in a fresh temporary directory. It stops on failure. A complete successful replay ends with `PASS all selected finite checks`. For an independent check of all files run `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`.
+Run `python3 -IB verify.py` for all twelve groups or give one or more group names, for example `python3 -IB verify.py R03 Flags`. The launcher verifies SHA-256 for the selected archives and the template script, runs the latter, and unpacks each group in a fresh temporary directory. It stops on failure. A complete successful replay ends with `PASS all selected finite checks`. For an independent check of all files run `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`.
 
 For source inspection, each archive under [checks](checks) has a single top-level directory. To run just one matrix certificate from a fresh working directory with the archive available, use
 
@@ -42,9 +42,20 @@ The full runs can be CPU and memory intensive. The seven-vertex matrix checks ca
 | [H6](checks/H6.tar.xz) | Recursive six-point construction, global inequalities and local estimates |
 | [R08](checks/R08.tar.xz) | Four- and five-class constructions, fourth moments and the recursive seven-point example |
 | [R09](checks/R09.tar.xz) | Bipartite cycle counts and the algebraic correction for entry 13.04 |
-| [R15](checks/R15.tar.xz) | Nine upper endpoints with separate lower constructions, organized as Three, Six, Affine and Semi |
+| [R15](checks/R15.tar.xz) | Nine earlier upper bounds, including the preliminary bound for 11.06 |
+| [R18](checks/R18.tar.xz) | Tetrahedra in J₅-free triple systems (11.06). Finite checks for the exact density 18/91, equality, stability and the large-order recurrence |
 
 The columns in the template output are edge, S2, S3, S4, K43m, K43, K53, C53m, C53, J4, in that order. S denotes a star with a common pair. J denotes a suspension. K43 and K53 denote the complete 3-graphs on four and five vertices, C53 is the tight five-cycle, and m indicates deletion of one edge. F32 and F33 are the two forbidden configurations in the survey. K63mm is the six-clique with two triples sharing a pair deleted. The objective is the number of non-induced copies per vertex set of the target size. It may exceed one.
+
+## Tetrahedra in J₅-free triple systems
+
+For entry 11.06 run `python3 -IB verify.py R18`. This check is independent of the earlier upper bound in R15. It uses the nine points of the affine plane over the field of order three. Taking all noncollinear triples gives 54 four-sets with no three collinear. Iterating the balanced blowup gives $24 \cdot 54/(9^4-9)=18/91$.
+
+* `Exact/gate.cpp` checks the seven-vertex inequality in integer arithmetic on 10,574,150 rows, including ties. It reads `Exact/h5c.cert`. The script `Exact/audit.py` checks the predictions for all 1,296 ordered quadruples with no three collinear. It also recomputes the tightest row and twelve other rows over all 5,040 orders.
+* `Exact/plane.cpp`, `Exact/frontier.cpp`, `Exact/var.cpp` and `Exact/bounds.py` check the link conditions, repair estimates, variance inequality and constants in the stability argument. Stability uses the probability of an edge discrepancy under a coupling that allows splitting vertices.
+* `Eventual/check.py` checks the finite estimates and all 512 choices of the larger classes in a nine-part split. The recurrence applies for $n \ge 280\,000\,000\,000$. It requires initial values below this threshold. The real bound $3(n^4-n)/364$ is attained exactly at powers of nine, starting with one vertex.
+
+The proof uses induction on the support of a weighted triple system and a comparison of the gains and losses from correcting triples between classes. The computations check the finite inequalities used by this argument.
 
 ## Reading the certificates
 

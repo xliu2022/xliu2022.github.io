@@ -47,6 +47,13 @@ For density certificates, the last two columns count configurations up to isomor
 | 7.3, 7.4 | 8 | [Cancellative triple systems](proofs/fano) | 6 | 804 | 19 |
 | 7.5 | — | [Turán density of the pair K₄⁻ and C₅⁽³⁾, stability and equality cases](proofs/k4minus-c5) | 6, 8 | 6,062 colored and 5,704,357 uncolored | — |
 | 7.6 | — | [The 714 intervals for the mean squared codegree](proofs/k4minus-c5/prior/spectrum/mixed.tsv) and [verification](proofs/k4minus-c5/prior/spectrum/verify.py) | — | — | — |
+| 7.7 | — | Three, six and seven classes · [R02](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R02.tar.xz), [R08](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R08.tar.xz), [H6](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/H6.tar.xz), [R01](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R01.tar.xz), [Flags](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/Flags.tar.xz) | 7, 8 | — | — |
+| 7.8 | — | Stars with a common pair. The formula for all stars is analytic. The extra one-level bound uses [R09](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R09.tar.xz) | 8 | — | — |
+| 7.9 | — | The edge and two-star sum, and three-star stability · [Flags](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/Flags.tar.xz), [R03](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R03.tar.xz) | 6, 7 | — | — |
+| 7.10 | — | Bipartitions and iterated bipartitions · [R09](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R09.tar.xz), [R06](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R06.tar.xz), [R04](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R04.tar.xz) | — | — | — |
+| 7.11 | — | Cliques in links, projective planes and clique blowups · [R03](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R03.tar.xz), [R04](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R04.tar.xz), [R06](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R06.tar.xz), [R08](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R08.tar.xz), [R18](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R18.tar.xz) | — | — | — |
+| 7.12 | — | Independent pair neighborhoods and four-cliques in links · [R08](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R08.tar.xz), [Cone](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/Cone.tar.xz) | — | — | — |
+| 7.13 | — | Tetrahedra in J₅-free systems, stability and the finite recurrence · [R18](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R18.tar.xz) | 7 | — | — |
 | 8.1 | — | [4-uniform tight six-cycle](proofs/4-uniform-tight-cycles/cycle-6) and [cycles of length at least nine](proofs/4-uniform-tight-cycles/cycles-long) with length not divisible by four | 7 | 1,175,070 and 311,537 | 4 and 7 |
 | 8.1 | — | [Upper bound of 0.515235 for the tight seven-cycle](proofs/4-uniform-tight-cycles/cycle-7) | 7, 8 | 3,117,369 seven-vertex types | — |
 | 8.2 | — | Odd tight cycles minus one edge at [length seven](proofs/4-uniform-tight-cycles/minus-7) and [odd lengths at least nine](proofs/4-uniform-tight-cycles/minus-long) | 7, 8 | 100,349 and 11,839 seven-vertex types | — |
@@ -346,6 +353,31 @@ The [verification guide](proofs/k4minus-c5) lists the requirements and the indiv
 ```bash
 python3 -B proofs/k4minus-c5/verify.py --jobs 8
 ```
+
+## Generalized Turán densities (Theorems 7.7–7.13)
+
+The [shared directory](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2) contains the checks for the generalized Turán project. Its [index](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/index.csv) lists the forbidden family, target, program and scope of each calculation. The identifiers below refer to rows and columns in the survey by Chen, Deng, Hou, Hu, Liu, Luo, Zhang and Zhao. They are independent of the numbering in the report.
+
+| Theorem | Survey entries | Verification |
+| --- | --- | --- |
+| 7.7 | 02.02, 02.08–09, 07.03, 07.08, 12.08–09, 14.03, 14.08 | H6 for six points, R02 and R08 for iterated blowups on three and seven points, R01 for the one-level cycle counts and Flags (`C53K43mF32_S3.json.xz`) for 14.03. The earlier edge result 07.01 is [Theorem 7.5](proofs/k4minus-c5). |
+| 7.8 | 05.04, 13.04 | The sampling argument applies to all stars. R09 checks the one-level bound with independent pair neighborhoods. |
+| 7.9 | 03.03 and a joint inequality | R03 checks cyclic partitions. The joint certificate in Flags is `K43_edge+S2.json.xz`. |
+| 7.10 | 04.08–09, 06.03–04, 06.10 | R09 checks the two cycle counts, R06 the star counts and R04 the suspension. |
+| 7.11 | 06.06, 10.02–06, 10.08–09, 11.02–10 | R03, R04 and R06 check the plane constructions. The bounds for a tetrahedron minus an edge follow by counting triangles in links. R08 checks the complete blowups. For 11.06 see Theorem 7.13. |
+| 7.12 | 15.04, 16.04, 16.10 | R08 checks stars. Cone checks the estimates for the finite problem with independently chosen partitions at the centers. |
+| 7.13 | 11.06 | [R18](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R18.tar.xz) checks the seven-vertex inequality, the affine plane calculations and the estimates for stability and integer rounding. |
+
+From this directory, extend the sparse checkout above and run the checks for Theorem 7.13 as follows.
+
+```sh
+cd ..
+git sparse-checkout add FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2
+cd FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2
+python3 -IB verify.py R18
+```
+
+The [instructions](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/README.md) give the compiler requirements and the commands for other groups. R18 supersedes the earlier upper bound for 11.06 in R15. The finite checks supply inequalities used in the proofs. The stability and exact results also require the structural arguments in the manuscripts.
 
 ## 4-uniform tight cycles (Theorems 8.1 and 8.2)
 

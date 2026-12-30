@@ -47,7 +47,7 @@ entry,forbidden,target,group,component,scope,value_or_endpoint
 11.03,J5,S3,R04,PG,structural argument also needed,729/238
 11.04,J5,S4,R06,Star,structural argument also needed,98415/30941
 11.05,J5,K43m,R03,J5,link transfer from 11.02,72/61
-11.06,J5,K43,R15,Affine,upper with analytic reduction,0.19780584
+11.06,J5,K43,R18,Exact and Eventual,structural argument also needed,18/91
 11.07,J5,K53,R08,Five,structural argument also needed,1/26
 11.08,J5,C53m,R06,Cycles,structural argument also needed,1458/119
 11.09,J5,C53,R06,Cycles,structural argument also needed,216/119

@@ -10,7 +10,7 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-GROUPS = ('R01', 'R02', 'R03', 'R04', 'Cone', 'R06', 'H6', 'R08', 'R09', 'R15', 'Flags')
+GROUPS = ('R01', 'R02', 'R03', 'R04', 'Cone', 'R06', 'H6', 'R08', 'R09', 'R15', 'Flags', 'R18')
 
 def digest(path):
     sha = hashlib.sha256()

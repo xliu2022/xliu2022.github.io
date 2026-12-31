@@ -37,6 +37,7 @@ For density certificates, the last two columns count configurations up to isomor
 | 4.1 | 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
 | 4.2 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
+| 4.4 | — | [Directed four-vertex path in all oriented graphs](proofs/path4) | 6 | 21,480 | — |
 | 5.1 | 4.4 | [Packing density of 1342, minimal polynomial and stability](proofs/pp1342) | 7 | 5,040 | — |
 | 5.2 | — | [Packing density of 2413, uniqueness and weak stability](proofs/pp2413) | 6, 7, 8 | — | — |
 | 5.3 | — | Packing 14523 and 23154, by direct arguments in Section 5.4 | — | — | — |
@@ -279,6 +280,26 @@ The path certificate uses SageMath, a C++17 compiler with OpenMP, and nauty. The
 OR14_THREADS=4 bash proofs/path7/verify.sh
 python3 proofs/path7/path_extensions.py
 ```
+
+## Section 4.4. The unrestricted directed four-vertex path
+
+Theorem 4.4 gives inducibility 6/31 for the induced path 1 → 2 → 3 → 4 in oriented graphs. The other three pairs have no arc. Transitive triangles are allowed in the host. The unique extremal limit is the iterated balanced blowup of the directed five-cycle. The edit stability exponent is 1/3.
+
+Run the five checks from the directory containing this README.
+
+```sh
+bash proofs/path4/replay.sh
+```
+
+Use Bash, Python 3 with assertions enabled and a C++17 compiler supporting signed 128-bit integers. The script uses the Boost.Multiprecision headers when available or GMP with its C++ interface. Set `CXX` and `PYTHON` to select the executables. To use a particular GMP installation set `GMP_PREFIX` to its prefix.
+
+1. [seed.cpp](proofs/path4/check/seed.cpp) reads [full2-gram.txt](proofs/path4/data/full2-gram.txt) and verifies a preliminary density bound on all 21,480 six-vertex oriented graphs up to isomorphism.
+2. The same program reads [a3-local.txt](proofs/path4/data/a3-local.txt) and bounds the cost of an initial partition around an induced path. Each certificate has 45 Gram blocks. The two auxiliary scores attain their maxima on two and one configurations, respectively.
+3. [far.cpp](proofs/path4/check/far.cpp) reconstructs the subdivision in [far.tree](proofs/path4/data/far.tree) and checks 4,906,656 corners to place each vertex in one of the five classes.
+4. [near.py](proofs/path4/check/near.py) verifies 99,000 coefficients bounding the gain from changing a vertex's relations to the other classes.
+5. [logic.py](proofs/path4/check/logic.py) checks the path patterns, the effects of errors on pairs, the certificate headers and the rational inequalities. The smallest final margin is 71333/200000000.
+
+The expected last line is `PASS. All five exact checks completed.` The argument in Section 4.4 uses these inequalities to eliminate incorrect pairs between classes and then iterates the partition.
 
 ## Section 5.2. Packing 1342
 

@@ -38,10 +38,14 @@ For density certificates, the last two columns count configurations up to isomor
 | 4.2 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
 | 4.4 | — | [Directed four-vertex path in all oriented graphs](proofs/path4) | 6 | 21,480 | — |
+| 4.5 | — | [Directed five-vertex path in all oriented graphs](proofs/path5) | 6 | 21,480 | — |
+| 4.6 | — | Long directed paths via Theorem 3.9 ([P₇](proofs/paths/p7), [P₈](proofs/paths/p8)) and [Li, Liu and Zhang](https://arxiv.org/abs/2612.35147) | — | — | — |
 | 5.1 | 4.4 | [Packing density of 1342, minimal polynomial and stability](proofs/pp1342) | 7 | 5,040 | — |
 | 5.2 | — | [Packing density of 2413, uniqueness and weak stability](proofs/pp2413) | 6, 7, 8 | — | — |
-| 5.3 | — | Packing 14523 and 23154, by direct arguments in Section 5.4 | — | — | — |
-| 5.4 | — | Packing 215634 via the inversion graph F₃₁, in Section 5.5 | — | — | — |
+| 5.3 | — | Packing 14523 by a direct argument in Section 5.4 | — | — | — |
+| 5.4 | — | Packing 23154 and [231654](proofs/pp231654) in Section 5.5 | — | — | — |
+| 5.4 | — | [Packing 231564 and 231645](proofs/pp231564-231645) in Section 5.5 | 6, 6 | 720, 720 | 107, 107 |
+| 5.5 | — | Packing 215634 via the inversion graph F₃₁, in Section 5.6 | — | — | — |
 | 6.1 | 5 | [Four-clique density, stability and the finite classification](proofs/four) | 8 | 6,431 | 835 |
 | 6.2, 6.3 | 6 | [Triangle-degrees and the equality cases for joins](proofs/triangles) | 8 | 12,346 | 682 |
 | 6.4 | 6 | Unequal joins, by direct counting in Section 6.3 of the report | — | — | — |
@@ -301,6 +305,27 @@ Use Bash, Python 3 with assertions enabled and a C++17 compiler supporting signe
 
 The expected last line is `PASS. All five exact checks completed.` The argument in Section 4.4 uses these inequalities to eliminate incorrect pairs between classes and then iterates the partition.
 
+## Section 4.5. The unrestricted directed five-vertex path
+
+Theorem 4.5 gives inducibility 24/259 for the induced path 1 → 2 → 3 → 4 → 5. All other pairs in the sample are nonadjacent. The unique extremal limit is the iterated balanced blowup of the directed six-cycle. Near-extremal oriented graphs can be brought to this construction by changing the states of o(n²) pairs.
+
+From the directory containing this README, run
+
+```sh
+bash proofs/path5/replay.sh
+```
+
+Use Python 3.10 or later with assertions enabled and a C++17 compiler with 64-bit long and signed 128-bit integers. The program uses Boost.Multiprecision headers if available. Alternatively, install GMP with its C++ interface and set GMP_PREFIX to the installation prefix. CXX and PYTHON select the compiler and interpreter. No Python packages or optimization software are needed.
+
+1. [marker.cpp](proofs/path5/check/marker.cpp) reconstructs the 45 integer Gram factors from [direct.txt](proofs/path5/data/direct.txt) and evaluates the partition inequality on all 21,480 six-vertex oriented graphs up to isomorphism. The auxiliary score has one maximizing class. The strict bound on this score locates an induced four-vertex path from which the six classes can be recovered.
+2. [star.cpp](proofs/path5/check/star.cpp) checks 2,299,200 coefficient indices up to cyclic shifts for the comparison at one vertex. It also enumerates all 729 patterns of relations to the six classes.
+3. [adjacent.py](proofs/path5/check/adjacent.py) verifies 20,250 inequalities for a pair in different classes and 440 cases involving a third vertex.
+4. [calculus.py](proofs/path5/check/calculus.py) checks the initial estimates and bounds the final expression on 205 intervals by rational arithmetic. The last comparison has a margin greater than 0.0014.
+
+The expected last line is `PASS. All four exact checks completed.` The argument in the report uses these inequalities to rule out incorrect pairs between classes. The upper bound on the auxiliary score alone does not give the inducibility.
+
+Section 4.6 applies the undirected path results to directed paths. Its two small unrestricted cases use the [seven-vertex](proofs/paths/p7) and [eight-vertex](proofs/paths/p8) path certificates from Theorem 3.9. The large-order arguments use [Li, Liu and Zhang](https://arxiv.org/abs/2612.35147) and require no additional computations.
+
 ## Section 5.2. Packing 1342
 
 For [the permutation 1342](proofs/pp1342), use Bash, Python 3.10 or later, NumPy, python-flint and GNU g++ with C++17 and OpenMP. The checks cover seven-point flag inequalities, the geometric decomposition, interval bounds, the seven-block optimum and the [degree-144 polynomial](proofs/pp1342/results/p1342.json). The argument sets the number of workers.
@@ -318,6 +343,41 @@ The [verification guide](proofs/pp2413) describes the five stages. Run them toge
 ```bash
 OMP_NUM_THREADS=4 bash proofs/pp2413/replay.sh
 ```
+
+## Section 5.5. Four patterns beginning with 231 (Theorem 5.4)
+
+Put η = 2√3 − 3. The optimal first block is the unique 231 maximizer U. Its mass is 3/5 for 23154 and 1/2 in the three six-point problems. The table gives the second block and the exact packing density. For each target, near-maximizers disagree with the corresponding rounded permutations on o(n²) pairs of positions.
+
+| Pattern | Second block | Density |
+| --- | --- | ---: |
+| 23154 | Decreasing segment | 216η/625 |
+| 231654 | Decreasing segment | 5η/16 |
+| 231564 | U | 5η²/16 |
+| 231645 | U reflected in the main diagonal | 5η²/16 |
+
+### Decreasing final block
+
+The argument for 23154 uses no certificate. The two checks for 231654 need Python 3.9 or later and the standard library.
+
+```sh
+python3 -I proofs/pp231654/check.py
+python3 -I proofs/pp231654/independent.py
+```
+
+[check.py](proofs/pp231654/check.py) verifies the [coefficient table](proofs/pp231654/certificate.json) by exact arithmetic in ℚ(√3). This includes the three-point identity, the possible adjacent pairs and the positive Bernstein coefficients on the two halves of the unit interval. [independent.py](proofs/pp231654/independent.py) checks 1,200 ways of doubling an entry of a five-point pattern, the roles of the topmost and rightmost points, and the polynomial identities without reading the table. Both programs should print PASS.
+
+### Two three-point blocks
+
+Use Python 3.10 or later with the standard library. From the directory containing this README, run
+
+```sh
+python3 -I proofs/pp231564-231645/roles.py
+python3 -I proofs/pp231564-231645/verify.py
+```
+
+[roles.py](proofs/pp231564-231645/roles.py) verifies the three-point square identity, the recursion for U, the direct sum cuts and the exact constant. [verify.py](proofs/pp231564-231645/verify.py) reads separate certificates for [231564](proofs/pp231564-231645/cert/231564.json.gz) and [231645](proofs/pp231564-231645/cert/231645.json.gz). Each contains 27 pairs of matrices K and Y over ℚ(√3), with Gram matrix K Y Kᵀ. A row entry [j,a,b] with matrix denominator d represents (a+b√3)/d in column j. The verifier checks Y > I/250 by integer elimination and reconstructs all flag products with 0, 2 or 4 roots.
+
+For each target the expected result is 100,800 ordered products, 107 tight rows and 613 slacks strictly larger than 3/100. The 107 permutations are exactly the direct sums of two blocks each avoiding 132 and 213, with empty blocks allowed. The passage from six-point samples to a global decomposition and the uniqueness and stability arguments are analytic.
 
 ## Section 6.1. Four-cliques
 

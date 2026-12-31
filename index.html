@@ -319,6 +319,15 @@
       filter: brightness(1.18);
     }
 
+    #homepage-views {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
     @media (max-width: 640px) {
       .page {
         width: calc(100% - 24px);
@@ -533,6 +542,37 @@
       </ul>
       </div>
     </section>
+
+    <footer id="homepage-views" hidden>
+      <output aria-label="Homepage views"></output>
+    </footer>
   </main>
+  <script>
+    (async function countHomepageView() {
+      const isHomepage = location.hostname === 'xliu2022.github.io'
+        && ['/', '/index.html'].includes(location.pathname);
+      const action = isHomepage ? 'hit' : 'get';
+      const counter = `https://countapi.mileshilliard.com/api/v1/${action}/xliu2022_github_io_homepage`;
+
+      try {
+        const response = await fetch(counter, {
+          cache: 'no-store',
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer'
+        });
+        if (!response.ok) return;
+
+        const { value } = await response.json();
+        const count = typeof value === 'string' ? Number(value) : value;
+        if (!Number.isSafeInteger(count) || count < 0) return;
+
+        const footer = document.getElementById('homepage-views');
+        footer.querySelector('output').value = count.toLocaleString('en-US');
+        footer.hidden = false;
+      } catch {
+        // Keep the footer hidden if the counter is unavailable.
+      }
+    })();
+  </script>
 </body>
 </html>

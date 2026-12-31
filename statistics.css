@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  --bg: #141920;
+  --panel: #1b222c;
+  --line: #333d4b;
+  --text: #f2f5f8;
+  --muted: #adbaca;
+  --accent: #e7cca0;
+  --active: #30271e;
+  --shade: #252e3a;
+}
+:root[data-site="course"] {
+  color-scheme: light;
+  --bg: #f3f7f6;
+  --panel: #fff;
+  --line: #d9e5e2;
+  --text: #142f34;
+  --muted: #536c71;
+  --accent: #076957;
+  --active: #fff;
+  --shade: #eaf2f0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+main { width: min(960px, 90%); margin: 0 auto; padding: 30px 0; }
+h1, h2, p, dl, dd { margin: 0; }
+header, .brand, .row, .switch, #refresh { display: flex; align-items: center; }
+header { border-bottom: 1px solid var(--line); gap: 16px; padding-bottom: 18px; }
+.brand { color: var(--accent); gap: 11px; margin-right: auto; font-weight: 650; letter-spacing: .08em; }
+#stamp, footer { font-size: 13px; color: var(--muted); }
+button {
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 5px 12px;
+  font-size: 14px;
+}
+button:disabled { opacity: .38; cursor: default; }
+button:hover:enabled, summary:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#refresh { gap: 6px; }
+h1 { font-size: clamp(28px, 4vw, 36px); margin: 28px 0 2px; letter-spacing: .025em; }
+.scope, dt, .nav, summary { color: var(--muted); }
+.totals, section {
+  margin-top: 22px;
+  padding: 23px 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.totals { display: grid; grid-template-columns: repeat(4, 1fr); }
+.totals div + div { border-left: 1px solid var(--line); padding-left: 15%; }
+dt { font-size: 14px; }
+dd { margin-top: 5px; font-size: clamp(25px, 4vw, 35px); font-weight: 600; line-height: 1.3; }
+#today, #warning { color: var(--accent); }
+#warning { margin-top: 18px; }
+.row { justify-content: space-between; }
+h2 { font-size: 19px; font-weight: 650; }
+.switch { background: var(--shade); border-radius: 10px; padding: 3px; gap: 3px; }
+.switch button { border: 0; padding: 4px 15px; }
+.switch [aria-pressed="true"] { background: var(--accent); color: var(--active) !important; font-weight: 600; }
+.nav { justify-content: flex-start; gap: 10px; margin-top: 16px; font-size: 14px; flex-wrap: wrap; }
+#prev, #next { width: 32px; padding: 0; font: 23px/30px sans-serif; }
+#latest { border: 0; color: var(--accent); padding-inline: 3px; }
+#reading { margin-left: auto; color: var(--accent); font-weight: 600; white-space: pre; }
+#chart { display: block; width: 100%; height: 242px; margin: 14px 0; touch-action: pan-y; }
+#chart text { font-size: 12px; fill: var(--muted); }
+details { border-top: 1px solid var(--line); padding-top: 14px; font-size: 14px; }
+summary { cursor: pointer; width: fit-content; }
+table { width: 100%; margin-top: 12px; border-collapse: collapse; text-align: left; }
+td, th { padding: 9px 0; border-top: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; }
+th:last-child, td:last-child { text-align: right; }
+footer { padding: 18px 2px; line-height: 1.9; }
+footer span { display: inline-block; }
+@media (max-width: 660px) {
+  main { width: 92%; padding: 16px 0; }
+  header { gap: 8px; padding-bottom: 13px; flex-wrap: wrap; }
+  #stamp { font-size: 12px; }
+  #refresh { padding: 5px 9px; }
+  .brand { gap: 6px; letter-spacing: 0; }
+  h1 { margin-top: 18px; }
+  .scope { font-size: 13px; }
+  .totals, section { padding: 16px; margin-top: 16px; }
+  .totals { grid-template-columns: 1fr 1fr; row-gap: 16px; }
+  .totals div:nth-child(3) { border: 0; padding: 0; }
+  dd { margin-top: 2px; }
+  .nav { gap: 7px; font-size: 13px; }
+  #reading { width: 100%; text-align: right; }
+  #chart { height: 200px; margin: 3px 0 10px; }
+  #chart text { font-size: 11px; }
+}

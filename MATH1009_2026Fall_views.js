@@ -6,11 +6,18 @@
   const action = isLive ? 'hit' : 'get';
   const counter = `https://countapi.mileshilliard.com/api/v1/${action}/xliu2022_github_io_math1009_2026fall`;
   try {
-    const response = await fetch(counter, {
+    const options = {
       cache: 'no-store',
       credentials: 'omit',
-      referrerPolicy: 'no-referrer'
-    });
+      referrerPolicy: 'no-referrer',
+      keepalive: true
+    };
+    if (isLive) {
+      // One key per Beijing calendar day (UTC+8), separate from the lifetime total.
+      const day = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10).replace(/-/g, '');
+      fetch(`${counter}_${day}`, options).catch(() => {});
+    }
+    const response = await fetch(counter, options);
     if (!views || !response.ok) return;
 
     const data = await response.json();

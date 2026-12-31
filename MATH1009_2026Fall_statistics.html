@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-site="course">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>线性代数（B1） · 浏览统计</title>
+  <link rel="stylesheet" href="statistics.css">
+  <script src="statistics.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 20V12M9 20V5M15 20V9M21 20V2" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        浏览统计
+      </div>
+      <span id="stamp" aria-live="polite"></span>
+      <button id="refresh" type="button" aria-label="刷新数据">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        刷新
+      </button>
+    </header>
+    <h1>线性代数（B1）</h1>
+    <p class="scope">MATH1009 · 2026 秋季 · 课程主页与「复习与练习」合计</p>
+    <noscript>请启用 JavaScript 查看浏览量。</noscript>
+    <dl class="totals" aria-label="浏览量汇总">
+      <div><dt>今日</dt><dd id="today">…</dd></div>
+      <div><dt>昨日</dt><dd id="yesterday">…</dd></div>
+      <div><dt>近 7 天</dt><dd id="week">…</dd></div>
+      <div><dt>近 30 天</dt><dd id="month">…</dd></div>
+    </dl>
+    <p id="warning" role="alert" hidden>部分数据未能加载，相关合计暂时不可用。请稍后刷新。</p>
+    <section aria-labelledby="trend">
+      <div class="row">
+        <h2 id="trend">每日浏览量</h2>
+        <div class="switch" role="group" aria-label="图表天数">
+          <button data-days="7" type="button" aria-pressed="true">7 天</button>
+          <button data-days="30" type="button" aria-pressed="false">30 天</button>
+        </div>
+      </div>
+      <div class="row nav">
+        <button id="prev" type="button" aria-label="上一时段" disabled>‹</button>
+        <span id="range"></span>
+        <button id="next" type="button" aria-label="下一时段" disabled>›</button>
+        <button id="latest" type="button" hidden>回到今天</button>
+        <output id="reading"></output>
+      </div>
+      <svg id="chart" role="img" aria-label="每日浏览量折线图，下方可查看每日明细"></svg>
+      <details>
+        <summary>每日明细</summary>
+        <table aria-label="按日期列出的浏览量">
+          <thead><tr><th>日期</th><th>星期</th><th>浏览量</th></tr></thead>
+          <tbody id="breakdown"></tbody>
+        </table>
+      </details>
+    </section>
+    <footer>按北京时间统计，近 7 天和近 30 天均含今天。自 2026 年 12 月 31 日上线起记录，首日仅含上线后的访问。<span>“—” 表示当时尚未开始统计。</span></footer>
+  </main>
+</body>
+</html>

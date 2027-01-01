@@ -33,13 +33,14 @@ For density certificates, the last two columns count configurations up to isomor
 | 3.14 | — | [F₄₄, the house and an isolated vertex](proofs/f44) | 7, 8 | 1,044, 12,346 | — |
 | 3.15 | 3.3 | [F₄₅ and the complement of the Schläfli graph](proofs/f45) | 8, 9, 10 | 12,346, 274,668, 12,005,168 | — |
 | 3.16 | — | [F₄₆ and the line graph of K₈](proofs/f46) | 8, 9 | [Coverage](proofs/f46#what-the-programs-verify) | — |
-| 3.17 | — | F₃₅, an improved lower bound by counting copies in a modified cube blowup | — | — | — |
+| 3.17 | — | [F₃₅ in all graphs](proofs/f35) | 7, 8 and bipartite samples | — | — |
 | 4.1 | 4.1 | [Directed four-cycle with one chord](proofs/oriented) | 6 | 21,480 | 209 |
 | 4.2 | 4.2 | [Ordered layers](proofs/layers/stability), [uniqueness](proofs/layers/uniqueness) and [comparison with geometric layers](proofs/layers/geometric) | — | — | — |
 | 4.3 | 4.3 | [Directed seven-vertex path without transitive triangles](proofs/path7) | 7 | 16,350 | 163 |
 | 4.4 | — | [Directed four-vertex path in all oriented graphs](proofs/path4) | 6 | 21,480 | — |
 | 4.5 | — | [Directed five-vertex path in all oriented graphs](proofs/path5) | 6 | 21,480 | — |
-| 4.6 | — | Long directed paths via Theorem 3.9 ([P₇](proofs/paths/p7), [P₈](proofs/paths/p8)) and [Li, Liu and Zhang](https://arxiv.org/abs/2612.35147) | — | — | — |
+| 4.6 | — | [Directed six-vertex path in all oriented graphs](proofs/path6) | 7 | — | — |
+| 4.7 | — | Long directed paths via Theorem 3.9 ([P₇](proofs/paths/p7), [P₈](proofs/paths/p8)) and [Li, Liu and Zhang](https://arxiv.org/abs/2612.35147) | — | — | — |
 | 5.1 | 4.4 | [Packing density of 1342, minimal polynomial and stability](proofs/pp1342) | 7 | 5,040 | — |
 | 5.2 | — | [Packing density of 2413, uniqueness and weak stability](proofs/pp2413) | 6, 7, 8 | — | — |
 | 5.3 | — | Packing 14523 by a direct argument in Section 5.4 | — | — | — |
@@ -55,6 +56,7 @@ For density certificates, the last two columns count configurations up to isomor
 | 7.3, 7.4 | 8 | [Cancellative triple systems](proofs/fano) | 6 | 804 | 19 |
 | 7.5 | — | [Turán density of the pair K₄⁻ and C₅⁽³⁾, stability and equality cases](proofs/k4minus-c5) | 6, 8 | 6,062 colored and 5,704,357 uncolored | — |
 | 7.6 | — | [The 714 intervals for the mean squared codegree](proofs/k4minus-c5/prior/spectrum/mixed.tsv) and [verification](proofs/k4minus-c5/prior/spectrum/verify.py) | — | — | — |
+| 7.7 | — | [Inducibility of the triple system F₃,₂](proofs/f3-2) | 7 | 7,013,320 | — |
 | 8.1 | — | Three, six and seven classes · [R02](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R02.tar.xz), [R08](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R08.tar.xz), [H6](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/H6.tar.xz), [R01](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R01.tar.xz), [Flags](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/Flags.tar.xz) | 7, 8 | — | — |
 | 8.2 | — | A relation between star and cycle densities, by the stability theorem for [mixed blowups](proofs/k4minus-c5) | — | — | — |
 | 8.3 | — | Stars with a common pair. The formula for all stars is analytic. The extra one-level bound uses [R09](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R09.tar.xz) | 8 | — | — |
@@ -255,6 +257,20 @@ The [F₄₆ instructions](proofs/f46) cover the seven-cycle partition, the clas
 OMP_NUM_THREADS=6 ALT_THREADS=4 python3 -B -u proofs/f46/replay.py
 ~~~
 
+### Section 3.7. The split cube (Theorem 3.17)
+
+The [F₃₅ verification](proofs/f35) uses Bash, gzip, GNU g++ with OpenMP and signed 128-bit integers, and Python 3.10 or later with NumPy, SciPy and SymPy. Set `CXX` and `PY` to select the compiler and interpreter. No optimization software is needed.
+
+~~~sh
+bash proofs/f35/replay.sh
+~~~
+
+1. The seven-vertex inequalities in [general](proofs/f35/general) exclude triangles in the support of a maximizing weighted graph. They compare experiments rooted at one vertex and at an edge or a triangle.
+2. The [triangle-free checks](proofs/f35/bip/cross/triangle) use 2,022 rooted and 410 unrooted eight-vertex graphs. They exclude low degree and a five-cycle. The degree bound then rules out longer shortest odd cycles.
+3. The [rectangular samples](proofs/f35/bip/seed) give four groups on each side. The [missing-edge estimates](proofs/f35/bip/cross) and [polynomial inequalities](proofs/f35/bip/kernel) optimize over the remaining errors and the four diagonal blocks.
+
+The maximizing construction splits each of the two distinguished classes into seven equal parts. Each distinguished class occupies the fraction s of its side, where s is the unique root of 8635s³ − 20760s² + 15372s − 2842 in (0.27, 0.28). The weight in the full graph is s/2.
+
 ## Section 4.1. Inducibility of an oriented four-cycle with a chord
 
 Use NumPy and a C++17 compiler with OpenMP for the density check. Set `CXX` if necessary. The stability check uses the Python standard library. Both read the same four-block certificate.
@@ -324,7 +340,19 @@ Use Python 3.10 or later with assertions enabled and a C++17 compiler with 64-bi
 
 The expected last line is `PASS. All four exact checks completed.` The argument in the report uses these inequalities to rule out incorrect pairs between classes. The upper bound on the auxiliary score alone does not give the inducibility.
 
-Section 4.6 applies the undirected path results to directed paths. Its two small unrestricted cases use the [seven-vertex](proofs/paths/p7) and [eight-vertex](proofs/paths/p8) path certificates from Theorem 3.9. The large-order arguments use [Li, Liu and Zhang](https://arxiv.org/abs/2612.35147) and require no additional computations.
+## Section 4.6. The unrestricted directed six-vertex path
+
+Use Bash, gzip, GNU g++ with OpenMP and signed 128-bit integers, and Python 3.10 or later. The variables `CXX` and `PY` select the compiler and interpreter.
+
+~~~sh
+bash proofs/path6/replay.sh
+~~~
+
+The [seven-vertex check](proofs/path6/check.cpp) evaluates 635 Gram blocks. The 1,185,870 extensions include ties in the choice of a deleted vertex. The score bounds the error in a partition obtained from an induced directed five-vertex path. The remaining [checks](proofs/path6) bound extensions through one vertex, pairs of errors sharing a vertex and the final inequalities in the Bernstein basis. Together with the counting argument in Theorem 4.6 these give the density 120/2801.
+
+## Section 4.7. Long directed paths
+
+Section 4.7 applies the undirected path results to directed paths. Its two small unrestricted cases use the [seven-vertex](proofs/paths/p7) and [eight-vertex](proofs/paths/p8) path certificates from Theorem 3.9. The large-order arguments use [Li, Liu and Zhang](https://arxiv.org/abs/2612.35147) and require no additional computations.
 
 ## Section 5.2. Packing 1342
 
@@ -450,6 +478,16 @@ The [verification guide](proofs/k4minus-c5) lists the requirements and the indiv
 ```bash
 python3 -B proofs/k4minus-c5/verify.py --jobs 8
 ```
+
+## Section 7.5. Inducibility of F₃,₂ (Theorem 7.7)
+
+Use Bash, GNU g++ with OpenMP and signed 128-bit integers, and Python 3.10 or later. The variables `CXX` and `PY` select the compiler and interpreter.
+
+~~~sh
+bash proofs/f3-2/replay.sh
+~~~
+
+The [local check](proofs/f3-2/localcheck.py) verifies the inequalities for reassignment and the possible errors on five vertices. The [partition check](proofs/f3-2/verify.cpp) evaluates [44 integer Gram factors](proofs/f3-2/factors.txt) on all 7,013,320 isomorphism classes of seven-vertex triple systems. Its 10,981,433 visits include ties. The bound 349324/1000000 concerns an auxiliary score with a penalty for a poor partition. After correcting the triples meeting the second class, the induced density is bounded by the maximum of 10x²(1−x)³/(1−x⁵) over 0 < x < 1.
 
 ## Checking the generalized densities
 

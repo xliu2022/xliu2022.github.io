@@ -6,7 +6,7 @@ This directory contains the certificates, verification programs and input data f
 
 The first column uses the numbering in the revised report. The second gives the section in the earlier version. Follow a problem link to see the files, or go to the [instructions](#getting-the-files). The [generalized Turán index](#checking-the-generalized-densities) matches the 36 numbered rows in Table 1 to their survey entries and verification programs.
 
-For density certificates, the last two columns count configurations up to isomorphism and record how many give equality. Counts within a row follow the order of the targets. A dash indicates that the checks use other inequalities or enumerations.
+For density certificates, the last two columns count configurations up to isomorphism and record how many give equality. In Theorem 7.8 the five-vertex count includes each allowed edge set for a representative of the link colorings. Counts within a row follow the order of the targets. A dash indicates that the checks use other inequalities or enumerations.
 
 | Result | Earlier section | Problem and files | Vertices | Configurations | Tight |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -41,6 +41,7 @@ For density certificates, the last two columns count configurations up to isomor
 | 4.5 | — | [Directed five-vertex path in all oriented graphs](proofs/path5) | 6 | 21,480 | — |
 | 4.6 | — | [Directed six-vertex path in all oriented graphs](proofs/path6) | 7 | — | — |
 | 4.7 | — | Long directed paths via Theorem 3.9 ([P₇](proofs/paths/p7), [P₈](proofs/paths/p8)) and [Li, Liu and Zhang](https://arxiv.org/abs/2612.35147) | — | — | — |
+| 4.8 | — | [Inducibility of the seven-vertex Paley tournament](proofs/paley7) | 7 | 456 | 152 |
 | 5.1 | 4.4 | [Packing density of 1342, minimal polynomial and stability](proofs/pp1342) | 7 | 5,040 | — |
 | 5.2 | — | [Packing density of 2413, uniqueness and weak stability](proofs/pp2413) | 6, 7, 8 | — | — |
 | 5.3 | — | Packing 14523 by a direct argument in Section 5.4 | — | — | — |
@@ -57,6 +58,7 @@ For density certificates, the last two columns count configurations up to isomor
 | 7.5 | — | [Turán density of the pair K₄⁻ and C₅⁽³⁾, stability and equality cases](proofs/k4minus-c5) | 6, 8 | 6,062 colored and 5,704,357 uncolored | — |
 | 7.6 | — | [The 714 intervals for the mean squared codegree](proofs/k4minus-c5/prior/spectrum/mixed.tsv) and [verification](proofs/k4minus-c5/prior/spectrum/verify.py) | — | — | — |
 | 7.7 | — | [Inducibility of the triple system F₃,₂](proofs/f3-2) | 7 | 7,013,320 | — |
+| 7.8 | — | [Bipartite links and independent neighborhoods](proofs/bipartite-links) | 5, 7 | 1,184 colored cases and 456 tournaments | 20 five-vertex cases |
 | 8.1 | — | Three, six and seven classes · [R02](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R02.tar.xz), [R08](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R08.tar.xz), [H6](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/H6.tar.xz), [R01](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R01.tar.xz), [Flags](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/Flags.tar.xz) | 7, 8 | — | — |
 | 8.2 | — | A relation between star and cycle densities, by the stability theorem for [mixed blowups](proofs/k4minus-c5) | — | — | — |
 | 8.3 | — | Stars with a common pair. The formula for all stars is analytic. The extra one-level bound uses [R09](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/checks/R09.tar.xz) | 8 | — | — |
@@ -68,6 +70,7 @@ For density certificates, the last two columns count configurations up to isomor
 | 9.1 | — | [4-uniform tight six-cycle](proofs/4-uniform-tight-cycles/cycle-6) and [cycles of length at least nine](proofs/4-uniform-tight-cycles/cycles-long) with length not divisible by four | 7 | 1,175,070 and 311,537 | 4 and 7 |
 | 9.1 | — | [Upper bound of 0.515235 for the tight seven-cycle](proofs/4-uniform-tight-cycles/cycle-7) | 7, 8 | 3,117,369 seven-vertex types | — |
 | 9.2 | — | Odd tight cycles minus one edge at [length seven](proofs/4-uniform-tight-cycles/minus-7) and [odd lengths at least nine](proofs/4-uniform-tight-cycles/minus-long) | 7, 8 | 100,349 and 11,839 seven-vertex types | — |
+| 9.3 | — | [Five vertices spanning four edges in a K₅⁽⁴⁾-free 4-graph](proofs/k5-four-edges) | 7 | 3,908,438 | 10 |
 
 The programs check the finite calculations. The report describes the structural arguments used with these calculations. The detailed proofs are in the accompanying manuscripts. Some enumerations cover several targets in one pass. The shared data tables retain their original column order.
 
@@ -354,6 +357,14 @@ The [seven-vertex check](proofs/path6/check.cpp) evaluates 635 Gram blocks. The 
 
 Section 4.7 applies the undirected path results to directed paths. Its two small unrestricted cases use the [seven-vertex](proofs/paths/p7) and [eight-vertex](proofs/paths/p8) path certificates from Theorem 3.9. The large-order arguments use [Li, Liu and Zhang](https://arxiv.org/abs/2612.35147) and require no additional computations.
 
+## Section 4.8. The Paley tournament on seven vertices
+
+The [Paley verifier](proofs/paley7/verify.py) uses the Python standard library. It checks the 15 blocks of the rational certificate for 5/817 and all 2,097,152 labeled tournaments on seven vertices. Exactly 152 of the 456 isomorphism classes are tight. Of the 128 ways to add a vertex to a marked Paley tournament, the replacement test leaves 14 ways to copy a mark and two ways to orient all seven new arcs alike.
+
+~~~sh
+python3 -B proofs/paley7/verify.py
+~~~
+
 ## Section 5.2. Packing 1342
 
 For [the permutation 1342](proofs/pp1342), use Bash, Python 3.10 or later, NumPy, python-flint and GNU g++ with C++17 and OpenMP. The checks cover seven-point flag inequalities, the geometric decomposition, interval bounds, the seven-block optimum and the [degree-144 polynomial](proofs/pp1342/results/p1342.json). The argument sets the number of workers.
@@ -489,6 +500,15 @@ bash proofs/f3-2/replay.sh
 
 The [local check](proofs/f3-2/localcheck.py) verifies the inequalities for reassignment and the possible errors on five vertices. The [partition check](proofs/f3-2/verify.cpp) evaluates [44 integer Gram factors](proofs/f3-2/factors.txt) on all 7,013,320 isomorphism classes of seven-vertex triple systems. Its 10,981,433 visits include ties. The bound 349324/1000000 concerns an auxiliary score with a penalty for a poor partition. After correcting the triples meeting the second class, the induced density is bounded by the maximum of 10x²(1−x)³/(1−x⁵) over 0 < x < 1.
 
+## Section 7.6. Bipartite links and independent neighborhoods (Theorem 7.8)
+
+The [five-vertex check](proofs/bipartite-links/check5.py) proves the upper bound 1/4. It checks six matrices and 1,184 cases obtained by choosing a link coloring and a subset of its compatible triples. It also checks the local properties of the 20 tight cases. The [seven-vertex check](proofs/bipartite-links/balance.py) verifies the balance identity used in the stability argument on all 456 tournaments up to isomorphism. Both use the Python standard library.
+
+~~~sh
+python3 -B proofs/bipartite-links/check5.py
+python3 -B proofs/bipartite-links/balance.py
+~~~
+
 ## Checking the generalized densities
 
 Section 8 of the report uses the [shared directory](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2) for generalized Turán problems. Its [index](../FlagAlgebra_Certificate/HypergraphGeneralizeTuran/v2/index.csv) gives the forbidden family, target and scope of every calculation. The middle columns below match the rows of Table 1 in the report to the corresponding entries of the [survey by Chen, Deng, Hou, Hu, Liu, Luo, Zhang and Zhao](../Unpolished_Manuscripts/A%20mini-survey%20on%20generalized%20Turan%20problems%20for%20hypergraphs.pdf), in the same order. The starred row (05.03) is a known case included for comparison.
@@ -522,3 +542,15 @@ The [tight cycle directory](proofs/4-uniform-tight-cycles) contains the five set
 ```bash
 bash proofs/4-uniform-tight-cycles/check.sh
 ```
+
+## Section 9.3. Five vertices spanning four edges
+
+The [seven-vertex certificate](proofs/k5-four-edges/all.cert) bounds the proportion of five-sets spanning four edges in a K₅⁽⁴⁾-free 4-graph by 25/32 in the limit. The checker uses Bash, Python 3.10 or later and GNU g++ with C++17 and OpenMP. Set `CXX` to the GNU compiler if it has a versioned name. Set `OMP_NUM_THREADS` to change the default of six threads.
+
+~~~sh
+bash proofs/k5-four-edges/verify.sh --both
+~~~
+
+The Python check verifies positive semidefiniteness, the one-root coefficient and the construction with signs on cross pairs. The first integer enumeration extends six-vertex graphs by a vertex of minimum degree. It checks 19,417,289 extensions, including ties. With `--both`, a separate enumeration checks all 5,040 orderings of each of the 3,908,438 isomorphism classes. Of these classes, 423 have an even number of edges on every five-set and ten give equality. Both checks give the same minimum positive slack. Omit `--both` to run the first enumeration alone.
+
+The upper bound follows from this certificate. The conclusions about the limiting distribution and edit distance also use [Mackey, Theorems 1.2 and 1.3](https://arxiv.org/abs/2611.32833v2).

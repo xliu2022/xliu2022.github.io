@@ -183,12 +183,8 @@ footer{justify-content:flex-start;gap:8px 12px;text-align:left;align-items:basel
 #webNotices{max-width:min(90vw,670px);border:1px solid var(--l);color:var(--ink);border-radius:14px}
 #webNotices::backdrop{background:#12344c55}
 #webNotices pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}
-#licenses,#privacyLink{font:inherit;color:inherit;background:none;border:0;padding:0}
-#licenses:hover,#privacyLink:hover{text-decoration:underline}
-#privacyDialog{width:min(440px,92vw)}
-#privacyDialog p{padding:16px 22px 0;line-height:1.65}
-#privacyDialog label{display:flex;align-items:center;gap:9px;padding:14px 22px 20px;color:var(--g);cursor:pointer}
-#privacyDialog input{accent-color:var(--t);height:17px;width:17px;margin:0}
+#licenses{font:inherit;color:inherit;background:none;border:0;padding:0}
+#licenses:hover{text-decoration:underline}
 @media(max-width:580px){
  #switch{padding:0 13px;gap:13px}
  #switch:has(#previewHead){padding:11px 12px}
@@ -260,13 +256,7 @@ a.brand, a.brand:hover { color:var(--ink); text-decoration:none }
 <div id="walk" hidden><nav id="steps"></nav><div id="lesson"><figure><div id="figMode403"></div><div id="sceneGraph"></div><div class="key" id="sceneKey"></div><div id="sceneDetail"></div></figure>
 <article><p id="idea"></p><div id="law"><strong id="rule"></strong><span id="ruleLinks"></span><p id="reason"></p><div id="math"></div></div></article></div></div>
 </div></section></main>
-<footer><div>© 2027 Xizhi Liu　·　<span id="license"></span> CC BY 4.0</div><button type="button" id="licenses"></button><button type="button" id="privacyLink" aria-haspopup="dialog"></button></footer>
-<dialog id="privacyDialog" aria-labelledby="privacyTitle">
- <form method="dialog" class="row"><strong id="privacyTitle"></strong><button id="privacyClose">×</button></form>
- <p id="privacyData"></p>
- <p id="privacyNetwork"></p>
- <label><input type="checkbox" id="excludeSolves"><span id="privacyChoice"></span></label>
-</dialog>
+<footer><div>© 2027 Xizhi Liu　·　<span id="license"></span> CC BY 4.0</div><button type="button" id="licenses"></button></footer>
 <dialog id="webNotices"><form method="dialog" class="row"><strong>Open-source licenses</strong><button aria-label="Close">×</button></form><pre>notices/README.md
 
 SparseFlag Web V1.0 · Third-party notices
@@ -1922,12 +1912,6 @@ function reset(){
  $('chart').replaceChildren();put('readout','');showTab(false);message('');webStatus();
 }
 function translate(){
- put('privacyLink',t('隐私','Privacy'));
- put('privacyTitle',t('在线求解统计','Online solve count'));
- $('privacyClose').setAttribute('aria-label',t('关闭','Close'));
- put('privacyData',t('图、矩阵和计算结果只在你的设备上处理。','Your graph, matrix and results stay on your device.'));
- put('privacyNetwork',t('每次求解完成后，浏览器向 CountAPI 发送一次固定请求。请求不含输入、结果、页面链接或 Cookie。服务会收到 IP 地址等网络信息。','After a solve completes, your browser sends a fixed request to CountAPI without the input, results, page URL or cookies. The service receives network information such as your IP address.'));
- put('privacyChoice',privacySignal?t('已按浏览器隐私设置关闭计数','Counting is off due to your browser’s privacy settings'):t('此浏览器不参与计数','Exclude this browser from the count'));
  document.documentElement.lang=t('zh-CN','en');put('licenses',t('开源许可','Licenses'));if(example)$('g').value=t(example.zh,example.en);
  put('graphTitle',t('禁止图','Forbidden graph'));put('examplesText',t('选择示例','Examples'));put('galleryTitle',t('选择示例','Examples'));
  $('lookup').placeholder=t('搜索图名或编号','Graph name or ID');$('lookup').setAttribute('aria-label',$('lookup').placeholder);
@@ -2018,7 +2002,7 @@ function webStatus(){
  }[stage];
  put('localState',t('本机计算','On device')+' · '+label);
  $('localState').dataset.state=stage;
- $('localState').title=t('求解时间不含首次加载和独立复核','Solve time excludes loading and independent replay');
+ $('localState').title=t('用时不含加载和复核。求解完成后向 CountAPI 发送一次计数请求，不含输入和结果。','Time excludes loading and replay. Completed solves send a count to CountAPI without inputs or results.');
  // Keep one read-only graph. Use the space reserved for the chart until solving.
  const idle=!busy&&!current;
  $('tabWalk').hidden=!current?.view.frames?.length;
@@ -2055,26 +2039,12 @@ function webError(e,input=false){
 // One best-effort event per completed online run, independent of the result.
 const privacySignal=navigator.globalPrivacyControl===true || navigator.doNotTrack==='1';
 const optOutKey='sparseflag.web.excludeSolves';
-function syncPrivacy(){
- let off=privacySignal;
- try { off=off || localStorage.getItem(optOutKey)==='1' } catch {}
- $('excludeSolves').checked=off;
- $('excludeSolves').disabled=privacySignal;
-}
-syncPrivacy();
-$('privacyLink').onclick=()=>$('privacyDialog').showModal();
-$('excludeSolves').onchange=()=>{
- try {
-  if($('excludeSolves').checked) localStorage.setItem(optOutKey,'1');
-  else localStorage.removeItem(optOutKey);
- } catch {} // The choice still applies for this page.
-};
-addEventListener('storage',event=>{if(event.key===optOutKey||event.key===null)syncPrivacy()});
 async function countCompletedSolve(){
  try {
   if(location.origin!=='https://xliu2022.github.io' ||
      !['/SparseFlag/web/','/SparseFlag/web/index.html'].includes(location.pathname) ||
-     privacySignal || $('excludeSolves').checked) return;
+     privacySignal) return;
+  try { if(localStorage.getItem(optOutKey)==='1') return } catch {}
   await fetch('https://countapi.mileshilliard.com/api/v1/hit/xliu2022_github_io_sparseflag_v1_web_solves',{
    credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true,redirect:'error'
   });

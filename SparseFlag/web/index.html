@@ -212,8 +212,17 @@ footer{justify-content:flex-start;gap:8px 12px;text-align:left;align-items:basel
 #webNotices{max-width:min(90vw,670px);border:1px solid var(--l);color:var(--ink);border-radius:14px}
 #webNotices::backdrop{background:#12344c55}
 #webNotices pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}
-#licenses{font:inherit;color:inherit;background:none;border:0;padding:0}
-#licenses:hover{text-decoration:underline}
+#licenses,#countChoice{font:inherit;color:inherit;background:none;border:0;padding:0}
+#licenses:hover,#countChoice:hover{text-decoration:underline}
+#countDialog{width:min(420px,92vw);padding:23px;line-height:1.65}
+#countDialog p{font-size:14px;margin:12px 0;overflow-wrap:anywhere}
+#countPolicy{color:#116457}
+#countDescription,#countReceipt{color:#486274}
+#countReceipt:empty{display:none}
+.countActions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
+.countActions button{padding:7px 14px;font-size:14px}
+#countApply{background:#007564;border-color:#007564;color:#fff}
+#countApply:hover{background:#006655}
 @media(max-width:580px){
  #switch{padding:0 13px;gap:13px}
  #switch:has(#previewHead){padding:11px 12px}
@@ -264,7 +273,13 @@ footer{justify-content:flex-start;gap:8px 12px;text-align:left;align-items:basel
 <div id="walk" hidden><nav id="walkChoices" hidden><button type="button" id="reviewedWalk"></button><button type="button" id="pendingWalk"></button></nav><nav id="steps"></nav><div id="lesson"><figure><div id="figMode403"></div><div id="sceneGraph"></div><div class="key" id="sceneKey"></div><div id="sceneDetail"></div></figure>
 <article><div id="walkHeading" aria-live="polite"></div><p id="idea"></p><div id="law"><strong id="rule"></strong><span id="ruleLinks"></span><p id="reason"></p><div id="math"></div></div><details id="walkSource"><summary></summary><code></code></details></article></div></div>
 </div></section></main>
-<footer><div>© 2027 Xizhi Liu　·　<span id="license"></span> CC BY 4.0</div><button type="button" id="licenses"></button></footer>
+<footer><div>© 2027 Xizhi Liu　·　<span id="license"></span> CC BY 4.0</div><button type="button" id="licenses"></button>
+<button type="button" id="countChoice" aria-haspopup="dialog" aria-controls="countDialog" hidden></button></footer>
+<dialog id="countDialog" aria-labelledby="countTitle" aria-describedby="countPolicy countDescription">
+<h2 id="countTitle"></h2>
+<p id="countPolicy"></p><p id="countDescription"></p><p id="countReceipt" role="status"></p>
+<div class="countActions"><button type="button" id="countDismiss" autofocus></button><button type="button" id="countApply"></button></div>
+</dialog>
 <dialog id="webNotices"><form method="dialog" class="row"><strong>Open-source licenses</strong><button aria-label="Close">×</button></form><pre>notices/README.md
 
 SparseFlag Web V1.0.2 · Third-party notices
@@ -2024,7 +2039,7 @@ function reset(){
  $('chart').replaceChildren();put('readout','');showTab(false);message('');webStatus();
 }
 function translate(){
- document.documentElement.lang=t('zh-CN','en');put('licenses',t('开源许可','Licenses'));if(example)$('g').value=t(example.zh,example.en);
+ document.documentElement.lang=t('zh-CN','en');put('licenses',t('开源许可','Licenses'));showCountPreference();if(example)$('g').value=t(example.zh,example.en);
  put('graphTitle',t('禁止图','Forbidden graph'));put('examplesText',t('选择示例','Examples'));put('galleryTitle',t('选择示例','Examples'));
  $('lookup').placeholder=t('搜索图名或编号','Graph name or ID');$('lookup').setAttribute('aria-label',$('lookup').placeholder);
  $('close').setAttribute('aria-label',t('关闭','Close'));put('empty',t('没有找到匹配的图。','No matching graph.'));
@@ -2113,6 +2128,78 @@ function present(v){
  prepareExports(v);
  result();
 }
+// One site-specific preference. No graph, result, timestamp or user identifier is saved.
+class SFSolveCounter {
+ constructor(browser){
+  this.browser=browser;
+  const {origin,pathname}=browser.location;
+  this.online=origin==='https://xliu2022.github.io' &&
+    ['/SparseFlag/web/','/SparseFlag/web/index.html'].includes(pathname) &&
+    browser.top===browser.self;
+  this.excludeKey='sparseflag.web.excludeSolves';
+  this.allowKey='sparseflag.web.allowGpcSolves.v1';
+  this.sequence=0;
+  this.last='';
+  this.writeError=false;
+ }
+ state(){
+  if(!this.online)return 'offline';
+  const {navigator}=this.browser;
+  if(navigator.doNotTrack==='1')return 'dnt';
+  if(this.writeError)return 'unavailable';
+  try{
+   const store=this.browser.localStorage;
+   if(store.getItem(this.excludeKey)==='1')return 'off';
+   if(navigator.globalPrivacyControl===true){
+    return store.getItem(this.allowKey)==='1'?'allowed':'gpc';
+   }
+   return 'default';
+  }catch{return 'unavailable'}
+ }
+ enabled(){
+  const mode=this.state();
+  return mode==='default'||mode==='allowed';
+ }
+ clearReceipt(){
+  this.sequence++;
+  this.last='';
+ }
+ choose(on){
+  if(!this.online||this.browser.navigator.doNotTrack==='1')return;
+  this.clearReceipt();
+  try{
+   const store=this.browser.localStorage;
+   if(on){
+    // A prior choice made without GPC never overrides a newly enabled GPC.
+    if(this.browser.navigator.globalPrivacyControl===true)store.setItem(this.allowKey,'1');
+    else store.removeItem(this.allowKey);
+    store.removeItem(this.excludeKey);
+   }else{
+    store.setItem(this.excludeKey,'1');
+    store.removeItem(this.allowKey);
+   }
+   this.writeError=false;
+  }catch{this.writeError=true}
+ }
+ async completed(){
+  if(!this.enabled())return;
+  const request=++this.sequence;
+  this.last='sending';
+  try{
+   const key='xliu2022_github_io_sparseflag_v1_web_solves';
+   const reply=await this.browser.fetch('https://countapi.mileshilliard.com/api/v1/hit/'+key,{
+    credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true,redirect:'error'
+   });
+   if(!reply.ok)throw Error();
+   const data=await reply.json();
+   if(data.key!==key||!/^\d+$/.test(String(data.value)))throw Error();
+   if(request===this.sequence)this.last='confirmed';
+  }catch{
+   // A missing response can follow a successful increment. Do not double count.
+   if(request===this.sequence)this.last='unknown';
+  }
+ }
+}
 // Local UI adapter. Only preview and solve send user input to a dedicated Worker.
 let webState='loading', webMs=null;
 const webEngine=new SFWebEngine(state=>{webState=state;webStatus()});
@@ -2126,7 +2213,7 @@ function webStatus(){
  }[stage];
  put('localState',t('本机计算','On device')+' · '+label);
  $('localState').dataset.state=stage;
- $('localState').title=location.protocol==='file:'?t('用时不含加载和复核。','Time excludes loading and replay.'):t('用时不含加载和复核。求解完成后向 CountAPI 发送一次计数请求，不含输入和结果。','Time excludes loading and replay. Completed solves send a count to CountAPI without inputs or results.');
+ $('localState').title=t('用时不含加载和复核。','Time excludes loading and replay.');
  // Keep one read-only graph. Use the space reserved for the chart until solving.
  const idle=!busy&&!current;
  $('tabWalk').hidden=!current?.view.frames?.length;
@@ -2160,20 +2247,55 @@ function webError(e,input=false){
  if(e.name==='VerificationError')return t('证书与求解结果不一致，已停止显示结果。','The certificate did not match this result.');
  return t('本次计算未完成，请检查矩阵与参数。','This solve did not finish. Check the matrix and settings.');
 }
-// One best-effort event per completed online run, independent of the result.
-const privacySignal=navigator.globalPrivacyControl===true || navigator.doNotTrack==='1';
-const optOutKey='sparseflag.web.excludeSolves';
-async function countCompletedSolve(){
- try {
-  if(location.origin!=='https://xliu2022.github.io' ||
-     !['/SparseFlag/web/','/SparseFlag/web/index.html'].includes(location.pathname) ||
-     privacySignal) return;
-  try { if(localStorage.getItem(optOutKey)==='1') return } catch {}
-  await fetch('https://countapi.mileshilliard.com/api/v1/hit/xliu2022_github_io_sparseflag_v1_web_solves',{
-   credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true,redirect:'error'
-  });
- } catch {} // Never retry or let statistics affect a result.
+const solveCounter=new SFSolveCounter(window);
+const countDialog=$('countDialog');
+function showCountPreference(){
+ const mode=solveCounter.state();
+ if(mode==='offline')return;
+ const on=solveCounter.enabled();
+ $('countChoice').hidden=false;
+ put('countChoice',on?t('求解计数 · 开','Solve counting · On'):t('求解计数 · 关','Solve counting · Off'));
+ put('countTitle',t('求解计数','Solve counting'));
+ put('countDescription',t('开启后，每次在线求解成功，浏览器向 CountAPI 发送一次固定的加一请求。请求不含矩阵、结果或证书，也不发送 Cookie。CountAPI 能看到请求的 IP 地址。',
+  'When enabled, each successful online solve sends one fixed increment request to CountAPI. It contains no graph, result, certificate or cookies. CountAPI can see the request IP address.'));
+ const message={
+  gpc:t('检测到全局隐私控制（GPC），默认关闭。可仅在此浏览器中为 SparseFlag 开启。','Global Privacy Control (GPC) is active. Counting is off by default. You can allow it for SparseFlag in this browser.'),
+  allowed:t('此浏览器已单独允许 SparseFlag 计数。全局隐私控制（GPC）仍然开启。','Counting is allowed for SparseFlag in this browser. Global Privacy Control (GPC) remains on.'),
+  dnt:t('浏览器发出了「请勿跟踪」信号，计数已关闭。','Do Not Track is active. Counting is off.'),
+  unavailable:t('无法保存偏好，本页已暂停计数。','Preferences are unavailable. Counting is paused on this page.')
+ };
+ put('countPolicy',message[mode]||t('选择只保存在当前浏览器，随时可以更改。','You can change this setting at any time. It is saved only in this browser.'));
+ const last={
+  sending:t('正在确认本次计数…','Waiting for confirmation…'),
+  confirmed:t('本页最近一次计数已确认。','The last count on this page was confirmed.'),
+  unknown:t('本页最近一次计数未收到确认。','The last count on this page could not be confirmed.')
+ };
+ put('countReceipt',on?last[solveCounter.last]:'');
+ const fixed=mode==='dnt'||mode==='unavailable';
+ put('countDismiss',fixed?t('关闭','Close'):t('取消','Cancel'));
+ $('countApply').hidden=fixed;
+ put('countApply',on?t('关闭计数','Turn off counting'):t('开启计数','Turn on counting'));
+ $('countApply').dataset.action=on?'off':'on';
 }
+$('countChoice').onclick=()=>{
+ showCountPreference();
+ countDialog.showModal();
+};
+$('countApply').onclick=()=>{
+ const allow=$('countApply').dataset.action==='on';
+ solveCounter.choose(allow);
+ showCountPreference();
+ if(solveCounter.enabled()===allow&&solveCounter.state()!=='unavailable')countDialog.close();
+};
+$('countDismiss').onclick=()=>countDialog.close();
+window.addEventListener('storage',event=>{
+ if(!event.key||[solveCounter.excludeKey,solveCounter.allowKey].includes(event.key)){
+  solveCounter.clearReceipt();
+  if(countDialog.open)countDialog.close();
+  showCountPreference();
+ }
+});
+window.addEventListener('pageshow',showCountPreference);
 async function solve(){
  if(busy||!app.live)return;
  const key=input(),graph=names[key]?.rows.join('/')||key;
@@ -2183,6 +2305,7 @@ async function solve(){
  }
  clearTimeout(previewTimer);previewId++;reset();taskId=true;lock(true);progress({});
  webStatus();
+ const recordSolve=solveCounter.enabled();
  let checkingInput=true;
  try{
   const m=await webEngine.run('preview',graph);preview(m.value);url();
@@ -2210,7 +2333,10 @@ async function solve(){
   v.reviewArchive=check.reviewArchive;
   webMs=response.computeMs;
   present(v);
-  void countCompletedSolve();
+  if(recordSolve){
+   void solveCounter.completed().then(showCountPreference);
+   if(countDialog.open)showCountPreference();
+  }
  }catch(e){
   reset();message(webError(e,checkingInput),e.name!=='AbortError');
  }finally{

@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SparseFlag Web V1.0.1</title><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#14344c">
+<title>SparseFlag Web V1.0.2</title><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#14344c">
 <style>
 :root{--ink:#142f47;--t:#007864;--l:#dbe5eb;--g:#576f80;--gold:#b65a18;color:var(--ink);background:#f3f7f9;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif}
 *{box-sizing:border-box}body,h1,h2,p,figure{margin:0}a{color:var(--t);text-decoration:none}a:hover{text-decoration:underline}
@@ -37,6 +37,24 @@ aside{padding:21px 21px 14px}h1{font-size:17px;font-weight:670}aside small{font-
 #legend span,.key small{display:inline-flex;align-items:center;gap:7px}.key small{font-size:13px}#legend i,.key i{display:inline-block;width:22px;border-top:3px solid var(--t)}.ref i{border-top:2px dashed var(--gold)}
 #chart{margin:6px 0 0}#chart svg{display:block;width:100%;overflow:visible}#chart text{user-select:none}
 #readout{font-variant-numeric:tabular-nums;font-size:14px;color:var(--t);text-align:center;min-height:22px}#readout:empty{display:none}
+#walkChoices{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 auto 17px}
+#walkChoices button{font-size:14px;padding:6px 13px;border-radius:8px;font-variant-numeric:tabular-nums}
+#walkChoices #pendingWalk[aria-pressed=true]{color:#8c4908;background:#fff3df;border-color:#e7bb80}
+#walk[data-pending=true] #walkHeading{color:#925012}
+#walk .sumRows{padding:20px 24px;border-radius:14px;background:#f3f8fa;color:#194359;max-width:385px;margin:auto;font:500 19px/1.8 Georgia,serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sumRows div+div{margin-top:5px}.sumRows div:last-child{border-top:1.4px solid #72929a;padding-top:6px;font-weight:bold;color:#006c5a}
+#walkHeading{color:#145765;font-size:16px;font-weight:650;margin-bottom:8px}
+#walkSource{font-size:12px;margin-top:12px;color:var(--g)}#walkSource summary{cursor:pointer}
+#walkSource code{display:block;overflow-wrap:anywhere;padding-top:5px}
+#walk #math{white-space:pre-line;overflow-wrap:anywhere}
+#walk .proofMatrix{display:grid;gap:2px;max-width:385px;margin:6px auto;font:500 12px system-ui;font-variant-numeric:tabular-nums}
+.proofMatrix span{display:grid;place-items:center;min-height:21px;color:#39566d;background:#eef3f6;border-radius:3px}
+.proofMatrix .axis{background:transparent}.proofMatrix .pin{color:#854005;background:#ffeac8}
+.proofMatrix i{width:9px;height:9px;display:block;border-radius:50%;border:1.4px solid #8097ac}
+.proofMatrix .seen i{background:#516f88;border:0}
+.proofMatrix .new i{background:#00776d;border:0;width:13px;height:13px;border-radius:2px}
+#walk #sceneKey{gap:9px;margin-top:6px}#walk #sceneKey small{font-size:12px}
+#walk #steps .counter{font-size:14px;color:#43596c;font-variant-numeric:tabular-nums;padding:0 6px}
 #walk{padding:22px 26px}#steps,#figMode403,.key{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}
 #steps button,#figMode403 button{font-size:14px;padding:5px 11px}#steps button{border-radius:20px;min-width:34px}
 #lesson{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:24px;margin-top:18px}figure{min-width:0}#sceneGraph{max-height:340px;overflow:auto}#sceneGraph svg{display:block;width:100%;min-width:200px;max-width:330px;margin:auto}
@@ -212,7 +230,7 @@ footer{justify-content:flex-start;gap:8px 12px;text-align:left;align-items:basel
 <path d="M5 16H26V37H5Z" stroke="#14384f"/></g>
 <g stroke="white" stroke-width=".9">
 <g fill="#113750"><circle cx="5" cy="16" r="3.4"/><circle cx="26" cy="37" r="3.4"/><circle cx="37" cy="5" r="3.4"/><circle cx="16" cy="26" r="3.4"/></g>
-<g fill="#008d79"><circle cx="26" cy="16" r="3.4"/><circle cx="5" cy="37" r="3.4"/><circle cx="16" cy="5" r="3.4"/><circle cx="37" cy="26" r="3.4"/></g></g></svg> SparseFlag <small>Web V1.0.1</small></a>
+<g fill="#008d79"><circle cx="26" cy="16" r="3.4"/><circle cx="5" cy="37" r="3.4"/><circle cx="16" cy="5" r="3.4"/><circle cx="37" cy="26" r="3.4"/></g></g></svg> SparseFlag <small>Web V1.0.2</small></a>
 <nav class="links"><a id="atlas" href="https://xliu2022.github.io/SparseFlag/atlas/" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 2h6v5H1zM11 2h6v5h-6zM1 11h6v5H1zM11 11h6v5h-6z"/></svg><span id="atlasTitle"></span></a><a id="manual" target="_blank" rel="noopener noreferrer"></a><a id="book" target="_blank" rel="noopener noreferrer"></a><div id="sfLang" role="group" aria-label="界面语言 / Language"><button type="button" lang="zh-CN" aria-pressed="true" data-lang="zh">中文</button><button type="button" lang="en" aria-pressed="false" data-lang="en">English</button></div></nav></div></header>
 <main><aside class="card">
 <div id="form"><div id="controls">
@@ -243,18 +261,18 @@ footer{justify-content:flex-start;gap:8px 12px;text-align:left;align-items:basel
 <div id="chart"></div><div id="readout" aria-live="polite"></div>
 <details id="limitBox" hidden><summary id="limitLabel"></summary><ul id="limitLines"></ul></details>
 </div>
-<div id="walk" hidden><nav id="steps"></nav><div id="lesson"><figure><div id="figMode403"></div><div id="sceneGraph"></div><div class="key" id="sceneKey"></div><div id="sceneDetail"></div></figure>
-<article><p id="idea"></p><div id="law"><strong id="rule"></strong><span id="ruleLinks"></span><p id="reason"></p><div id="math"></div></div></article></div></div>
+<div id="walk" hidden><nav id="walkChoices" hidden><button type="button" id="reviewedWalk"></button><button type="button" id="pendingWalk"></button></nav><nav id="steps"></nav><div id="lesson"><figure><div id="figMode403"></div><div id="sceneGraph"></div><div class="key" id="sceneKey"></div><div id="sceneDetail"></div></figure>
+<article><div id="walkHeading" aria-live="polite"></div><p id="idea"></p><div id="law"><strong id="rule"></strong><span id="ruleLinks"></span><p id="reason"></p><div id="math"></div></div><details id="walkSource"><summary></summary><code></code></details></article></div></div>
 </div></section></main>
 <footer><div>© 2027 Xizhi Liu　·　<span id="license"></span> CC BY 4.0</div><button type="button" id="licenses"></button></footer>
 <dialog id="webNotices"><form method="dialog" class="row"><strong>Open-source licenses</strong><button aria-label="Close">×</button></form><pre>notices/README.md
 
-SparseFlag Web V1.0.1 · Third-party notices
+SparseFlag Web V1.0.2 · Third-party notices
 
-SparseFlag V1.0.1 and its web interface © 2027 Xizhi Liu, MIT.
+SparseFlag V1.0.2 and its web interface © 2027 Xizhi Liu, MIT.
 Documentation is licensed under CC BY 4.0.
-The archive in site/sparseflag.zip is the solver from the public V1.0.1 Python package.
-https://github.com/XLIU2022/SparseFlag/tree/v1.0.1
+The archive in site/sparseflag.zip is the solver from the public V1.0.2 Python package.
+https://github.com/XLIU2022/SparseFlag/tree/v1.0.2
 
 Pyodide 314.0.8 · unmodified JavaScript, WebAssembly, Python standard library and lock file.
 The source code of the MPL-covered files is available from
@@ -318,7 +336,7 @@ the license and to the source where available, and indicate changes.
 Do not imply endorsement. The [legal code](https://creativecommons.org/licenses/by/4.0/legalcode)
 governs. Material credited to third parties retains its respective terms.
 
-Suggested credit for the book  
+Suggested credit for the book
 Xizhi Liu, *Mathematical Foundations of SparseFlag*, SparseFlag V1.0 (2027),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -1064,7 +1082,7 @@ the following conditions:
     Neither the names of Mozilla,
     nor the names of its contributors may be used to endorse
     or promote products derived from this Software without specific prior
-    written permission. 
+    written permission.
 
 THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS
 OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
@@ -1106,13 +1124,12 @@ system/lib/libc/musl/COPYRIGHT
 The third_party/ subdirectory contains code with other licenses. None of it is
 used by default, but certain options use it (e.g., the optional closure compiler
 flag will run closure compiler from third_party/).
-
 </pre></dialog>
 <dialog id="largeView" aria-labelledby="largeTitle"><div class="row"><h2 id="largeTitle"></h2><button id="exitView">×</button></div></dialog>
 <dialog id="gallery" aria-labelledby="galleryTitle"><div class="row"><h2 id="galleryTitle"></h2><input id="lookup" type="search"><button id="close">×</button></div><div id="tiles"></div><p id="empty" hidden></p></dialog>
 
 <script>
-/* SparseFlag Web V1.0.1 | main-thread interface to the local solver. */
+/* SparseFlag Web V1.0.2 | main-thread interface to the local solver. */
 'use strict';
 class SFWebEngine {
   constructor(stage=()=>{}) {
@@ -1144,11 +1161,11 @@ class SFWebEngine {
             this.temp=script=URL.createObjectURL(new Blob([bundle['worker.js']],{type:'text/javascript'}));
             delete bundle['worker.js'];
           } else {
-            if(location.protocol==='file:') throw new Error('Open SparseFlag-Web-V1.0.1.html');
+            if(location.protocol==='file:') throw new Error('Open SparseFlag-Web-V1.0.2.html');
             root=new URL('./',location.href).href;
-            script=new URL('worker.js?v=1.0.1',root).href;
+            script=new URL('worker.js?v=1.0.2',root).href;
           }
-          const w=this.worker=new Worker(script,{type:'module', name:'SparseFlag Web V1.0.1'});
+          const w=this.worker=new Worker(script,{type:'module', name:'SparseFlag Web V1.0.2'});
           w.onerror=e=>{if(w===this.worker)this.stop(new Error(e.message||'Unable to initialize worker'))};
           w.onmessageerror=()=>{if(w===this.worker)this.stop(new Error('Worker message failed'))};
           w.onmessage=({data:r})=>{
@@ -1241,12 +1258,13 @@ function graph41(parent,rows,scene=null,detail=null){
     const svg=shape(parent,'svg',{role:'group',viewBox:'0 0 '+W+' '+H,'aria-label':tr41('二部图，行与列','Bipartite graph, rows and columns')});
     svg.setAttribute('preserveAspectRatio','xMidYMid meet');
     const focus=new Set(scene?.focus||[]),hot=new Set((scene?.highlights||[]).map(pair=>pair.join(',')));
+    const past=new Set((scene?.previous||[]).map(pair=>pair.join(',')));
     const edges=[],nodes=[],adj=Array.from({length:h+w},()=>[]);
     function connect(i,j,extra=false){
         if(!(i>=0&&i<h&&j>=h&&j<h+w))return;
         const [x1,y1]=at(i),[x2,y2]=at(j),mark=hot.has(i+','+j);
         const line=shape(svg,'line',{x1,x2,y1,y2,'stroke-linecap':'round'});
-        const color=extra?'#8a48a0':mark?'#00776d':big&&(focus.size||hot.size)?'#bdced0':'#84a1a4';
+        const color=extra?'#8a48a0':mark?'#00776d':past.has(i+','+j)?'#516f88':big&&(focus.size||hot.size||scene?.previous)?'#bdced0':'#84a1a4';
         const weight=extra||mark?2.65:big?1.45:1.24;
         line.setAttribute('stroke',color);line.setAttribute('stroke-width',weight);
         if(extra)line.setAttribute('stroke-dasharray','5 4');
@@ -1290,15 +1308,14 @@ function graph41(parent,rows,scene=null,detail=null){
     }
 }
 function diagram403(doc,index){
-    const stage=doc.view.frames[index], model=stage.method==='complete'?null:doc.view.model;
+    const view=activeWalk(doc),stage=view.frames[index],model=stage.method==='complete'?null:view.model;
     const parent=$('sceneGraph'),key=$('sceneKey'),extra=$('sceneDetail'),switches=$('figMode403');
     const tr=tr41;
     const prism=model?.kind==='prism';
     const modes=!model?[]:prism?[
         [tr('拉直梯子','Straighten'),tr('放回棱柱','Prism')],
         [tr('拼在一起','Joined'),tr('第一架','First'),tr('第二架','Second')],
-        [tr('避开旧点','Fresh vertices'),tr('完全重叠','Collision')],
-        [tr('找出四圈','Square face'),tr('无四圈的例子','No square')]
+        [tr('避开旧点','Fresh vertices'),tr('完全重叠','Collision')]
     ][index]:[
         [tr('第一组','First pair'),tr('完整立方体','Full cube')],
         [tr('两组匹配','Both pairs'),tr('第二组','Second pair')],
@@ -1346,15 +1363,7 @@ function diagram403(doc,index){
         const c=Math.cos(angle),s=Math.sin(angle);
         pos(id,180+r*c*ratio,141+r*s,c*gap*1.19,s*gap,label);
     };
-    const example=prism&&index===3&&choice===1;
-    if(example){
-        // Incidence in F_2: Pxy adjacent to line Lab if y = ax + b.
-        const order=['P00','L00','P10','L11','P01','L01','P11','L10'];
-        order.forEach((v,k)=>polar(k,k*Math.PI/4-Math.PI/2,99,21,v));
-        rail([0,1,2,3,4,5,6,7],true,teal);
-        legend(teal,tr('P 为点，L 为直线','P = point, L = line'));
-        extra.textContent=tr('q = 2 时得到八圈，没有四圈。','For q = 2 this is an eight-cycle.');
-    }else if(prism&&index===0&&choice===0){
+    if(prism&&index===0&&choice===0){
         for(let k=0;k<4;k++){
             pos(A[k],47+89*k,79,0,-22);
             pos(B[k],47+89*k,203,0,22);
@@ -1369,15 +1378,13 @@ function diagram403(doc,index){
         }
         const left=index===1&&choice===2?fog:index===2&&choice===1?red:teal;
         const right=index===0||index===1&&choice===1||index===2&&choice===1?fog:blue;
-        const square=index===3;
         for(let k=0;k<6;k++){
             const j=(k+1)%6;
-            const color=square?(k===1?teal:fog):(k<3?left:right);
+            const color=k<3?left:right;
             edge(A[k],A[j],color);edge(B[k],B[j],color);
-            edge(A[k],B[k],square?([1,2].includes(k)?teal:fog):k%3===0?amber:color);
+            edge(A[k],B[k],k%3===0?amber:color);
         }
-        if(square)legend(teal,tr('四圈 C₄','Four-cycle C₄'));
-        else{
+        {
             if(left!==fog)legend(left,left===red?tr('用回原来四点','Reused vertices'):tr('第一架','First ladder'));
             if(right!==fog)legend(right,tr('第二架','Second ladder'));
             legend(amber,tr('共用端边','Shared rungs'));
@@ -1409,7 +1416,7 @@ function diagram403(doc,index){
     for(const [k,color] of points){
         const {x,y,dx,dy,label}=coords[k],dim=color===fog;
         const g=shape(svg,'g',{'data-vertex':label});
-        const fill=example?(k%2?blue:teal):color;
+        const fill=color;
         if(color===amber)shape(g,'circle',{cx:x,cy:y,r:10,fill:'#fff5e8',stroke:'#d99758','stroke-width':1.5});
         shape(g,'circle',{cx:x,cy:y,r:dim?5:6.5,fill,stroke:'#fff','stroke-width':1.9});
         shape(g,'text',{x:x+dx,y:y+dy+.5,'dominant-baseline':'middle','text-anchor':'middle',
@@ -1673,7 +1680,7 @@ function matchWitness(v){
 }
 function citeBook(target,ref){
  if(!ref)return;
- const label=(ref.kind==='theorem'?t('定理 ','Theorem '):'§')+ref.number;
+ const label=({theorem:t('定理 ','Theorem '),lemma:t('引理 ','Lemma '),proposition:t('命题 ','Proposition ')}[ref.kind]||'§')+ref.number;
  const live=app.docs.includes('/book.pdf');
  const el=element($(target),live?'a':'span',label);
  el.className='bookLink';
@@ -1782,10 +1789,80 @@ $('copyRows').onclick=async()=>{
  if(!ok){const field=element($('matrixBox'),'textarea');field.value=raw;field.readOnly=true;field.select()}
  copyTimer=setTimeout(()=>put('copyRows',t('复制矩阵','Copy matrix')),1700);
 };
+function coverage(doc,index,f){
+ const switches=$('figMode403'),box=$('sceneGraph'),keys=$('sceneKey'),detail=$('sceneDetail');
+ switches.replaceChildren();box.replaceChildren();keys.replaceChildren();detail.textContent='';
+ switches.hidden=false;
+ const matrix=doc.coverMatrix??(f.rows.length+f.rows[0].length>15);
+ [t('二部图','Graph'),t('矩阵','Matrix')].forEach((label,i)=>{
+  const b=element(switches,'button',label);b.type='button';
+  b.setAttribute('aria-pressed',String(matrix===Boolean(i)));
+  b.onclick=()=>{doc.coverMatrix=Boolean(i);lessonStep(doc,index);switches.children[i].focus({preventScroll:true})};
+ });
+ const h=f.rows.length,w=f.rows[0].length;
+ const edges=a=>new Set(a.map(pair=>pair.join(',')));
+ const first=edges(f.highlights),old=edges(f.previous),focus=new Set(f.focus);
+ if(matrix){
+  const grid=element(box,'div','');grid.className='proofMatrix';
+  grid.style.gridTemplateColumns='30px repeat('+w+', minmax(23px,1fr))';
+  grid.setAttribute('role','img');
+  grid.setAttribute('aria-label',t('新增边 ','New edges ')+f.highlights.map(([a,b])=>tag41(f.rows,a)+'–'+tag41(f.rows,b)).join(', '));
+  function label(k){
+   const cell=element(grid,'span',k<0?'':tag41(f.rows,k));
+   cell.className='axis'+(focus.has(k)?' pin':'');
+  }
+  label(-1);for(let j=0;j<w;j++)label(h+j);
+  f.rows.forEach((row,i)=>{
+   label(i);
+   [...row].forEach((bit,j)=>{
+    const cell=element(grid,'span',''),id=i+','+(h+j);
+    if(bit==='1'){
+     cell.className=first.has(id)?'new':old.has(id)?'seen':'';
+     cell.title=tag41(f.rows,i)+'–'+tag41(f.rows,h+j);
+     element(cell,'i','');
+    }
+   });
+  });
+ }else graph41(box,f.rows,f,detail);
+ const legend=(c,s)=>{const k=element(keys,'small','');element(k,'i','').style.borderColor=c;element(k,'span',s)};
+ legend('#00776d',t('本步新增','New'));
+ if(f.previous.length)legend('#516f88',t('已覆盖','Earlier'));
+ if(f.covered<f.total)legend('#a6b8c6',t('未覆盖','Remaining'));
+ element(keys,'small',f.covered+' / '+f.total+t(' 条边',' edges'));
+}
+function activeWalk(doc){return doc.pending?doc.view.candidateWalk:doc.view}
+function chooseWalk(pending){
+ if(!current?.view.candidateWalk?.frames.length||!!current.pending===pending)return;
+ current.pending=pending;current.figStep=-1;sceneIndex=0;
+ $('walkSource').open=false;
+ prepareExports(current.view);lessonStep(current,0);
+}
+$('pendingWalk').onclick=()=>chooseWalk(true);
+$('reviewedWalk').onclick=()=>chooseWalk(false);
 function lessonStep(doc,index){
  sceneIndex=index;
- const frames=doc.view.frames,f=frames[index],hint=f.teaching||{},text=(x,k)=>(t(x[k+'_zh'],x[k])||x[k]||'').replaceAll('输入图','禁止图');
- if(!diagram403(doc,index))graph41($('sceneGraph'),f.rows,f,$('sceneDetail'));
+ const view=activeWalk(doc),frames=view.frames,f=frames[index],hint=f.teaching||{},text=(x,k)=>(t(x[k+'_zh'],x[k])||x[k]||'').replaceAll('输入图','禁止图');
+ if(f.sumRows?.length){
+  $('figMode403').hidden=true;
+  for(const id of ['sceneGraph','sceneKey','sceneDetail','figMode403'])$(id).replaceChildren();
+  const sum=element($('sceneGraph'),'div','');sum.className='sumRows';
+  for(const line of f.sumRows)element(sum,'div',line);
+ }else if(f.previous)coverage(doc,index,f);
+ else if(!diagram403(doc,index))graph41($('sceneGraph'),f.rows,f,$('sceneDetail'));
+ const meta=view.walk;
+ $('walk').dataset.pending=String(!meta.reviewed);
+ $('walkChoices').hidden=!doc.view.candidateWalk?.frames.length;
+ if(!$('walkChoices').hidden){
+  put('reviewedWalk',t('已认证 ','Reviewed ')+doc.view.walk.upper);
+  put('pendingWalk',t('待审 ','Pending ')+doc.view.candidateWalk.walk.upper);
+  $('reviewedWalk').setAttribute('aria-pressed',String(!doc.pending));
+  $('pendingWalk').setAttribute('aria-pressed',String(!!doc.pending));
+ }
+ const prefix=meta.reviewed?'':t('待审 · ','Pending · ');
+ put('walkHeading',prefix+'α ≤ '+meta.upper+'　·　'+text(f,'title'));
+ const source=$('walkSource');source.hidden=!f.path;
+ source.querySelector('summary').textContent=(!meta.reviewed?t('候选证书','Candidate certificate'):meta.certificate==='extraCertificate'?t('认证证书','Reviewed certificate'):t('证书','Certificate'))+t('中的位置 · JSON',' location · JSON');
+ source.querySelector('code').textContent=f.path||'';
  put('idea',text(hint,'idea')||text(f,'caption'));
  let rule=text(hint,'rule');
  if(f.sources?.some(r=>r.kind==='theorem'&&r.number==='1.1'))rule=rule.replace(/ · (定理|Theorem) 1\.1$/,'');
@@ -1796,11 +1873,14 @@ function lessonStep(doc,index){
  const action=(label,i,selected=false)=>{
   const b=element(bar,'button',label);b.disabled=i<0||i>=frames.length;
   if(selected)b.setAttribute('aria-pressed','true');
-  b.onclick=()=>{lessonStep(doc,i);bar.children[i+1]?.focus({preventScroll:true})};
+  b.type='button';
+  b.onclick=()=>{lessonStep(doc,i);(bar.querySelector('[aria-pressed=true]')||(i>index?bar.lastElementChild:bar.firstElementChild)).focus({preventScroll:true})};
  };
  bar.hidden=frames.length===1;
  action(t('上一步','Back'),index-1);
- frames.forEach((a,i)=>action(i+1,i,index===i));action(t('下一步','Next'),index+1);
+ if(frames.length<=6)frames.forEach((a,i)=>action(i+1,i,index===i));
+ else element(bar,'span',(index+1)+' / '+frames.length).className='counter';
+ action(t('下一步','Next'),index+1);
 }
 const num=v=>{const [p,q=1]=String(v).split('/');return Number(p)/Number(q)};
 function lower(v){
@@ -1853,9 +1933,14 @@ function plot(){
  focus(chosen);
 }
 function showTab(walk){
+ walk=!!(walk&&current?.view.frames?.length);
  $('tabSearch').setAttribute('aria-pressed',String(!walk));$('tabWalk').setAttribute('aria-pressed',String(walk));
  $('analysis').hidden=walk||!(current||lastStatus?.history48?.length);$('walk').hidden=!walk;
- if(walk)lessonStep(current,sceneIndex);else plot();
+ if(walk)lessonStep(current,sceneIndex);
+ else{
+  if(current?.pending){current.pending=false;current.figStep=-1;sceneIndex=0;prepareExports(current.view)}
+  plot();
+ }
 }
 $('tabWalk').onclick=()=>showTab(true);$('tabSearch').onclick=()=>showTab(false);
 window.addEventListener('resize',plot);
@@ -1888,25 +1973,27 @@ function displayLimits(v){
  for(const item of notes)element($('limitLines'),'li',t(item.zh,item.en));
 }
 function displayReview(v){
- const a=v?.a3,held=a?.eligible===false&&!!a.upper,dual=!!(held&&a.reviewed_upper);
+ const a=v?.a3,held=a?.eligible===false&&!!a.upper,dual=!!(held&&(v.extraReview?.reviewed_upper||a.reviewed_upper));
  $('bounds').classList.toggle('hasCandidate',dual);
  $('candidateMetric').hidden=!dual;
  put('candidateText',t('候选上界','Candidate'));
  put('pendingText',t('待审','Pending'));
  setFraction('candidateValue',dual?a.upper:'');
  put('json',held?t('导出候选证书','Export candidate'):t('导出证书','Export certificate'));
- put('proofLabel',t('导出证明概要','Export proof sketch'));
+ put('proofLabel',current&&activeWalk(current)?.walk?.reviewed===false?t('导出待审概要','Export pending sketch'):t('导出证明概要','Export proof sketch'));
  put('checkpointLabel',t('认证证书','Reviewed proof'));put('reviewLabel',t('审查材料','Review files'));
  $('reviewOut').title=t('候选证书、审查说明及可单独核验的保留证明（如有）','Candidate, review notes and a separately checked retained proof when available');
  $('save').title=held?t('原始候选证书，未获 A3 认证','Original candidate, outside A3 approval'):t('可离线核验的完整证书 · JSON','Certificate for offline verification · JSON');
- put('tabWalk',held&&v.proof?.upper===a.upper?t('候选证明','Candidate proof'):t('图解证明','Walkthrough'));
+ put('tabWalk',t('上界图解证明','Upper bound walkthrough'));
 }
 function result(){
  webStatus(); const v=current.view,review=v.extraReview?.reviewed_upper||v.a3?.reviewed_upper,high=review||v.a3?.upper||v.proof.upper,log=(v.extraReview||v.a3)?.log_power;
  put('upper',review?t('已认证上界','Reviewed upper'):t('候选上界','Candidate bound'));setFraction('hi',high);setFraction('lo',lower(v)||'—');displayLimits(v);
  displayReview(v);
  let notes=[];
+ if(!v.frames?.length)notes.push(t('该上界暂无对应图解，可查看证书。','No diagram is available for this bound. See the certificate.'));
  if(v.a3?.eligible===false&&v.a3?.upper&&!v.reviewArchive)notes.push(t('候选证明未获 A3 认证，可下载 JSON 复核。','Candidate outside A3 approval. Download JSON for review.'));
+ if(v.candidateWalk&&!v.candidateWalk.frames.length)notes.push(t('待审上界暂无对应图解，可查看候选证书。','No pending walkthrough is available. See the candidate certificate.'));
  if(!review)notes.push(t('该上界尚未通过数学审查。','This upper bound is pending mathematical review.'));
  if(review&&log&&log!=='0')notes.push(t('上界含对数因子 ','Upper bound includes ' )+'(log n)^('+log+')');
  put('note',notes.join(' '));if(review&&log&&log!=='0'&&v.boundSource)citeBook('note',v.boundSource);
@@ -1947,11 +2034,11 @@ function translate(){
  $('sfLang').setAttribute('aria-label',t('界面语言','Language'));
  $('modePick').setAttribute('aria-label',t('禁止图','Forbidden graph'));
  put('atlasTitle',t('图谱 · 1,845 类','Atlas · 1,845'));$('atlas').hidden=!app.docs.includes('/atlas');for(const b of $('sfLang').children)b.setAttribute('aria-pressed',String(b.dataset.lang===(en?'en':'zh')));put('book',t('数学基础','Foundations'));put('manual',t('使用手册','Guide'));
- for(const [id,url] of [['book','/book.pdf'],['manual',t('/manual-zh.pdf','/manual.pdf')]]){$(id).hidden=!app.docs.includes(url);$(id).href='https://xliu2022.github.io/SparseFlag/docs/SparseFlag-'+(id==='book'?'V1.0-Foundations':'V1.0.1-UserGuide-'+sfLocale.value)+'.pdf'}
+ for(const [id,url] of [['book','/book.pdf'],['manual',t('/manual-zh.pdf','/manual.pdf')]]){$(id).hidden=!app.docs.includes(url);$(id).href='https://xliu2022.github.io/SparseFlag/docs/SparseFlag-'+(id==='book'?'V1.0-Foundations':'V1.0.2-UserGuide-'+sfLocale.value)+'.pdf'}
  $('g').placeholder=t('图名或 0–1 矩阵','Name or 0–1 matrix');$('presets').replaceChildren();
  simple.forEach(k=>{if(names[k])tile($('presets'),names[k],true)});
  put('settingsText',t('计算设置','Computation settings'));put('dLabel',t('最大阶数 d','Maximum order d'));put('bLabel',t('额外尝试 B','Extra attempts B'));
- put('tabSearch',t('搜索分析','Search'));put('tabWalk',t('图解证明','Walkthrough'));put('json',t('导出证书','Export certificate'));put('proofLabel',t('导出证明概要','Export proof sketch'));
+ put('tabSearch',t('搜索分析','Search'));put('tabWalk',t('上界图解证明','Upper bound walkthrough'));put('json',t('导出证书','Export certificate'));put('proofLabel',t('导出证明概要','Export proof sketch'));
  $('proofOut').title=$('proofOut').hasAttribute('href')?t('英文图文证明概要 · PDF','Illustrated proof sketch · PDF'):t('未能生成 PDF','PDF unavailable');
  $('save').title=t('可离线核验的完整证书 · JSON','Certificate for offline verification · JSON');
  put('lower',t('指数下界','Lower bound'));put('upper',t('指数上界','Upper bound'));
@@ -1983,7 +2070,7 @@ function clearExports(){
 function prepareExports(v){
  clearExports();
  const name=input().replace(/[^A-Za-z0-9_-]/g,'_').slice(0,40)||'graph';
- const stem='SparseFlag-Web-V1.0.1-'+name+'-d'+v.proof.level+(app.live?'-B'+$('b').value:'');
+ const stem='SparseFlag-Web-V1.0.2-'+name+'-d'+v.proof.level+(app.live?'-B'+$('b').value:'');
  const attach=(a,bytes,type,ending)=>{
   a.href=URL.createObjectURL(new Blob([bytes],{type}));
   a.download=stem+ending;a.hidden=false;
@@ -1997,11 +2084,13 @@ function prepareExports(v){
   for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
   attach($('reviewOut'),bytes,'application/zip','-review.zip');
  }
- const reviewStem=v.a3?.eligible===false?'-candidate-sketch.pdf':'-proof-sketch.pdf';
+ const selected=activeWalk(current);
+ put('proofLabel',selected.walk?.reviewed===false?t('导出待审概要','Export pending sketch'):t('导出证明概要','Export proof sketch'));
+ const reviewStem=selected.walk?.reviewed?'-proof-sketch.pdf':'-candidate-sketch.pdf';
 
  const pdf=$('proofOut');
- if(v.proofPDF){
-  const binary=atob(v.proofPDF),bytes=new Uint8Array(binary.length);
+ if(selected.proofPDF){
+  const binary=atob(selected.proofPDF),bytes=new Uint8Array(binary.length);
   for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i);
   attach(pdf,bytes,'application/pdf',reviewStem);
   pdf.title=t('英文图文证明概要 · PDF','Illustrated proof sketch · PDF');
@@ -2011,7 +2100,15 @@ function prepareExports(v){
  $('exports').hidden=false;
 }
 function present(v){
- current={view:v};sceneIndex=v.frames?.at(-1)?.method==='complete'?v.frames.length-1:0;lastStatus=null;chosen=null;
+ const upper=v.extraReview?.reviewed_upper||v.a3?.reviewed_upper||v.a3?.upper||v.proof.upper;
+ const audit=v.extraReview||v.a3;
+ if(!v.walk||v.walk.upper!==upper||v.walk.sha256!==audit.sha256||
+    !v.frames?.every(f=>f.scope==='upper'&&f.target===upper))v.frames=[];
+ const candidate=v.candidateWalk;
+ if(candidate&&(v.a3?.eligible!==false||candidate.walk?.reviewed!==false||
+    candidate.walk.certificate!=='certificate'||candidate.walk.sha256!==v.a3.sha256||
+    candidate.walk.upper!==v.a3.upper||!candidate.frames?.every(f=>f.scope==='upper'&&f.target===v.a3.upper)))delete v.candidateWalk;
+ current={view:v};sceneIndex=0;$('walkSource').open=false;lastStatus=null;chosen=null;
  witness=matchWitness(v);witnessOpen=false;preview(v.proof.rows);
  prepareExports(v);
  result();

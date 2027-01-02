@@ -1,4 +1,4 @@
-"""In-memory adapter for the shared SparseFlag V1.0.1 public worker."""
+"""In-memory adapter for the shared SparseFlag V1.0.2 public worker."""
 import contextlib
 import hashlib
 import io

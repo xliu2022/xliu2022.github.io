@@ -1,4 +1,4 @@
-/* SparseFlag Web V1.0. Only application assets are allowed through this worker. */
+/* SparseFlag Web V1.0.1. Only application assets are allowed through this worker. */
 'use strict';
 let invoke;
 let currentId;
@@ -19,7 +19,8 @@ function runtimeFiles(bundle, base) {
     if (bundle) {
       return new Response(bundle[key], {headers:{'Content-Type':key.endsWith('.wasm') ? 'application/wasm':'application/octet-stream'}});
     }
-    const res = await request(url, {...options, credentials:'omit', referrerPolicy:'no-referrer'});
+    const versioned=(key==='bridge.py'||key==='sparseflag.zip')?url+'?v=1.0.1':url;
+    const res = await request(versioned, {...options, credentials:'omit', referrerPolicy:'no-referrer'});
     if (!res.ok) throw new Error(key+' HTTP '+res.status);
     return res;
   };

@@ -10,7 +10,7 @@ const cycle = (n, offset = 0) => range(n).map(i => [offset+i, offset+(i+1)%n]);
 const prism = n => [...cycle(n), ...cycle(n,n), ...range(n).map(i => [i,n+i])];
 const square = [[-108,-44],[40,-44],[40,104],[-108,104]];
 
-// The record IDs and exponents refer to the V1.0 atlas. Positions are drawing coordinates.
+// The record IDs and exponents refer to the V1.0.1 atlas. Positions are drawing coordinates.
 const examples = [
   {id:597, input:'Q3', en:'Cube Q₃', zh:'立方体 Q₃', lower:'3/2', upper:'8/5',
    vertices:[...square, ...square.map(([x,y]) => [x+68,y-60])], edges:prism(4)},
@@ -19,7 +19,7 @@ const examples = [
   {id:35, input:'K3,3', en:'K₃,₃', zh:'K₃,₃', lower:'5/3', upper:'5/3',
    vertices:[[-102,-99],[-102,0],[-102,99],[102,-99],[102,0],[102,99]],
    edges:range(3).flatMap(i => range(3).map(j => [i,3+j]))},
-  {id:5, input:'1100/0110/0011/1001', en:'Octagon C₈', zh:'八边形 C₈', lower:'8/7', upper:'5/4',
+  {id:5, input:'1100/0110/0011/1001', en:'Octagon C₈', zh:'八边形 C₈', lower:'6/5', upper:'5/4',
    vertices:ring(8,111,Math.PI/8), edges:cycle(8)}
 ];
 

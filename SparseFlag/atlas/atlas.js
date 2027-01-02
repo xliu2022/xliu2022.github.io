@@ -133,7 +133,7 @@ function coords(r){
  return r.pos=layouts[r.m];
 }
 function isLit(r,i,j){
- if(r.kind==='C4'||r.kind==='C6'){
+ if(r.kind==='C4'||r.kind==='C6'||r.kind==='cycle'){
   const s=r.v.indexOf(i),t=r.v.indexOf(j);
   return s>=0&&t>=0&&[1,r.v.length-1].includes(Math.abs(s-t));
  }
@@ -266,6 +266,7 @@ function refs(r){
  }).join('');
 }
 function lowerText(r){
+ if(r.kind==='cycle')return 'C'+String(r.v.length).replace(/[0-9]/g,n=>'₀₁₂₃₄₅₆₇₈₉'[n])+' · '+tr(r.cycleRef.zh,r.cycleRef.en);
  if(r.kind==='alteration'){
   const a=r.v.length,b=r.edges.filter(([i,j])=>isLit(r,i,j)).length;
   return tr('随机图删边构造','Random graph with edge deletion')+' · 2 − ('+a+' − 2)/('+b+' − 1) = '+r.lo;
@@ -295,7 +296,8 @@ function openRow(r,mode='net'){
     s+='<button data-how="'+v+'">'+tr(zh,en)+'</button>';
  }
  s+='</div><div id="large" class="big"></div><div class="read" id="figcaption"></div><div class="actions"><button class="plain" id="copy">'+icon('copy',16)+tr('复制矩阵','Copy matrix')+'</button><button id="saveFig" class="plain">'+icon('download',16)+tr('保存图形','Save graph')+'</button><button id="share" class="plain">'+tr('复制链接','Copy link')+'</button></div>';
- s+='<div class="read">'+tr('在桌面版的“禁止图”中粘贴矩阵，即可重新求解。','To run a new search, paste the matrix into the Forbidden graph field in the desktop app.')+'</div></div>';
+ const solveURL='../web/?lang='+sfLocale.value+'#graph='+encodeURIComponent(r.m)+'&d=14&B=100';
+ s+='<div class="read"><a class="link" href="'+esc(solveURL)+'" target="_blank" rel="noopener">'+tr('用 Web 版打开这张图','Open this graph in SparseFlag Web')+' ↗</a></div></div>';
  s+='<div class="proof '+r.cls+'"><div class="summaryBounds"><div class="split">'+pill(r)+'<span class="badge">#'+r.n+'</span></div>'+eq(r);
  if(r.logf)s+='<p>∗ '+tr('原上界含有 ','The edge bound includes ')+'(log n)<sup>'+esc(r.log)+'</sup>'+tr('。引用边数估计时请保留这个因子。','. Keep this factor when citing the edge bound.')+'</p>';
  s+='</div>';
@@ -305,6 +307,7 @@ function openRow(r,mode='net'){
   const reference=tr('定理 41.1','Theorem 41.1');
   s+='<div class="read">'+(online?'<a target="_blank" rel="noopener" href="'+book+'#page=233">'+reference+'</a>':reference+tr(' · 第 229 页',' · p. 229'))+'</div>';
  }
+ if(r.cycleRef)s+='<div class="read"><a href="https://arxiv.org/abs/'+esc(r.cycleRef.arxiv)+'" target="_blank" rel="noopener noreferrer">'+esc(r.cycleRef.reference)+'</a></div>';
  s+='<h3>'+tr('证明出处','Proof references')+'</h3>';
  if(r.cite)s+='<p class="read">'+esc(tr(citeZh(r.cite),r.cite))+'</p>';
  if(r.refs||r.theorem)s+='<div class="read">'+tr('《数学基础》','Mathematical Foundations of SparseFlag')+
@@ -324,7 +327,7 @@ function about(){
   [['默认排序','Default order'],
    ['前 '+fav.length+' 张为精选图，其余按证明索引序号排列。','The '+fav.length+' featured graphs appear first. The remaining classes follow the proof index.']],
   [['上下界的来源','Sources of the bounds'],
-   ['每类选取《数学基础》证明索引中已核验的最小上界。下界由程序对这张图单独核验。星号表示边数估计含对数因子。点击图形可查看下界子图和证明出处。','Each class uses the smallest verified upper bound in the proof index of Mathematical Foundations of SparseFlag. SparseFlag checks the lower bound separately. An asterisk marks an edge bound with a logarithmic factor. Select a graph to see its lower-bound subgraph and proof references.']]
+   ['上界取自 V1.0.1 对图谱矩阵的复算（d = 14，B = 100），并通过 A3 核验。下界单独核对子图和所引构造。星号表示边数估计含对数因子。点击图形可查看下界子图和证明出处。','Each upper bound passed A3 review on the displayed matrix at d = 14 and B = 100. Lower bounds use separate subgraph checks and cited constructions. An asterisk marks an edge bound with a logarithmic factor. Select a graph to see its lower-bound subgraph and proof references.']]
  ];
  const content=topics.map(([h,p])=>'<h3>'+tr(...h)+'</h3><p>'+tr(...p)+'</p>').join('');
  const reading=online?'<p><a href="'+book+'" target="_blank" rel="noopener">'+tr('阅读《数学基础》','Read Mathematical Foundations of SparseFlag')+'</a> · CC BY 4.0</p>':'';
@@ -351,7 +354,7 @@ modal.onclick=async e=>{
  if(t.dataset.how||t.id==='linkLower'){
   how=t.dataset.how||'lower';drawBig();if(t.id==='linkLower')$('large').scrollIntoView({block:'nearest'});return
  }
- if(t.id==='saveFig')save(plot(selected,how),'image/svg+xml','SparseFlag-V1.0-'+selected.n+'-'+how+'.svg');
+ if(t.id==='saveFig')save(plot(selected,how),'image/svg+xml','SparseFlag-V1.0.1-'+selected.n+'-'+how+'.svg');
  if(t.id==='share'){
    const url=new URL('./',location.href);
    url.searchParams.set('record',selected.n);

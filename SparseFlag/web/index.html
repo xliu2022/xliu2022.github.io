@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SparseFlag Web V1.0</title><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#14344c">
+<title>SparseFlag Web V1.0.1</title><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#14344c">
 <style>
 :root{--ink:#142f47;--t:#007864;--l:#dbe5eb;--g:#576f80;--gold:#b65a18;color:var(--ink);background:#f3f7f9;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif}
 *{box-sizing:border-box}body,h1,h2,p,figure{margin:0}a{color:var(--t);text-decoration:none}a:hover{text-decoration:underline}
@@ -34,7 +34,7 @@ aside{padding:21px 21px 14px}h1{font-size:17px;font-weight:670}aside small{font-
 #switch{display:flex;gap:25px;border-bottom:1px solid var(--l);padding:0 26px}#switch button{border:0;border-radius:0;background:none;font-size:16px;color:var(--g);padding:16px 3px 13px;border-bottom:3px solid transparent}
 #switch button[aria-pressed=true]{border-color:var(--t);color:var(--t)}
 #analysis{padding:22px 26px 16px}#legend,.key{display:flex;align-items:center;gap:22px;flex-wrap:wrap;color:#375568;font-size:14px}
-#legend span,.key small{display:inline-flex;align-items:center;gap:7px}.key small{font-size:13px}i{display:inline-block;width:22px;border-top:3px solid var(--t)}.ref i{border-top:2px dashed var(--gold)}
+#legend span,.key small{display:inline-flex;align-items:center;gap:7px}.key small{font-size:13px}#legend i,.key i{display:inline-block;width:22px;border-top:3px solid var(--t)}.ref i{border-top:2px dashed var(--gold)}
 #chart{margin:6px 0 0}#chart svg{display:block;width:100%;overflow:visible}#chart text{user-select:none}
 #readout{font-variant-numeric:tabular-nums;font-size:14px;color:var(--t);text-align:center;min-height:22px}#readout:empty{display:none}
 #walk{padding:22px 26px}#steps,#figMode403,.key{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}
@@ -159,6 +159,17 @@ footer{justify-content:flex-start;gap:8px 12px;text-align:left;align-items:basel
  #bounds.hasCandidate{gap:9px;padding:13px}
  #candidateLabel small{display:none}
 }
+#bounds .metric{container-type:inline-size}
+#bounds .metric b{white-space:nowrap;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#bounds .metric b.bigRatio{display:inline-grid;grid-template-columns:max-content;align-items:center;text-align:center;font-size:min(30px,var(--fit,26px));letter-spacing:0;line-height:1.06;max-width:100%;vertical-align:middle}
+.bigRatio i{font-style:normal;position:relative}.bigRatio i:first-child{border-bottom:.069em solid currentColor;padding:0 .1em .07em}.bigRatio i:last-child{padding-top:.07em}
+.bigRatio .fractionSep{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+.approx101{display:inline-block;vertical-align:middle;white-space:nowrap;letter-spacing:0;font-variant-numeric:tabular-nums;margin:6px 0 0 10px;font-size:15px;color:#c8dbe6}
+@container(max-width:245px){.approx101{display:block;text-align:left;margin-left:0;font-size:13px}}
+#limitBox{font-size:13px;color:#5c7285;margin:4px 0 5px;border-top:1px solid #e4edf0;padding-top:12px}
+#limitBox summary{cursor:pointer;width:fit-content}#limitLines{margin:7px 0 2px;padding-left:1.5em;line-height:1.7}
+#limitBox[hidden],#bounds b[hidden],.approx101[hidden]{display:none}
+#readout{overflow-wrap:anywhere}
 
 /* Web-only controls. The main graph and the plots come from the public workbench. */
 #localState{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:7px;color:#507082;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -194,37 +205,14 @@ footer{justify-content:flex-start;gap:8px 12px;text-align:left;align-items:basel
  #localState{font-size:11.5px}#switch button{font-size:14px;padding-left:0;padding-right:0}
 }
 @media(max-width:389px){#localState{font-size:11px}#switch{column-gap:10px}#switch button{font-size:13px}}
-
-
-a.brand, a.brand:hover { color:var(--ink); text-decoration:none }
-@media(max-width:580px) {
- #g, #d, #b, #lookup { font-size:16px }
- #presets button, #go, #exports a { min-height:44px }
- #modePick button, #sfLang button, #previewHead button, #witToggle { min-height:32px }
- #bounds .metric { align-self:start }
- #bounds .metric:has(#loTop) { display:flex; flex-direction:column; align-items:flex-start }
- #bounds #loTop, #bounds.hasCandidate #loTop { display:contents }
- #bounds #lower, #bounds #candidateLabel { display:flex; align-items:center; min-height:24px }
- #bounds #witToggle, #bounds.hasCandidate #witToggle { order:2; max-width:100%; margin:7px 0 0; white-space:normal; overflow-wrap:anywhere; justify-content:center; line-height:1.2 }
- #bounds.hasCandidate #exports a { overflow-wrap:anywhere }
- #bounds #lo { margin-top:5px }
- #switch { flex-wrap:wrap; row-gap:0 }
-}
-@media(max-width:365px) {
- #bounds.hasCandidate .metric > span, #bounds.hasCandidate #lower { min-height:29px }
- #bounds.hasCandidate { column-gap:5px; padding-inline:10px }
- #bounds.hasCandidate .metric+.metric { padding-left:6px }
- #bounds.hasCandidate .metric b { font-size:clamp(21px,7.2vw,25px) }
- #bounds.hasCandidate #witToggle { padding-inline:3px }
-}
 </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzOSIgaGVpZ2h0PSIzOSIgdmlld0JveD0iMCAwIDQyIDQyIiBhcmlhLWxhYmVsPSJR4oKDIiByb2xlPSJpbWciIGNsYXNzPSJjdWJlNDgiPgo8ZyBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMDUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBkPSJNMTYgNUgzN1YyNkgxNlpNMTYgNSA1IDE2TTM3IDUgMjYgMTZNMzcgMjYgMjYgMzdNMTYgMjYgNSAzNyIgc3Ryb2tlPSIjMGE5ODg3Ii8+CjxwYXRoIGQ9Ik01IDE2SDI2VjM3SDVaIiBzdHJva2U9IiMxNDM4NGYiLz48L2c+CjxnIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iLjkiPgo8ZyBmaWxsPSIjMTEzNzUwIj48Y2lyY2xlIGN4PSI1IiBjeT0iMTYiIHI9IjMuNCIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMzciIHI9IjMuNCIvPjxjaXJjbGUgY3g9IjM3IiBjeT0iNSIgcj0iMy40Ii8+PGNpcmNsZSBjeD0iMTYiIGN5PSIyNiIgcj0iMy40Ii8+PC9nPgo8ZyBmaWxsPSIjMDA4ZDc5Ij48Y2lyY2xlIGN4PSIyNiIgY3k9IjE2IiByPSIzLjQiLz48Y2lyY2xlIGN4PSI1IiBjeT0iMzciIHI9IjMuNCIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iNSIgcj0iMy40Ii8+PGNpcmNsZSBjeD0iMzciIGN5PSIyNiIgcj0iMy40Ii8+PC9nPjwvZz48L3N2Zz4=">
-<header><div class="wrap"><a class="brand" id="projectHome" href="../"><svg width="39" height="39" viewBox="0 0 42 42" aria-label="Q₃" role="img" class="cube48">
+<header><div class="wrap"><a class="brand" id="projectHome" href="https://xliu2022.github.io/SparseFlag/"><svg width="39" height="39" viewBox="0 0 42 42" aria-label="Q₃" role="img" class="cube48">
 <g fill="none" stroke-width="2.05" stroke-linejoin="round">
 <path d="M16 5H37V26H16ZM16 5 5 16M37 5 26 16M37 26 26 37M16 26 5 37" stroke="#0a9887"/>
 <path d="M5 16H26V37H5Z" stroke="#14384f"/></g>
 <g stroke="white" stroke-width=".9">
 <g fill="#113750"><circle cx="5" cy="16" r="3.4"/><circle cx="26" cy="37" r="3.4"/><circle cx="37" cy="5" r="3.4"/><circle cx="16" cy="26" r="3.4"/></g>
-<g fill="#008d79"><circle cx="26" cy="16" r="3.4"/><circle cx="5" cy="37" r="3.4"/><circle cx="16" cy="5" r="3.4"/><circle cx="37" cy="26" r="3.4"/></g></g></svg> SparseFlag <small>Web V1.0</small></a>
+<g fill="#008d79"><circle cx="26" cy="16" r="3.4"/><circle cx="5" cy="37" r="3.4"/><circle cx="16" cy="5" r="3.4"/><circle cx="37" cy="26" r="3.4"/></g></g></svg> SparseFlag <small>Web V1.0.1</small></a>
 <nav class="links"><a id="atlas" href="https://xliu2022.github.io/SparseFlag/atlas/" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 2h6v5H1zM11 2h6v5h-6zM1 11h6v5H1zM11 11h6v5h-6z"/></svg><span id="atlasTitle"></span></a><a id="manual" target="_blank" rel="noopener noreferrer"></a><a id="book" target="_blank" rel="noopener noreferrer"></a><div id="sfLang" role="group" aria-label="界面语言 / Language"><button type="button" lang="zh-CN" aria-pressed="true" data-lang="zh">中文</button><button type="button" lang="en" aria-pressed="false" data-lang="en">English</button></div></nav></div></header>
 <main><aside class="card">
 <div id="form"><div id="controls">
@@ -242,6 +230,7 @@ a.brand, a.brand:hover { color:var(--ink); text-decoration:none }
 <div id="exports" hidden>
 <a id="proofOut" hidden><span id="proofLabel"></span><small>PDF</small></a>
 <a id="save" hidden><span id="json"></span><small>JSON</small></a>
+<a id="checkpointOut" hidden><span id="checkpointLabel"></span><small>JSON</small></a>
 <a id="reviewOut" hidden><span id="reviewLabel"></span><small>ZIP</small></a>
 </div></div>
 <div id="why" hidden><div aria-live="polite"><strong id="whyTitle"></strong><span id="whyLink"></span><span id="whyData"></span><p id="whyText"></p><p id="whyEq"></p></div></div>
@@ -252,6 +241,7 @@ a.brand, a.brand:hover { color:var(--ink); text-decoration:none }
 <div id="analysis" hidden>
 <div id="legend"><span><i></i><span id="keyUpper"></span></span><span class="ref" id="lowerKey"><i></i><span id="keyLower"></span></span></div>
 <div id="chart"></div><div id="readout" aria-live="polite"></div>
+<details id="limitBox" hidden><summary id="limitLabel"></summary><ul id="limitLines"></ul></details>
 </div>
 <div id="walk" hidden><nav id="steps"></nav><div id="lesson"><figure><div id="figMode403"></div><div id="sceneGraph"></div><div class="key" id="sceneKey"></div><div id="sceneDetail"></div></figure>
 <article><p id="idea"></p><div id="law"><strong id="rule"></strong><span id="ruleLinks"></span><p id="reason"></p><div id="math"></div></div></article></div></div>
@@ -259,12 +249,12 @@ a.brand, a.brand:hover { color:var(--ink); text-decoration:none }
 <footer><div>© 2027 Xizhi Liu　·　<span id="license"></span> CC BY 4.0</div><button type="button" id="licenses"></button></footer>
 <dialog id="webNotices"><form method="dialog" class="row"><strong>Open-source licenses</strong><button aria-label="Close">×</button></form><pre>notices/README.md
 
-SparseFlag Web V1.0 · Third-party notices
+SparseFlag Web V1.0.1 · Third-party notices
 
-SparseFlag V1.0 and its web interface © 2027 Xizhi Liu, MIT.
+SparseFlag V1.0.1 and its web interface © 2027 Xizhi Liu, MIT.
 Documentation is licensed under CC BY 4.0.
-The archive in site/sparseflag.zip is taken from the public v1.0 tag.
-https://github.com/XLIU2022/SparseFlag/tree/7342c15bf05329bc864f7ee006502a886f9f1d8d
+The archive in site/sparseflag.zip is the solver from the public V1.0.1 Python package.
+https://github.com/XLIU2022/SparseFlag/tree/v1.0.1
 
 Pyodide 314.0.8 · unmodified JavaScript, WebAssembly, Python standard library and lock file.
 The source code of the MPL-covered files is available from
@@ -1122,7 +1112,7 @@ flag will run closure compiler from third_party/).
 <dialog id="gallery" aria-labelledby="galleryTitle"><div class="row"><h2 id="galleryTitle"></h2><input id="lookup" type="search"><button id="close">×</button></div><div id="tiles"></div><p id="empty" hidden></p></dialog>
 
 <script>
-/* SparseFlag Web V1.0 | main-thread interface to the local solver. */
+/* SparseFlag Web V1.0.1 | main-thread interface to the local solver. */
 'use strict';
 class SFWebEngine {
   constructor(stage=()=>{}) {
@@ -1154,11 +1144,11 @@ class SFWebEngine {
             this.temp=script=URL.createObjectURL(new Blob([bundle['worker.js']],{type:'text/javascript'}));
             delete bundle['worker.js'];
           } else {
-            if(location.protocol==='file:') throw new Error('Open SparseFlag-Web-V1.0.html');
+            if(location.protocol==='file:') throw new Error('Open SparseFlag-Web-V1.0.1.html');
             root=new URL('./',location.href).href;
-            script=new URL('worker.js',root).href;
+            script=new URL('worker.js?v=1.0.1',root).href;
           }
-          const w=this.worker=new Worker(script,{type:'module', name:'SparseFlag Web V1.0'});
+          const w=this.worker=new Worker(script,{type:'module', name:'SparseFlag Web V1.0.1'});
           w.onerror=e=>{if(w===this.worker)this.stop(new Error(e.message||'Unable to initialize worker'))};
           w.onmessageerror=()=>{if(w===this.worker)this.stop(new Error('Worker message failed'))};
           w.onmessage=({data:r})=>{
@@ -1215,8 +1205,7 @@ const sfLocale = (()=>{
  const query=new URLSearchParams(location.search).get('lang');
  function read(){try{return localStorage.getItem(key)}catch{return null}}
  function save(value){try{localStorage.setItem(key,value)}catch{}}
- const saved=read();
- let active=valid(query)?query:valid(saved)?saved:/^zh/i.test(navigator.language)?'zh':'en';
+ const saved=read();let active=valid(query)?query:valid(saved)?saved:/^zh/i.test(navigator.language)?'zh':'en';
  let update=()=>{}, channel;
  try{if(location.protocol!=='file:')channel=new BroadcastChannel(key)}catch{}
  function apply(lang){
@@ -1301,7 +1290,7 @@ function graph41(parent,rows,scene=null,detail=null){
     }
 }
 function diagram403(doc,index){
-    const stage=doc.view.frames[index], model=doc.view.model;
+    const stage=doc.view.frames[index], model=stage.method==='complete'?null:doc.view.model;
     const parent=$('sceneGraph'),key=$('sceneKey'),extra=$('sceneDetail'),switches=$('figMode403');
     const tr=tr41;
     const prism=model?.kind==='prism';
@@ -1670,16 +1659,16 @@ function matchWitness(v){
  if(!lo)return null;
  if(!raw||lo!==raw.lower||raw.rows.join('/')!==r.join('/'))return v.a3?.reviewed_exact===lo?{kind:'exact',lower:lo}:null;
  const hits=raw.witnesses.filter(w=>w.lower===lo),h=r.length;
- const w=hits.find(w=>['C4','C6','K33'].includes(w.kind))||hits.find(w=>w.kind==='alteration')||hits[0];
+ const w=hits.find(w=>['C4','C6','K33','cycle'].includes(w.kind))||hits.find(w=>w.kind==='alteration')||hits[0];
  if(!w)return null;
- const focus=w.vertices||[],cycle=w.kind==='C4'||w.kind==='C6',highlights=[];
+ const focus=w.vertices||[],cycle=w.kind==='C4'||w.kind==='C6'||w.kind==='cycle',highlights=[];
  if(!focus.length)return w.kind==='linear'?w:null;
  if(new Set(focus).size!==focus.length||focus.some(k=>k<0||k>=h+r[0].length))return null;
  for(const i of focus)if(i<h)for(const j of focus)if(j>=h&&r[i][j-h]==='1'){
   const d=Math.abs(focus.indexOf(i)-focus.indexOf(j));
   if(!cycle||d===1||d===focus.length-1)highlights.push([i,j]);
  }
- if(highlights.length!==({C4:4,C6:6,K33:9,alteration:w.edges})[w.kind])return null;
+ if(highlights.length!==({C4:4,C6:6,K33:9,cycle:focus.length,alteration:w.edges})[w.kind])return null;
  return {...w,focus,highlights};
 }
 function citeBook(target,ref){
@@ -1705,7 +1694,12 @@ function showWitness(){
  $('why').hidden=!active||!!short;
  put('whyEq','');put('whyLink','');put('whyData','');put('whyTitle','');put('whyText','');
  if($('why').hidden)return;
- if(w.kind==='alteration'){
+ if(w.kind==='cycle'){
+  const label='C'+String(w.focus.length).replace(/[0-9]/g,n=>'₀₁₂₃₄₅₆₇₈₉'[n]);
+  put('whyTitle',label+' · '+t(w.zh,w.en));
+  const ref=element($('whyLink'),'a',w.reference);
+  ref.className='bookLink';ref.href='https://arxiv.org/abs/'+w.arxiv;ref.target='_blank';ref.rel='noopener noreferrer';
+ }else if(w.kind==='alteration'){
   const v=w.focus.length,e=w.edges;
   put('whyTitle',t('随机图删边构造','Random graph with edge deletion'));
   citeBook('whyLink',current.view.lowerSource);
@@ -1815,12 +1809,13 @@ function lower(v){
 }
 function plot(){
  const target=$('chart');if(!target.clientWidth)return;
- const hist=current?.view.proof.history||lastStatus?.history48,low=current?lower(current.view):lastStatus?.lower48?.lower;
+ const hist=current?.view.search?.history||current?.view.proof.history||lastStatus?.history48,low=current?lower(current.view):lastStatus?.lower48?.lower;
  if(!hist?.length)return;
- put('keyUpper',t('候选上界','Candidate upper bound'));$('lowerKey').hidden=!low;put('keyLower',t('参考下界 ','Lower bound ')+(low||''));
+ const series=current?.view.a3?.eligible?t('搜索上界','Search upper bound'):t('候选上界','Candidate upper bound');
+ put('keyUpper',series);$('lowerKey').hidden=!low;put('keyLower',t('参考下界 ','Lower bound ')+(low||''));
  target.replaceChildren();put('readout','');
  const W=Math.max(275,target.clientWidth),H=Math.max(222,Math.min(325,W*.445)),l=W<431?36:48,r=W-24,b=H-36,top=38;
- const x=i=>hist.length===1?(l+r)/2:l+i*(r-l)/(hist.length-1),y=v=>b-(num(v)-1)*(b-top);
+ const x=i=>hist.length===1?(l+r)/2:l+(hist[i].level-hist[0].level)*(r-l)/(hist[hist.length-1].level-hist[0].level),y=v=>b-(num(v)-1)*(b-top);
  const svg=shape(target,'svg',{viewBox:'0 0 '+W+' '+H,role:'group','aria-label':t('各阶上界','Bounds by order')});
  const text=(a,c,s,attrs={})=>shape(svg,'text',{x:a,y:c,'text-anchor':'middle','font-size':13,fill:'#627888',...attrs},s);
  for(const v of [1,1.25,1.5,1.75,2]){
@@ -1828,7 +1823,8 @@ function plot(){
   text(l-9,y(v)+4,v,{'text-anchor':'end'});
  }
  const gap=Math.max(1,Math.ceil((hist.length-1)*28/(r-l)));
- hist.forEach((h,i)=>{if(i===hist.length-1||i%gap===0&&(i===0||hist.length-1-i>=gap))text(x(i),b+24,h.level)});
+ let tick=-100;
+ hist.forEach((h,i)=>{if(i===hist.length-1||(x(i)-tick>30&&r-x(i)>32)){text(x(i),b+24,h.level);tick=x(i)}});
  text(r+17,b+24,'d',{'font-style':'italic',fill:'#193d51','font-size':15});
  shape(svg,'polyline',{points:hist.map((h,i)=>[x(i),y(h.upper)].join(',')).join(' '),fill:'none',stroke:'#00836d','stroke-linejoin':'round','stroke-width':3.6});
  if(low)shape(svg,'line',{x1:l,y1:y(low),x2:r,y2:y(low),stroke:'#e08232','stroke-width':2.3,'stroke-dasharray':'7 6'});
@@ -1837,12 +1833,14 @@ function plot(){
  const focus=i=>{
   const h=hist[i];if(!h){put('readout','');selected.setAttribute('visibility','hidden');return}
   selected.setAttribute('cx',x(i));selected.setAttribute('cy',y(h.upper));selected.setAttribute('visibility','visible');
-  put('readout','d = '+h.level+'　·　'+t('候选上界 ','Candidate upper bound ')+h.upper);
+  put('readout','d = '+h.level+'　·　'+series+' '+h.upper);
  };
  hist.forEach((h,i)=>{
   const X=x(i),Y=y(h.upper),changed=!i||h.upper!==hist[i-1].upper;
   if(changed&&(X-last>47||Math.abs(Y-lastY)>29)){
-   text(X,Y-15,h.upper,{fill:'#006b59','font-size':15,'font-weight':650,stroke:'white','stroke-width':4,'paint-order':'stroke'});
+   const lab=h.upper.length>9?'≈'+num(h.upper).toFixed(5):h.upper;
+   const margin=4.7*lab.length;
+   text(Math.min(W-margin-4,Math.max(margin+4,X)),Y-15,lab,{fill:'#006b59','font-size':15,'font-weight':650,stroke:'white','stroke-width':4,'paint-order':'stroke'});
    last=X;lastY=Y;
   }
   const rad=Math.min(5,Math.max(1,(r-l)/hist.length*.2));
@@ -1862,23 +1860,50 @@ function showTab(walk){
 $('tabWalk').onclick=()=>showTab(true);$('tabSearch').onclick=()=>showTab(false);
 window.addEventListener('resize',plot);
 function message(s,error=false){put('msg',s);$('msg').hidden=!s;$('msg').classList.toggle('error',error)}
+function setFraction(id,value){
+ const el=$(id),label=String(value||'—'),parts=label.split('/');
+ el.nextElementSibling?.classList.contains('approx101')&&el.nextElementSibling.remove();
+ el.classList.remove('bigRatio');el.removeAttribute('title');el.removeAttribute('aria-label');
+ el.style.removeProperty('--fit');el.style.removeProperty('font-size');
+ el.textContent=label;
+ if(parts.length!==2)return;
+ if(label.length<8){
+  el.style.fontSize='min('+Math.round(146/label.length)+'cqi, 41px, 6vw)';
+  return;
+ }
+ el.classList.add('bigRatio');
+ el.style.setProperty('--fit',Math.floor(145/Math.max(...parts.map(t=>t.length)))+'cqi');
+ el.setAttribute('aria-label',label);el.title=label;
+ const n=document.createElement('i'),d=document.createElement('i'),bar=document.createElement('i');
+ n.textContent=parts[0];d.textContent=parts[1];bar.className='fractionSep';bar.textContent='/';
+ el.replaceChildren(n,bar,d);
+ const sub=document.createElement('small');sub.className='approx101';
+ sub.textContent='≈ '+num(label).toFixed(6);el.after(sub);
+}
+function displayLimits(v){
+ const notes=v?.limits101||[];
+ $('limitBox').hidden=!notes.length;
+ put('limitLabel',t('本次搜索限制','Search limits')+' · '+notes.length);
+ $('limitLines').replaceChildren();
+ for(const item of notes)element($('limitLines'),'li',t(item.zh,item.en));
+}
 function displayReview(v){
  const a=v?.a3,held=a?.eligible===false&&!!a.upper,dual=!!(held&&a.reviewed_upper);
  $('bounds').classList.toggle('hasCandidate',dual);
  $('candidateMetric').hidden=!dual;
  put('candidateText',t('候选上界','Candidate'));
  put('pendingText',t('待审','Pending'));
- put('candidateValue',dual?a.upper:'');
+ setFraction('candidateValue',dual?a.upper:'');
  put('json',held?t('导出候选证书','Export candidate'):t('导出证书','Export certificate'));
  put('proofLabel',t('导出证明概要','Export proof sketch'));
- put('reviewLabel',t('审查材料','Review files'));
+ put('checkpointLabel',t('认证证书','Reviewed proof'));put('reviewLabel',t('审查材料','Review files'));
  $('reviewOut').title=t('候选证书、审查说明及可单独核验的保留证明（如有）','Candidate, review notes and a separately checked retained proof when available');
  $('save').title=held?t('原始候选证书，未获 A3 认证','Original candidate, outside A3 approval'):t('可离线核验的完整证书 · JSON','Certificate for offline verification · JSON');
  put('tabWalk',held&&v.proof?.upper===a.upper?t('候选证明','Candidate proof'):t('图解证明','Walkthrough'));
 }
 function result(){
- webStatus(); const v=current.view,review=v.a3?.reviewed_upper,high=review||v.proof.upper,log=v.a3?.log_power;
- put('upper',review?t('已认证上界','Reviewed upper'):t('候选上界','Candidate bound'));put('hi',high);put('lo',lower(v)||'—');
+ webStatus(); const v=current.view,review=v.extraReview?.reviewed_upper||v.a3?.reviewed_upper,high=review||v.a3?.upper||v.proof.upper,log=(v.extraReview||v.a3)?.log_power;
+ put('upper',review?t('已认证上界','Reviewed upper'):t('候选上界','Candidate bound'));setFraction('hi',high);setFraction('lo',lower(v)||'—');displayLimits(v);
  displayReview(v);
  let notes=[];
  if(v.a3?.eligible===false&&v.a3?.upper&&!v.reviewArchive)notes.push(t('候选证明未获 A3 认证，可下载 JSON 复核。','Candidate outside A3 approval. Download JSON for review.'));
@@ -1898,9 +1923,9 @@ function lock(value){
 }
 function progress(job){
  lastStatus=job;
- const pts=job.trace48?.points||[],best=pts[pts.length-1]?.upper;
- if(job.lower48?.lower)put('lo',job.lower48.lower);
- if(best){put('upper',t('候选上界','Candidate bound'));put('hi',best)}
+ const pts=job.trace48?.points||[],best=job.history48?.at(-1)?.upper||pts[pts.length-1]?.upper;
+ if(job.lower48?.lower)setFraction('lo',job.lower48.lower);
+ if(best){put('upper',t('候选上界','Candidate bound'));setFraction('hi',best)}
  message(job.stage==='核验证书'?t('正在核验证书…','Checking certificate…'):job.tried!=null?t('额外搜索 ','Additional search ')+job.tried+' / '+job.budget:t('正在求解…','Solving…'));
  showTab(false);
 }
@@ -1908,7 +1933,7 @@ function reset(){
  webMs=null;
  current=null;lastStatus=null;sceneIndex=0;chosen=null;witness=null;witnessOpen=false;preview(viewRows);
  clearExports();$('note').hidden=true;$('tabWalk').disabled=true;$('tabWalk').hidden=false;
- put('hi','—');put('lo','—');put('upper',t('指数上界','Upper bound'));
+ displayLimits(null);$('limitBox').open=false;setFraction('hi','—');setFraction('lo','—');put('upper',t('指数上界','Upper bound'));
  $('chart').replaceChildren();put('readout','');showTab(false);message('');webStatus();
 }
 function translate(){
@@ -1916,13 +1941,13 @@ function translate(){
  put('graphTitle',t('禁止图','Forbidden graph'));put('examplesText',t('选择示例','Examples'));put('galleryTitle',t('选择示例','Examples'));
  $('lookup').placeholder=t('搜索图名或编号','Graph name or ID');$('lookup').setAttribute('aria-label',$('lookup').placeholder);
  $('close').setAttribute('aria-label',t('关闭','Close'));put('empty',t('没有找到匹配的图。','No matching graph.'));
- $('projectHome').href='../?lang='+sfLocale.value;
+ $('projectHome').href='https://xliu2022.github.io/SparseFlag/?lang='+sfLocale.value;
  $('projectHome').title=t('返回 SparseFlag 项目主页','Back to the SparseFlag project');
  $('atlas').href='https://xliu2022.github.io/SparseFlag/atlas/?lang='+sfLocale.value;
  $('sfLang').setAttribute('aria-label',t('界面语言','Language'));
  $('modePick').setAttribute('aria-label',t('禁止图','Forbidden graph'));
  put('atlasTitle',t('图谱 · 1,845 类','Atlas · 1,845'));$('atlas').hidden=!app.docs.includes('/atlas');for(const b of $('sfLang').children)b.setAttribute('aria-pressed',String(b.dataset.lang===(en?'en':'zh')));put('book',t('数学基础','Foundations'));put('manual',t('使用手册','Guide'));
- for(const [id,url] of [['book','/book.pdf'],['manual',t('/manual-zh.pdf','/manual.pdf')]]){$(id).hidden=!app.docs.includes(url);$(id).href='https://xliu2022.github.io/SparseFlag/docs/SparseFlag-V1.0-'+(id==='book'?'Foundations':'UserGuide-'+sfLocale.value)+'.pdf'}
+ for(const [id,url] of [['book','/book.pdf'],['manual',t('/manual-zh.pdf','/manual.pdf')]]){$(id).hidden=!app.docs.includes(url);$(id).href='https://xliu2022.github.io/SparseFlag/docs/SparseFlag-'+(id==='book'?'V1.0-Foundations':'V1.0.1-UserGuide-'+sfLocale.value)+'.pdf'}
  $('g').placeholder=t('图名或 0–1 矩阵','Name or 0–1 matrix');$('presets').replaceChildren();
  simple.forEach(k=>{if(names[k])tile($('presets'),names[k],true)});
  put('settingsText',t('计算设置','Computation settings'));put('dLabel',t('最大阶数 d','Maximum order d'));put('bLabel',t('额外尝试 B','Extra attempts B'));
@@ -1949,7 +1974,7 @@ function changeInput(remember=true){
 function clearExports(){
  $('exports').hidden=true;
  displayReview(null);
- for(const a of [$('save'),$('proofOut'),$('reviewOut')]){
+ for(const a of [$('save'),$('proofOut'),$('reviewOut'),$('checkpointOut')]){
   if(a.hasAttribute('href'))URL.revokeObjectURL(a.href);
   for(const name of ['href','download','aria-disabled'])a.removeAttribute(name);
   a.hidden=true;
@@ -1958,13 +1983,15 @@ function clearExports(){
 function prepareExports(v){
  clearExports();
  const name=input().replace(/[^A-Za-z0-9_-]/g,'_').slice(0,40)||'graph';
- const stem='SparseFlag-Web-V1.0-'+name+'-d'+v.proof.level+(app.live?'-B'+$('b').value:'');
+ const stem='SparseFlag-Web-V1.0.1-'+name+'-d'+v.proof.level+(app.live?'-B'+$('b').value:'');
  const attach=(a,bytes,type,ending)=>{
   a.href=URL.createObjectURL(new Blob([bytes],{type}));
   a.download=stem+ending;a.hidden=false;
  };
  // Preserve large integers. Do not round-trip the certificate through JS numbers.
  attach($('save'),v.certificate||v.proofText,'application/json',v.a3?.eligible===false?'-candidate.json':'-certificate.json');
+
+ if(v.extraCertificate)attach($('checkpointOut'),v.extraCertificate,'application/json','-reviewed.json');
  if(v.reviewArchive){
   const raw=atob(v.reviewArchive),bytes=new Uint8Array(raw.length);
   for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
@@ -1984,7 +2011,7 @@ function prepareExports(v){
  $('exports').hidden=false;
 }
 function present(v){
- current={view:v};sceneIndex=0;lastStatus=null;chosen=null;
+ current={view:v};sceneIndex=v.frames?.at(-1)?.method==='complete'?v.frames.length-1:0;lastStatus=null;chosen=null;
  witness=matchWitness(v);witnessOpen=false;preview(v.proof.rows);
  prepareExports(v);
  result();
@@ -2002,7 +2029,7 @@ function webStatus(){
  }[stage];
  put('localState',t('本机计算','On device')+' · '+label);
  $('localState').dataset.state=stage;
- $('localState').title=t('用时不含加载和复核。求解完成后向 CountAPI 发送一次计数请求，不含输入和结果。','Time excludes loading and replay. Completed solves send a count to CountAPI without inputs or results.');
+ $('localState').title=location.protocol==='file:'?t('用时不含加载和复核。','Time excludes loading and replay.'):t('用时不含加载和复核。求解完成后向 CountAPI 发送一次计数请求，不含输入和结果。','Time excludes loading and replay. Completed solves send a count to CountAPI without inputs or results.');
  // Keep one read-only graph. Use the space reserved for the chart until solving.
  const idle=!busy&&!current;
  $('tabWalk').hidden=!current?.view.frames?.length;
@@ -2074,6 +2101,15 @@ async function solve(){
   if(check.eligible!==v.a3.eligible||check.upper!==v.a3.reviewed_upper||check.proposed!==v.a3.upper||check.digest!==v.a3.sha256){
     const mismatch=new Error('Review mismatch');mismatch.name='VerificationError';throw mismatch
   }
+  if(v.extraCertificate){
+    const {value:extra}=await webEngine.run('verify',JSON.stringify({graph:m.value.join('/'),certificate:v.extraCertificate}));
+    if(!v.extraReview||extra.digest!==v.extraReview.sha256||extra.upper!==v.extraReview.reviewed_upper||extra.eligible!==v.extraReview.eligible){
+      const mismatch=new Error('Checkpoint mismatch');mismatch.name='VerificationError';throw mismatch
+    }
+  }
+  if(v.search?.requested!==level||v.search?.history?.at(-1)?.upper!==check.proposed){
+    const mismatch=new Error('Trace mismatch');mismatch.name='VerificationError';throw mismatch
+  }
   v.reviewArchive=check.reviewArchive;
   webMs=response.computeMs;
   present(v);
@@ -2090,7 +2126,6 @@ function initLocal(){
  webStatus();
  webEngine.start().catch(e=>{if(e.name!=='AbortError'&&!busy)message(webError(e),true)});
 }
-
 
 $('licenses').onclick=()=>$('webNotices').showModal();
 

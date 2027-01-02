@@ -344,6 +344,26 @@
         padding-left: 2.35rem;
       }
     }
+
+    .sf-entry {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      color: var(--soft);
+    }
+
+    .sf-mark { display: flex; border: none; }
+    .sf-name { color: var(--paper-title); font-size: 1.12rem; font-weight: 600; }
+    .sf-entry nav { display: flex; gap: 2px 1.25em; flex-wrap: wrap; margin-top: 4px; }
+    .sf-entry nav a { color: var(--muted); }
+    .sf-entry nav a:first-child { color: var(--open-access); }
+    .sf-entry nav a:hover { color: var(--link); }
+
+    @media (max-width: 600px) {
+      .sf-entry { align-items: flex-start; gap: 12px; }
+      .sf-mark img { width: 36px; height: 36px; margin-top: 4px; }
+      .sf-entry nav { gap: 5px 1em; font-size: .95rem; }
+    }
   </style>
 </head>
 <body>
@@ -380,6 +400,24 @@
         <li>罗均尺 (Junchi Luo),&ensp;Graduate Student,&ensp;Sep. 2025–</li>
         <li><a href="https://a372959313.github.io/" target="_blank" rel="noreferrer">陈万方 (Wanfang Chen)</a>,&ensp;Postdoc,&ensp;July 2025–July 2027</li>
       </ul>
+    </section>
+
+    <section class="section" id="software">
+      <h2>Research Software</h2>
+      <div class="sf-entry">
+        <a href="SparseFlag/" class="sf-mark" aria-label="SparseFlag project">
+          <img src="SparseFlag/cube.svg" alt="" width="52" height="52">
+        </a>
+        <div>
+          <p><a class="sf-name" href="SparseFlag/">SparseFlag V1.0</a> &ensp;Automated proof search for Turán exponents of bipartite graphs.</p>
+          <nav aria-label="SparseFlag resources">
+            <a href="SparseFlag/atlas/">Graph atlas (1,845 classes)</a>
+            <a href="SparseFlag/#downloads">Downloads</a>
+            <a href="SparseFlag/docs/SparseFlag-V1.0-Foundations.pdf">Mathematical Foundations</a>
+            <a href="https://github.com/xliu2022/SparseFlag">GitHub</a>
+          </nav>
+        </div>
+      </div>
     </section>
 
     <section class="section">

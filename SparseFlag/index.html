@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SparseFlag · Bipartite Turán exponents | Xizhi Liu</title>
+  <meta name="description" content="Explore 1,845 bipartite graph classes and their Turán exponent bounds. Download SparseFlag and read the proofs, mathematical foundations and user guides.">
+  <link rel="canonical" href="https://xliu2022.github.io/SparseFlag/">
+  <link rel="icon" href="cube.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#102635">
+  <link rel="stylesheet" href="project.css">
+  <script src="language.js" defer></script>
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></symbol>
+  </svg>
+  <header class="dark">
+    <div class="wrap masthead">
+      <a href="../#software" class="author"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>Xizhi Liu</a>
+      <nav aria-label="Project" data-label="项目导航">
+        <a href="atlas/" data-zh="图谱">Atlas</a>
+        <a href="#downloads" data-zh="下载">Downloads</a>
+        <a href="#reading" data-zh="文档">Documentation</a>
+        <a href="https://github.com/xliu2022/SparseFlag">GitHub <svg class="icon" aria-hidden="true"><use href="#open"/></svg></a>
+      </nav>
+      <div class="langs" role="group" aria-label="Language" data-label="语言">
+        <button lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button>
+        <button lang="en" data-lang="en" aria-pressed="true">English</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="dark hero" aria-labelledby="title">
+      <div class="wrap showcase">
+        <div class="intro">
+          <h1 id="title">SparseFlag<span>V1.0</span></h1>
+          <p class="tagline" data-zh="二部图的 Turán 指数">Turán exponents of bipartite graphs</p>
+          <p class="description" data-zh="给定二部图 F，不含 F 的 n 个顶点的图最多能有多少条边？SparseFlag 自动搜索指数上界，给出下界参考，并生成可独立核验的证明证书。">How many edges can a graph on n vertices have without containing a given bipartite graph F? SparseFlag searches for upper bounds on the exponent, compares them with lower bounds and produces checkable proof certificates.</p>
+          <div class="actions">
+            <a class="button primary" href="atlas/"><span data-zh="浏览在线图谱">Explore the atlas</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-zh="下载程序">Download</span></a>
+          </div>
+        </div>
+        <div class="show" aria-label="Featured graphs" data-label="代表图" role="group">
+          <a href="atlas/?record=597" id="example">
+            <div id="drawing"><img src="cube.svg" width="230" height="230" alt="Cube"></div>
+            <div class="caption" aria-live="polite">
+              <span id="name">Cube Q₃</span>
+              <span id="equation">3/2 ≤ <i>α</i> ≤ 8/5</span>
+              <svg class="icon" aria-hidden="true"><use href="#open"/></svg>
+            </div>
+          </a>
+          <div class="choices" id="choices" role="group" aria-label="Choose a graph" data-label="切换示例"></div>
+        </div>
+      </div>
+    </section>
+    <section class="summary" aria-label="Atlas by bound status" data-label="按上下界浏览图谱">
+      <div class="wrap counts">
+        <a href="atlas/">
+          <span class="glyph" id="all-art"></span>
+          <span><strong>1,845</strong><span data-zh="全部图类">Graph classes</span></span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="atlas/?status=tight" class="exact">
+          <span class="glyph" id="exact-art"></span>
+          <span><strong>863</strong><span data-zh="指数已确定">Matching bounds</span></span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="atlas/?status=gap" class="gap">
+          <span class="glyph" id="gap-art"></span>
+          <span><strong>982</strong><span data-zh="上下界仍有差距">With a gap</span></span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </section>
+    <div class="wrap resources">
+      <section id="downloads">
+        <h2 data-zh="下载 SparseFlag">Download SparseFlag</h2>
+        <p data-zh="桌面版自带 Python。完整解压后，双击 SparseFlag 启动。">Desktop builds include Python. Extract the full archive and open SparseFlag.</p>
+        <div class="warning">
+          <strong data-zh="首次启动">First launch</strong>
+          <span data-zh="两款 Mac 版均未经过 Apple 公证，模拟下载测试时被系统拦截。Windows 版未签名，本地双击通过，带下载标记时未能启动。遇到这种情况可用 Python 版。">Both Mac builds lack Apple notarization and were blocked in our simulated download tests. The unsigned Windows app opened locally but did not start with a download mark. If this happens, use the Python edition.</span>
+        </div>
+        <div id="packages" class="rows">
+          <a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0-macOS-arm64.zip"><b>macOS</b><span data-zh="Apple 芯片 · ARM64">Apple silicon · ARM64</span><small>ZIP · 24.8 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          <a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0-macOS-x64.zip"><b>macOS</b><span>Intel · x64</span><small>ZIP · 24.5 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          <a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0-Windows-x64.zip"><b>Windows</b><span>x64</span><small>ZIP · 18.3 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          <a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0-Linux-x64.tar.gz"><b>Linux</b><span>x64 · glibc</span><small>TAR.GZ · 29.7 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          <a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0.zip"><b>Python</b><span data-zh="便携版 · 3.10 及以上">Portable · 3.10+</span><small>ZIP · 8.0 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+        </div>
+        <details><summary data-zh="如何运行 Python 版">Run the Python edition</summary>
+          <p data-zh="安装 Python 3.10 或以上版本。解压后，在含有 SparseFlag.pyz 的目录打开终端。">Install Python 3.10 or later. Extract the archive and open a terminal in the folder containing SparseFlag.pyz.</p>
+          <div class="command">macOS / Linux <code>python3 -ISB SparseFlag.pyz serve</code></div>
+          <div class="command">Windows <code>py -3 -ISB SparseFlag.pyz serve</code></div>
+        </details>
+        <div class="links"><a href="https://github.com/xliu2022/SparseFlag/releases/tag/v1.0" data-zh="版本说明">Release notes</a><a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SHA256SUMS.txt" data-zh="SHA-256 校验值">SHA-256 checksums</a></div>
+      </section>
+      <section id="reading">
+        <h2 data-zh="数学基础与使用手册">Documentation</h2>
+        <a class="book" href="docs/SparseFlag-V1.0-Foundations.pdf">
+          <span class="cover" aria-hidden="true"><span id="book-art"></span></span>
+          <span><strong>Mathematical Foundations of SparseFlag</strong><small data-zh="数学基础 · 英文 · 370 页 · PDF">Xizhi Liu · 370 pages · PDF</small></span>
+          <svg class="icon" aria-hidden="true"><use href="#open"/></svg>
+        </a>
+        <div class="rows guides">
+          <a href="docs/SparseFlag-V1.0-UserGuide-en.pdf"><svg class="icon" aria-hidden="true"><use href="#document"/></svg><span lang="en">User guide</span><small>English · PDF</small><svg class="icon" aria-hidden="true"><use href="#open"/></svg></a>
+          <a href="docs/SparseFlag-V1.0-UserGuide-zh.pdf"><svg class="icon" aria-hidden="true"><use href="#document"/></svg><span lang="zh-CN">使用手册</span><small>中文 · PDF</small><svg class="icon" aria-hidden="true"><use href="#open"/></svg></a>
+        </div>
+        <h3 data-zh="引用">Citation</h3>
+        <p>Xizhi Liu. <cite>SparseFlag V1.0.</cite> 2027.</p>
+        <div class="links"><a href="https://github.com/xliu2022/SparseFlag/blob/v1.0/CITATION.bib">BibTeX</a><a href="https://github.com/xliu2022/SparseFlag" data-zh="GitHub 源代码">Source on GitHub</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><a href="../#software">© 2026–2027 Xizhi Liu</a><div><span data-zh="软件">Software</span> <a href="LICENSE.txt">MIT</a> &nbsp;·&nbsp; <span data-zh="文档">Documentation</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fa">
+<title>二部图 Turán 指数图谱 · SparseFlag</title>
+<meta name="description" content="Browse 1,845 bipartite graph classes, compare Turán exponent bounds and follow the proof references in Mathematical Foundations of SparseFlag.">
+<link rel="canonical" href="https://xliu2022.github.io/SparseFlag/atlas/">
+<link rel="icon" type="image/svg+xml" href="../cube.svg">
+<link rel="stylesheet" href="atlas.css">
+<script src="../language.js" defer></script>
+<script src="data.js" defer></script>
+<script src="atlas.js" defer></script>
+</head><body>
+<header><div class="wrap bar">
+<a id="project" class="brand" href="../"><svg viewBox="0 0 44 44" width="39" height="39" aria-hidden="true"><g fill="none" stroke="#158067" stroke-width="2.2"><path d="M6 14H29V37H6zM15 6H38V29H15zM6 14L15 6M29 14L38 6M29 37L38 29M6 37L15 29"/></g><g fill="#133453" stroke="white" stroke-width="1"><circle cx="6" cy="14" r="3.4"/><circle cx="29" cy="14" r="3.4"/><circle cx="6" cy="37" r="3.4"/><circle cx="29" cy="37" r="3.4"/><circle cx="15" cy="6" r="3.4"/><circle cx="38" cy="6" r="3.4"/><circle cx="38" cy="29" r="3.4"/><circle cx="15" cy="29" r="3.4"/></g></svg>SparseFlag</a><div class="ver">V1.0</div>
+<div class="push"></div><a class="projectLink" id="home" href="../">项目主页</a><button id="about" class="link"><i data-icon="info"></i><span id="aboutText">数据说明</span></button><div id="language"></div>
+</div></header>
+<main class="wrap">
+<noscript><p>This interactive atlas requires JavaScript. 浏览交互式图谱需要启用 JavaScript。 <a href="../">SparseFlag</a></p></noscript>
+<div class="intro"><div><h1 id="pageTitle">二部图 <span>Turán</span> 指数图谱</h1><p id="lead"></p></div>
+</div>
+<div id="toolbar">
+<div class="tabs" role="group" aria-label="上下界筛选">
+<button data-status="any" aria-pressed="true"><b id="labelAll">全部</b> <span id="nAll"></span></button>
+<button data-status="tight" class="green"><i data-icon="check"></i><b id="labelTight">指数已确定</b> <span id="nTight"></span></button>
+<button data-status="gap" class="blue"><i data-icon="gap"></i><b id="labelGap">仍有差距</b> <span id="nGap"></span></button>
+</div>
+<div class="fields">
+<label class="query"><i data-icon="search"></i><input type="search" id="q" placeholder="搜图名、编号、分数或矩阵" aria-label="搜图名、编号、分数或矩阵"></label>
+<select id="vertices" aria-label="顶点数"><option value="">顶点数</option></select>
+<select id="upper" aria-label="指数上界"><option value="">指数上界</option></select>
+<select id="order" aria-label="排序"><option value="featured">精选图优先</option><option value="n">顶点从少到多</option><option value="e">边从少到多</option><option value="up">上界从低到高</option><option value="gap">差距从小到大</option><option value="id">按编号排序</option></select>
+<div class="view"><button id="grid" aria-pressed="true" title="看图" aria-label="看图"><i data-icon="grid"></i></button><button id="list" title="列表" aria-label="列表" aria-pressed="false"><i data-icon="list"></i></button></div></div></div>
+<div class="count"><span id="status" aria-live="polite"></span><button id="reset" class="link" hidden>清除筛选</button><span class="push"></span><div class="pageTools">
+<label for="perPage">每页</label><select id="perPage" aria-label="每页显示图类数"><option value="24">24 类</option><option value="60" selected>60 类</option><option value="120">120 类</option><option value="240">240 类</option></select>
+<div id="quickPage" role="group" aria-label="翻页"><button type="button" id="backPage" aria-label="上一页">‹</button><span id="pageCount"></span><button type="button" id="nextPage" aria-label="下一页">›</button></div></div></div>
+<section id="cards" aria-label="图谱"></section>
+<div class="pager" id="pager" role="navigation"></div>
+</main>
+<footer class="wrap"><span>© 2026–2027 Xizhi Liu · SparseFlag V1.0</span><a id="sourceText" href="../docs/SparseFlag-V1.0-Foundations.pdf" target="_blank" rel="noopener">数据来源 · 《数学基础》证明索引</a></footer>
+<dialog id="modal" aria-labelledby="title"><div id="detail"></div></dialog>
+</body></html>

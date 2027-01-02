@@ -227,3 +227,9 @@ footer > a { text-decoration:none }
   .counts span span {font-size:.68rem}
   .caption {flex-wrap:wrap;justify-content:center}
 }
+
+footer { position:relative }
+#project-views {
+  position:absolute; right:0; bottom:7px;
+  color:#74838e; font-size:.72rem; line-height:1.2; font-variant-numeric:tabular-nums;
+}

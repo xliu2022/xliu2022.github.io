@@ -77,7 +77,7 @@ const langs = Array.from(document.querySelectorAll('[data-lang]'));
 function localize(){
   const lang=sfLocale.value, zh=lang==='zh';
   document.documentElement.lang=zh?'zh-CN':'en';
-  document.title=zh?'SparseFlag · 二部图的 Turán 指数 | 刘西之':'SparseFlag · Bipartite Turán exponents | Xizhi Liu';
+  document.title=zh?'SparseFlag · 二部图的 Turán 指数':'SparseFlag · Bipartite Turán exponents';
   for(const [el,en] of copies) el.textContent=zh?el.dataset.zh:en;
   for(const [el,en] of labels) el.setAttribute('aria-label',zh?el.dataset.label:en);
   for(const [el,url] of atlasLinks) {
@@ -90,3 +90,25 @@ function localize(){
 langs.forEach(b=>b.addEventListener('click',()=>sfLocale.choose(b.dataset.lang)));
 sfLocale.onChange(localize);
 localize();
+
+// One request per page load. Language and graph changes do not reload the page.
+async function countProjectView() {
+  if (location.origin !== 'https://xliu2022.github.io' ||
+      !['/SparseFlag/', '/SparseFlag/index.html'].includes(location.pathname)) return;
+  try {
+    const response = await fetch('https://countapi.mileshilliard.com/api/v1/hit/xliu2022_github_io_sparseflag', {
+      credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', keepalive: true
+    });
+    if (!response.ok) return;
+    const {value} = await response.json();
+    const views = Number(value);
+    if (!Number.isSafeInteger(views) || views < 1) return;
+    const counter = byId('project-views');
+    counter.textContent = String(views);
+    counter.hidden = false;
+  } catch {
+    // An unavailable counter leaves the corner blank.
+  }
+}
+if (document.prerendering) document.addEventListener('prerenderingchange', countProjectView, {once:true});
+else countProjectView();

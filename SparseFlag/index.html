@@ -8,9 +8,9 @@
   <link rel="canonical" href="https://xliu2022.github.io/SparseFlag/">
   <link rel="icon" href="cube.svg" type="image/svg+xml">
   <meta name="theme-color" content="#102635">
-  <link rel="stylesheet" href="project.css?v=2">
+  <link rel="stylesheet" href="project.css?v=3">
   <script src="language.js" defer></script>
-  <script src="project.js?v=2" defer></script>
+  <script src="project.js?v=3" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -42,9 +42,11 @@
           <p class="tagline" data-zh="二部图的 Turán 指数">Turán exponents of bipartite graphs</p>
           <p class="description" data-zh="给定二部图 F，不含 F 的 n 个顶点的图最多能有多少条边？SparseFlag 自动搜索指数上界，给出下界参考，并生成可独立核验的证明证书。">How many edges can a graph on n vertices have without containing a given bipartite graph F? SparseFlag searches for upper bounds on the exponent, compares them with lower bounds and produces checkable proof certificates.</p>
           <div class="actions">
-            <a class="button primary" href="atlas/"><span data-zh="浏览在线图谱">Explore the atlas</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button primary" id="try-online" href="web/"><span data-zh="在线求解">Try Online</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button" href="atlas/"><span data-zh="浏览图谱">Graph Atlas</span></a>
             <a class="button" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-zh="下载程序">Download</span></a>
           </div>
+          <p class="web-note" data-zh="无需安装，计算在浏览器本地完成。">Runs in your browser. No installation required.</p>
         </div>
         <div class="show" aria-label="Featured graphs" data-label="代表图" role="group">
           <a href="atlas/?record=597" id="example">
@@ -91,14 +93,15 @@
           <a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0-macOS-x64.zip"><b>macOS</b><span>Intel · x64</span><small>ZIP · 24.5 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
           <a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0-Windows-x64.zip"><b>Windows</b><span>x64</span><small>ZIP · 18.3 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
           <a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0-Linux-x64.tar.gz"><b>Linux</b><span>x64 · glibc</span><small>TAR.GZ · 29.7 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
-          <a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0.zip"><b>Python</b><span data-zh="便携版 · 3.10 及以上">Portable · 3.10+</span><small>ZIP · 8.0 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          <a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0-Python-r2.zip"><b>Python</b><span data-zh="便携版 · 3.10 及以上">Portable · 3.10+</span><small>ZIP · 8.0 MB</small><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
         </div>
         <details><summary data-zh="如何运行 Python 版">Run the Python edition</summary>
           <p data-zh="安装 Python 3.10 或以上版本。解压后，在含有 SparseFlag.pyz 的目录打开终端。">Install Python 3.10 or later. Extract the archive and open a terminal in the folder containing SparseFlag.pyz.</p>
           <div class="command">macOS / Linux <code>python3 -ISB SparseFlag.pyz serve</code></div>
           <div class="command">Windows <code>py -3 -ISB SparseFlag.pyz serve</code></div>
+          <div class="links"><a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0-Python-r2.zip.sha256" data-zh="Python r2 校验值">Python r2 checksum</a><a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SparseFlag-V1.0.zip" data-zh="初版 Python 下载">Original Python edition</a></div>
         </details>
-        <div class="links"><a href="https://github.com/xliu2022/SparseFlag/releases/tag/v1.0" data-zh="版本说明">Release notes</a><a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SHA256SUMS.txt" data-zh="SHA-256 校验值">SHA-256 checksums</a></div>
+        <div class="links"><a href="https://github.com/xliu2022/SparseFlag/releases/tag/v1.0" data-zh="版本说明">Release notes</a><a href="https://github.com/xliu2022/SparseFlag/releases/download/v1.0/SHA256SUMS.txt" data-zh="桌面版与初版 Python 校验值">Desktop and original Python checksums</a></div>
       </section>
       <section id="reading">
         <h2 data-zh="数学基础与使用手册">Documentation</h2>

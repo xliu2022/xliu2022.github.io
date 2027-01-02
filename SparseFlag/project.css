@@ -233,3 +233,12 @@ footer { position:relative }
   position:absolute; right:0; bottom:7px;
   color:#74838e; font-size:.72rem; line-height:1.2; font-variant-numeric:tabular-nums;
 }
+.web-note { margin:12px 0 0; font-size:.87rem; line-height:1.45; color:#bfd6e1 }
+.actions { gap:10px }
+.actions .button { white-space:nowrap; padding-inline:clamp(12px,1.45vw,20px) }
+@media (min-width:676px) and (max-width:930px), (max-width:465px) {
+  .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:370px }
+  .actions .primary { grid-column:1/-1 }
+  .actions .button { padding-inline:6px }
+  .web-note { font-size:.81rem }
+}
